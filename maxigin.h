@@ -14809,6 +14809,18 @@ static void mx_initSpriteCache( void ) {
             return;
             }
 
+        if( mx_numSprites < 0
+            ||
+            mx_numSprites > MAXIGIN_MAX_NUM_SPRITES ) {
+
+            maxigin_logInt(
+                "Read num sprite from sprite cache out of range: ",
+                mx_numSprites );
+            
+            mx_spriteCacheReadFailed( readHandle );
+            return;
+            }
+
 
         if( mx_numSprites * (int)sizeof( MaxiginSprite )
             !=
@@ -14839,6 +14851,19 @@ static void mx_initSpriteCache( void ) {
             return;
             }
 
+        if( mx_numStripSubSprites < 0
+            ||
+            mx_numStripSubSprites > MAXIGIN_MAX_NUM_SPRITES ) {
+
+            maxigin_logInt(
+                "Read num strip sub sprites from sprite cache out of range: ",
+                mx_numStripSubSprites );
+            
+            mx_spriteCacheReadFailed( readHandle );
+            return;
+            }
+        
+
         if( mx_numStripSubSprites * (int)sizeof( int )
             !=
             mingin_readPersistData(
@@ -14863,6 +14888,19 @@ static void mx_initSpriteCache( void ) {
 
         if( ! mx_readIntFromPersistData( readHandle,
                                          &mx_numSpriteStrips ) ) {
+            mx_spriteCacheReadFailed( readHandle );
+            return;
+            }
+
+        
+        if( mx_numSpriteStrips < 0
+            ||
+            mx_numSpriteStrips > MAXIGIN_MAX_NUM_SPRITE_STRIPS ) {
+
+            maxigin_logInt(
+                "Read num sprite strips from sprite cache out of range: ",
+                mx_numSpriteStrips );
+            
             mx_spriteCacheReadFailed( readHandle );
             return;
             }

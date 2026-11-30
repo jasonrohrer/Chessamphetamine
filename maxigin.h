@@ -5811,7 +5811,12 @@ static void mx_writeSpriteToOpenData( int  inSpriteHandle,
     int            b;
     int            numPixels;
     char           success;
-    unsigned char  tgaHeader[18];
+    unsigned char  tgaHeader[ 18 ];
+    int            bgraBufferPos  =  0;
+
+    enum{ BGRA_BUFFER_SIZE = 4096 };
+    
+    static  unsigned char  bgraBuffer[ BGRA_BUFFER_SIZE ];
 
     if( inSpriteHandle < 0 ) {
         return;
@@ -5869,24 +5874,49 @@ static void mx_writeSpriteToOpenData( int  inSpriteHandle,
     for( p = 0;
          p < numPixels;
          p ++ ) {
-
-        unsigned char  bgra[4];
         
-        bgra[2] = mx_spriteBytes[ b ++ ];
-        bgra[1] = mx_spriteBytes[ b ++ ];
-        bgra[0] = mx_spriteBytes[ b ++ ];
-        bgra[3] = mx_spriteBytes[ b ++ ];
+        
+        bgraBuffer[ bgraBufferPos + 2 ] = mx_spriteBytes[ b ++ ];
+        bgraBuffer[ bgraBufferPos + 1 ] = mx_spriteBytes[ b ++ ];
+        bgraBuffer[ bgraBufferPos + 0 ] = mx_spriteBytes[ b ++ ];
+        bgraBuffer[ bgraBufferPos + 3 ] = mx_spriteBytes[ b ++ ];
+
+        bgraBufferPos += 4;
+
+        if( bgraBufferPos == BGRA_BUFFER_SIZE ) {
+            /* full buffer, write out */
+            success = mingin_writePersistData(
+                inPersistentDataWriteHandle,
+                BGRA_BUFFER_SIZE,
+                bgraBuffer );
+            if( ! success ) {
+                mingin_log(
+                    "Failed to write TGA pixel data to "
+                    "persistent data store.\n" );
+                return;
+                }
+
+            /* reset buffer pos */
+            bgraBufferPos = 0;
+            }
+        }
+
+    if( bgraBufferPos > 0 ) {
+        /* some left in last buffer, write it out */
         
         success = mingin_writePersistData(
-                      inPersistentDataWriteHandle,
-                      4,
-                      bgra );
+                inPersistentDataWriteHandle,
+                bgraBufferPos,
+            bgraBuffer );
+
         if( ! success ) {
             mingin_log(
-                "Failed to write TGA pixel data to persistent data store.\n" );
+                "Failed to write TGA pixel data to "
+                "persistent data store.\n" );
             return;
             }
         }
+        
     }
 
 

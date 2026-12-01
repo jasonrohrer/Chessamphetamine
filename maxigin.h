@@ -14750,7 +14750,7 @@ static void mx_initSpriteCache( void ) {
                make sure our sprite cache header matches it */
 
             const char  *readFingerprint =
-                mx_readShortTokenFromBulkData( readHandle );
+                mx_readShortTokenFromPersistentData( readHandle );
 
             if( readFingerprint == 0 ) {
                 mx_spriteCacheReadFailed( readHandle );

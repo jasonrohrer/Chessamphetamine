@@ -77,6 +77,32 @@ cp -r tempCheckout/settings $folderName
 
 
 
+
+
+echo "Generating resource cache..."
+
+cd $folderName
+
+cp -r settings settingsClean
+
+echo "1" > settings/maxigin_enableAutoQuit.ini
+echo "1" > settings/maxigin_autoQuit.ini
+
+./Chessamphetamine
+
+
+cp settings/maxigin_resourceCache.bin settingsClean
+
+rm -r settings
+
+mv settingsClean settings
+
+
+cd ..
+
+
+
+
 echo "Gathering files for Steam build..."
 
 rm -rf steamWindowsLatest

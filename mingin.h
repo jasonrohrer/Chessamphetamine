@@ -9498,6 +9498,53 @@ static int mn_windowsFileOpenWrite( const char  *inFolderName,
         if( fileHandle->h == INVALID_HANDLE_VALUE ) {
             return -1;
             }
+
+        if( ! inAppend ) {
+            /* for non-appended files,
+               force allocation so that they
+               are pushed out of the MFT space
+               used for very tiny files.  The
+               problem with non-allocated MFT files
+               is that as the file size grows,
+               the system needs to transfers the
+               file out of the MFT block, which
+               results in lots of extra time when
+               writing many files.
+
+               Even allocating a single byte here
+               forces the file to be allocated
+               outside of the MFT block.
+
+               The down-side to doing this is
+               additional space overhead
+               for very tiny files.  But let's
+               assume that the average game application
+               doesn't write loads of very tiny files.
+
+               This was motivated by Chessamphetamine
+               generating hundreds of glow cache files
+               on first start-up.  These files
+               were all too big to fit in the MFT
+               block, but each one started small
+               (as the first headers were written),
+               so they each started out in the MFT
+               block and had to be transfered
+               as additional bytes were written,
+               causing a 10 slowdown over the same
+               operation on Linux.
+            */
+            FILE_ALLOCATION_INFO  allocInfo;
+
+            allocInfo.AllocationSize.QuadPart = 1;
+            
+            SetFileInformationByHandle(
+                fileHandle->h,
+                FileAllocationInfo,
+                &allocInfo,
+                sizeof( allocInfo ) );
+            
+            }
+        
         
         fileHandle->live = 1;
     

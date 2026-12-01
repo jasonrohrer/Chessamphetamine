@@ -50,9 +50,9 @@ echo "Compiling..."
 ./hardcoreC89OptCompile.sh
 
 
-echo "Generating spriteCacheFingerprint.txt ..."
+echo "Generating resourceCacheFingerprint.txt ..."
 
-find data/*.tga *.h *.c -type f -print0 | sort -z | xargs -0 md5sum | md5sum | sed "s/ .*//" > data/spriteCacheFingerprint.txt
+find data/*.tga data/*.wav *.h *.c -type f -print0 | sort -z | xargs -0 md5sum | md5sum | sed "s/ .*//" > data/resourceCacheFingerprint.txt
 
 
 echo "Generating versionNumber.txt ..."

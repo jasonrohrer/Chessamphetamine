@@ -4812,18 +4812,19 @@ static void mx_generateCRTOverlay( int  inW,
 
 
 
-static  char  mx_spriteCacheLoaded            =  0;
-static  char  mx_spriteCacheBad               =  0;
+static  char  mx_resourceCacheLoaded          =  0;
+static  char  mx_resourceCacheBad             =  0;
 static  int   mx_nextCachedSpriteHandle       =  0;
 static  int   mx_nextCachedSpriteStripHandle  =  0;
+static  int   mx_nextCachedSoundHandle        =  0;
 
-static void mx_initSpriteCache( void );
+static void mx_initResourceCache( void );
 
-static void mx_finalizeSpriteCache( void );
+static void mx_finalizeResourceCache( void );
 
 
 
-#define  MAXIGIN_SPRITE_MAX_BULK_NAME_LENGTH  64
+#define  MAXIGIN_RES_MAX_BULK_NAME_LENGTH     64
 
 #define  MAXIGIN_SPRITE_HASH_LENGTH            4
 
@@ -4856,7 +4857,7 @@ typedef struct MaxiginSprite {
         /* index into mx_spriteBytes */
         int            startByte;
 
-        char           bulkResourceName[ MAXIGIN_SPRITE_MAX_BULK_NAME_LENGTH ];
+        char           bulkResourceName[ MAXIGIN_RES_MAX_BULK_NAME_LENGTH ];
 
         char           pendingChange;
 
@@ -4910,6 +4911,27 @@ static  MaxiginSprite  mx_sprites      [ MAXIGIN_MAX_NUM_SPRITES        ];
 
 static  int            mx_numSpriteBytesUsed  =  0;
 static  int            mx_numSprites          =  0;
+
+
+
+typedef struct MaxiginSoundEffect {
+
+        int  numSampleFrames;
+
+        /* first sample first byte position in mx_soundBytes */
+        int   startByte;
+
+        char  bulkResourceName[ MAXIGIN_RES_MAX_BULK_NAME_LENGTH ];
+        
+    } MaxiginSoundEffect;
+
+
+static  unsigned char       mx_soundBytes  [ MAXIGIN_MAX_TOTAL_SOUND_BYTES ];
+static  MaxiginSoundEffect  mx_soundEffects[ MAXIGIN_MAX_NUM_SOUND_EFFECTS ];
+
+static  int                 mx_numSoundBytes    =  0;
+static  int                 mx_numSoundEffects  =  0;
+
 
 
 
@@ -5534,7 +5556,7 @@ static int mx_reloadSpriteFromOpenData( const char      *inBulkResourceName,
     b = 0;
     while( inBulkResourceName[ b ] != '\0'
            &&
-           b < MAXIGIN_SPRITE_MAX_BULK_NAME_LENGTH - 1 ) {
+           b < MAXIGIN_RES_MAX_BULK_NAME_LENGTH - 1 ) {
         
         mx_sprites[ newSpriteHandle ].bulkResourceName[ b ] =
                                     inBulkResourceName[ b ];
@@ -5710,9 +5732,9 @@ int maxigin_initSprite( const char  *inBulkResourceName ) {
         return -1;
         }
 
-    /* don't look for temp sprites in the sprite cache, always
+    /* don't look for temp sprites in the resource cache, always
        load them from scratch */
-    if( mx_spriteCacheLoaded
+    if( mx_resourceCacheLoaded
         &&
         ! mx_spriteTempOnly ) {
 
@@ -5726,10 +5748,10 @@ int maxigin_initSprite( const char  *inBulkResourceName ) {
                 return thisHandle;
                 }
             }
-        maxigin_logString( "Mismatch in sprite cache for:  ",
+        maxigin_logString( "Mismatch in resource cache for:  ",
                            inBulkResourceName );
 
-        mx_spriteCacheBad = 1;
+        mx_resourceCacheBad = 1;
         }
     
 
@@ -6485,7 +6507,7 @@ void maxigin_initMakeGlowSprite( int  inSpriteHandle,
         return;
         }
 
-    if( mx_spriteCacheLoaded ) {
+    if( mx_resourceCacheLoaded ) {
         /* skip generating glow sprite */
         /* advance next sprite handle */
         mx_nextCachedSpriteHandle ++;
@@ -7128,7 +7150,7 @@ void maxigin_initMakeDropShadowSprite( int            inSpriteHandle,
         return;
         }
 
-    if( mx_spriteCacheLoaded ) {
+    if( mx_resourceCacheLoaded ) {
         /* skip generating shadow sprite */
         /* advance next sprite handle */
         mx_nextCachedSpriteHandle ++;
@@ -8039,7 +8061,7 @@ int maxigin_initSpriteStrip( const char  *inBulkResourceName,
         }
 
     
-    if( mx_spriteCacheLoaded ) {
+    if( mx_resourceCacheLoaded ) {
         /* strip already loadded from cache */
         
         int  thisHandle  =  mx_nextCachedSpriteStripHandle;
@@ -13542,7 +13564,7 @@ void minginGame_step( char  inFinalStep ) {
 
     
 
-    if( ! mx_spriteCacheLoaded ) {
+    if( ! mx_resourceCacheLoaded ) {
         /* have no last-modified times if sprites loaded from cache */
         mx_checkSpritesNeedReload();
         }
@@ -13895,7 +13917,7 @@ static void mx_gameInit( void ) {
     
     maxigin_initGUI( &mx_internalGUI );
 
-    mx_initSpriteCache();
+    mx_initResourceCache();
     
     maxiginGame_init();
 
@@ -13936,7 +13958,7 @@ static void mx_gameInit( void ) {
     mx_initLanguages();
 
     
-    mx_finalizeSpriteCache();
+    mx_finalizeResourceCache();
 
     
     /* leave init flag set until here, b/c init languages loads sprites, etc */
@@ -14695,71 +14717,74 @@ static char mx_readPaddedIntFromPeristentData( int   inStoreReadHandle,
 
 
 
-static  const char  *mx_spriteCacheName  =  "maxigin_spriteCache.bin";
+static  const char  *mx_resourceCacheName  =  "maxigin_resourceCache.bin";
 
 
-static void mx_spriteCacheReadFailed( int  inReadHandle ) {
+static void mx_resourceCacheReadFailed( int  inReadHandle ) {
     mingin_endReadPersistData( inReadHandle );
 
-    mingin_deletePersistData( mx_spriteCacheName );
+    mingin_deletePersistData( mx_resourceCacheName );
 
     mx_numSpriteBytesUsed = 0;
     mx_numSprites         = 0;
     mx_numStripSubSprites = 0;
     mx_numSpriteStrips    = 0;
 
-    mingin_log( "Failed to read from sprite cache: " );
-    mingin_log( mx_spriteCacheName );
+    mx_numSoundBytes   = 0;
+    mx_numSoundEffects = 0;
+
+    mingin_log( "Failed to read from resource cache: " );
+    mingin_log( mx_resourceCacheName );
     mingin_log( "\n" );
     }
 
 
 
-static void mx_initSpriteCache( void ) {
+static void mx_initResourceCache( void ) {
 
     int  numBytes;
     int  readHandle;
 
     static char  fingerprintBuffer[ 64 ];
 
-    if( maxigin_readFlagSetting( "maxigin_disableSpriteCache.ini",
+    if( maxigin_readFlagSetting( "maxigin_disableResourceCache.ini",
                                  0 ) ) {
         /* if we're in development and hot-reloading a bunch of sprites
            while working on them, we might set this flag.
            That means the cache is likely stale, so delete it for now,
            until the flag is turned off later and the cache can be regenerated */
         
-        mingin_deletePersistData( mx_spriteCacheName );
+        mingin_deletePersistData( mx_resourceCacheName );
         
         return;
         }
 
    
 
-    readHandle =  mingin_startReadPersistData( mx_spriteCacheName,
+    readHandle =  mingin_startReadPersistData( mx_resourceCacheName,
                                                &numBytes );
 
     if( readHandle != -1 ) {
 
         int  readInt;
 
-        if( maxigin_readBulkDataStringToken( "spriteCacheFingerprint.txt",
+        if( maxigin_readBulkDataStringToken( "resourceCacheFingerprint.txt",
                                              sizeof( fingerprintBuffer ),
                                              fingerprintBuffer ) ) {
             /* a fingerprint file is present
-               make sure our sprite cache header matches it */
+               make sure our resource cache header matches it */
 
             const char  *readFingerprint =
                 mx_readShortTokenFromPersistentData( readHandle );
 
             if( readFingerprint == 0 ) {
-                mx_spriteCacheReadFailed( readHandle );
+                mx_resourceCacheReadFailed( readHandle );
                 return;
                 }
 
             if( ! maxigin_stringsEqual( readFingerprint,
                                         fingerprintBuffer ) ) {
-                mx_spriteCacheReadFailed( readHandle );
+                mx_resourceCacheReadFailed( readHandle );
                 return;
                 }
             }
@@ -14767,7 +14792,7 @@ static void mx_initSpriteCache( void ) {
         
         if( ! mx_readIntFromPersistData( readHandle,
                                          & mx_numSpriteBytesUsed ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
@@ -14775,9 +14800,9 @@ static void mx_initSpriteCache( void ) {
             ||
             mx_numSpriteBytesUsed > MAXIGIN_MAX_TOTAL_SPRITE_BYTES ) {
             maxigin_logInt(
-                "Read num sprite bytes from sprite cache out of range: ",
+                "Read num sprite bytes from resource cache out of range: ",
                 mx_numSpriteBytesUsed );
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
         
@@ -14788,24 +14813,24 @@ static void mx_initSpriteCache( void ) {
                 mx_numSpriteBytesUsed,
                 mx_spriteBytes ) ) {
                 
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
         if( ! mx_readIntFromPersistData( readHandle,
                                          &readInt ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
         if( readInt != sizeof( MaxiginSprite ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
         
         if( ! mx_readIntFromPersistData( readHandle,
                                          &mx_numSprites ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
@@ -14814,10 +14839,10 @@ static void mx_initSpriteCache( void ) {
             mx_numSprites > MAXIGIN_MAX_NUM_SPRITES ) {
 
             maxigin_logInt(
-                "Read num sprite from sprite cache out of range: ",
+                "Read num sprite from resource cache out of range: ",
                 mx_numSprites );
             
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
@@ -14829,25 +14854,25 @@ static void mx_initSpriteCache( void ) {
                 mx_numSprites * (int)sizeof( MaxiginSprite ),
                 (unsigned char *)mx_sprites ) ) {
                 
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
 
         if( ! mx_readIntFromPersistData( readHandle,
                                          &readInt ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
         if( readInt != (int)sizeof( int ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
         if( ! mx_readIntFromPersistData( readHandle,
                                          &mx_numStripSubSprites ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
@@ -14856,10 +14881,10 @@ static void mx_initSpriteCache( void ) {
             mx_numStripSubSprites > MAXIGIN_MAX_NUM_SPRITES ) {
 
             maxigin_logInt(
-                "Read num strip sub sprites from sprite cache out of range: ",
+                "Read num strip sub sprites from resource cache out of range: ",
                 mx_numStripSubSprites );
             
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
         
@@ -14871,24 +14896,24 @@ static void mx_initSpriteCache( void ) {
                 mx_numStripSubSprites * (int)sizeof( int ),
                 (unsigned char *)mx_stripSubSprites ) ) {
                 
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
         if( ! mx_readIntFromPersistData( readHandle,
                                          &readInt ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
         if( readInt != (int)sizeof( MaxiginSpriteStrip ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
         if( ! mx_readIntFromPersistData( readHandle,
                                          &mx_numSpriteStrips ) ) {
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
@@ -14898,10 +14923,10 @@ static void mx_initSpriteCache( void ) {
             mx_numSpriteStrips > MAXIGIN_MAX_NUM_SPRITE_STRIPS ) {
 
             maxigin_logInt(
-                "Read num sprite strips from sprite cache out of range: ",
+                "Read num sprite strips from resource cache out of range: ",
                 mx_numSpriteStrips );
             
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
 
@@ -14912,81 +14937,162 @@ static void mx_initSpriteCache( void ) {
                 mx_numSpriteStrips * (int)sizeof( MaxiginSpriteStrip ),
                 (unsigned char *)mx_spriteStrips ) ) {
                 
-            mx_spriteCacheReadFailed( readHandle );
+            mx_resourceCacheReadFailed( readHandle );
             return;
             }
+
+
+
+        
+        
+        /* next sound effects block */
+
+        
+        if( ! mx_readIntFromPersistData( readHandle,
+                                         & mx_numSoundBytes ) ) {
+            mx_resourceCacheReadFailed( readHandle );
+            return;
+            }
+
+        if( mx_numSoundBytes < 0
+            ||
+            mx_numSoundBytes > MAXIGIN_MAX_TOTAL_SOUND_BYTES ) {
+            maxigin_logInt(
+                "Read num sound bytes from resource cache out of range: ",
+                mx_numSoundBytes);
+            mx_resourceCacheReadFailed( readHandle );
+            return;
+            }
+        
+        if( mx_numSoundBytes
+            !=
+            mingin_readPersistData(
+                readHandle,
+                mx_numSoundBytes,
+                mx_soundBytes ) ) {
+                
+            mx_resourceCacheReadFailed( readHandle );
+            return;
+            }
+
+        if( ! mx_readIntFromPersistData( readHandle,
+                                         &readInt ) ) {
+            mx_resourceCacheReadFailed( readHandle );
+            return;
+            }
+
+        if( readInt != sizeof( MaxiginSoundEffect ) ) {
+            mx_resourceCacheReadFailed( readHandle );
+            return;
+            }
+        
+        if( ! mx_readIntFromPersistData( readHandle,
+                                         &mx_numSoundEffects ) ) {
+            mx_resourceCacheReadFailed( readHandle );
+            return;
+            }
+
+        if( mx_numSoundEffects < 0
+            ||
+            mx_numSoundEffects > MAXIGIN_MAX_NUM_SOUND_EFFECTS ) {
+
+            maxigin_logInt(
+                "Read num sounds from resource cache out of range: ",
+                mx_numSoundEffects );
+            
+            mx_resourceCacheReadFailed( readHandle );
+            return;
+            }
+
+
+        if( mx_numSoundEffects * (int)sizeof( MaxiginSoundEffect )
+            !=
+            mingin_readPersistData(
+                readHandle,
+                mx_numSoundEffects * (int)sizeof( MaxiginSoundEffect ),
+                (unsigned char *)mx_soundEffects ) ) {
+                
+            mx_resourceCacheReadFailed( readHandle );
+            return;
+            }
+        
 
         mingin_endReadPersistData( readHandle );
 
 
-        mx_spriteCacheLoaded           = 1;
+        mx_resourceCacheLoaded         = 1;
         mx_nextCachedSpriteHandle      = 0;
         mx_nextCachedSpriteStripHandle = 0;
+        mx_nextCachedSoundHandle       = 0;
 
-        mingin_log( "Loaded cached sprite data.\n" );
+        mingin_log( "Loaded cached sprite and sound data.\n" );
         }
 
     }
 
 
 
-static void mx_spriteCacheWriteFailed( int  inWriteHandle ) {
+static void mx_resourceCacheWriteFailed( int  inWriteHandle ) {
     mingin_endWritePersistData( inWriteHandle );
 
-    mingin_deletePersistData( mx_spriteCacheName );
+    mingin_deletePersistData( mx_resourceCacheName );
 
-    mingin_log( "Failed to write to sprite cache: " );
-    mingin_log( mx_spriteCacheName );
+    mingin_log( "Failed to write to resource cache: " );
+    mingin_log( mx_resourceCacheName );
     mingin_log( "\n" );
     }
 
     
-static void mx_finalizeSpriteCache( void ) {
+static void mx_finalizeResourceCache( void ) {
 
-    if( maxigin_readFlagSetting( "maxigin_disableSpriteCache.ini",
+    if( maxigin_readFlagSetting( "maxigin_disableResourceCache.ini",
                                  0 ) ) {
         return;
         }
 
-    if( mx_spriteCacheBad ) {
-        mingin_log( "Deleting bad sprite cache.  Cache will be regenerated on "
+    if( mx_resourceCacheBad ) {
+        mingin_log( "Deleting bad resource cache.  "
+                    "Cache will be regenerated on "
                     "next run.\n" );
-        mingin_deletePersistData( mx_spriteCacheName );
+        mingin_deletePersistData( mx_resourceCacheName );
         }
 
-    if( ! mx_spriteCacheLoaded ) {
+    if( ! mx_resourceCacheLoaded ) {
 
-        /* generate a new sprite cache and save it */
+        /* generate a new resource cache and save it */
 
-        int   writeHandle  =  mingin_startWritePersistData( mx_spriteCacheName );
+        int  writeHandle  =
+            mingin_startWritePersistData( mx_resourceCacheName );
 
-        mingin_log( "Regenerating new sprite cache from good sprite data.\n" );
+        mingin_log( "Regenerating new resource cache "
+                    "from good sprite and sound data.\n" );
         
         if( writeHandle != -1 ) {
 
             static char  fingerprintBuffer[ 64 ];
 
-            if( maxigin_readBulkDataStringToken( "spriteCacheFingerprint.txt",
-                                                 sizeof( fingerprintBuffer ),
-                                                 fingerprintBuffer ) ) {
+            if( maxigin_readBulkDataStringToken(
+                    "resourceCacheFingerprint.txt",
+                    sizeof( fingerprintBuffer ),
+                    fingerprintBuffer ) ) {
                 /* include fingerprint as first thing in cache file header */
 
                 /* note that we don't generate this fingerprint ourselves
                    instead, it is an opaque string that is changed during
-                   the build process whenever the sprite cache should be
+                   the build process whenever the resource cache should be
                    rebuilt.
 
-                   This allows the sprite cache to be read quickly without
+                   This allows the resource cache to be read quickly without
                    a lot of cross-checking against the actual sprite files
                    in the file system.
 
                    Build tools can use this fingerprint file to force
-                   us to rebuild the sprite cache when sprite files have
+                   us to rebuild the resource cache when sprite files have
                    changed. */
 
                 if( ! mx_writeStringToPeristentData( writeHandle,
                                                      fingerprintBuffer ) ) {
-                    mx_spriteCacheWriteFailed( writeHandle );
+                    mx_resourceCacheWriteFailed( writeHandle );
                     return;
                     }
                 }
@@ -14994,7 +15100,7 @@ static void mx_finalizeSpriteCache( void ) {
 
             if( ! mx_writeIntToPeristentData( writeHandle,
                                               mx_numSpriteBytesUsed ) ) {
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
 
@@ -15002,19 +15108,21 @@ static void mx_finalizeSpriteCache( void ) {
                                            mx_numSpriteBytesUsed,
                                            mx_spriteBytes ) ) {
                 
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
 
-            if( ! mx_writeIntToPeristentData( writeHandle,
-                                              (int)sizeof( MaxiginSprite ) ) ) {
-                mx_spriteCacheWriteFailed( writeHandle );
+            if( ! mx_writeIntToPeristentData(
+                    writeHandle,
+                    (int)sizeof( MaxiginSprite ) ) ) {
+                
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
             
             if( ! mx_writeIntToPeristentData( writeHandle,
                                               mx_numSprites ) ) {
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
 
@@ -15023,19 +15131,19 @@ static void mx_finalizeSpriteCache( void ) {
                     mx_numSprites * (int)sizeof( MaxiginSprite ),
                     (unsigned char *)mx_sprites ) ) {
                 
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
 
             if( ! mx_writeIntToPeristentData( writeHandle,
                                               (int)sizeof( int ) ) ) {
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
             
             if( ! mx_writeIntToPeristentData( writeHandle,
                                               mx_numStripSubSprites ) ) {
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
             
@@ -15044,7 +15152,7 @@ static void mx_finalizeSpriteCache( void ) {
                     mx_numStripSubSprites * (int)sizeof( int ),
                     (unsigned char *)mx_stripSubSprites ) ) {
                 
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
 
@@ -15052,13 +15160,13 @@ static void mx_finalizeSpriteCache( void ) {
                     writeHandle,
                     (int)sizeof( MaxiginSpriteStrip ) ) ) {
                 
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
             
             if( ! mx_writeIntToPeristentData( writeHandle,
                                               mx_numSpriteStrips ) ) {
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
 
@@ -15067,9 +15175,50 @@ static void mx_finalizeSpriteCache( void ) {
                     mx_numSpriteStrips * (int)sizeof( MaxiginSpriteStrip ),
                     (unsigned char *)mx_spriteStrips ) ) {
                 
-                mx_spriteCacheWriteFailed( writeHandle );
+                mx_resourceCacheWriteFailed( writeHandle );
                 return;
                 }
+
+
+            /* next, sound data */
+
+            if( ! mx_writeIntToPeristentData( writeHandle,
+                                              mx_numSoundBytes ) ) {
+                mx_resourceCacheWriteFailed( writeHandle );
+                return;
+                }
+
+            if( ! mingin_writePersistData( writeHandle,
+                                           mx_numSoundBytes,
+                                           mx_soundBytes ) ) {
+                
+                mx_resourceCacheWriteFailed( writeHandle );
+                return;
+                }
+
+            if( ! mx_writeIntToPeristentData(
+                    writeHandle,
+                    (int)sizeof( MaxiginSoundEffect ) ) ) {
+                
+                mx_resourceCacheWriteFailed( writeHandle );
+                return;
+                }
+            
+            if( ! mx_writeIntToPeristentData( writeHandle,
+                                              mx_numSoundEffects ) ) {
+                mx_resourceCacheWriteFailed( writeHandle );
+                return;
+                }
+
+            if( ! mingin_writePersistData(
+                    writeHandle,
+                    mx_numSoundEffects * (int)sizeof( MaxiginSoundEffect ),
+                    (unsigned char *)mx_soundEffects ) ) {
+                
+                mx_resourceCacheWriteFailed( writeHandle );
+                return;
+                }
+            
 
             mingin_endWritePersistData( writeHandle );
             }
@@ -19035,21 +19184,7 @@ static  unsigned char  mx_wavReadingBuffer[ MAXIGIN_WAV_READING_BYTES ];
 
 
 
-typedef struct MaxiginSoundEffect {
 
-    int  numSampleFrames;
-
-    /* first sample first byte position in mx_soundBytes */
-    int  startByte;
-    
-    } MaxiginSoundEffect;
-
-
-static  unsigned char       mx_soundBytes  [ MAXIGIN_MAX_TOTAL_SOUND_BYTES ];
-static  MaxiginSoundEffect  mx_soundEffects[ MAXIGIN_MAX_NUM_SOUND_EFFECTS ];
-
-static  int                 mx_numSoundBytes   =    0;
-static  int                 mx_numSoundEffect  =    0;
 
 
 int maxigin_initSoundEffect( const char  *inBulkResourceName ) {
@@ -19060,8 +19195,31 @@ int maxigin_initSoundEffect( const char  *inBulkResourceName ) {
     int                  sampleBytes;
     MaxiginSoundEffect  *effect;
     int                  numRead;
+    int                  b;
+
+
+
+    if( mx_resourceCacheLoaded ) {
+
+        if( mx_nextCachedSoundHandle < mx_numSoundEffects ) {
+
+            if( maxigin_stringsEqual(
+                    mx_soundEffects[ mx_nextCachedSoundHandle ].
+                        bulkResourceName,
+                    inBulkResourceName ) ) {
+                int  thisHandle = mx_nextCachedSoundHandle;
+                mx_nextCachedSoundHandle ++;
+                return thisHandle;
+                }
+            }
+        maxigin_logString( "Mismatch in resource cache for:  ",
+                           inBulkResourceName );
+
+        mx_resourceCacheBad = 1;
+        }
+
     
-    if( mx_numSoundEffect >= MAXIGIN_MAX_NUM_SOUND_EFFECTS ) {
+    if( mx_numSoundEffects >= MAXIGIN_MAX_NUM_SOUND_EFFECTS ) {
         maxigin_logString( "Failed to load sound effect because too many "
                            "already loaded: ",
                            inBulkResourceName );
@@ -19103,7 +19261,7 @@ int maxigin_initSoundEffect( const char  *inBulkResourceName ) {
         return -1;
         }
 
-    newHandle = mx_numSoundEffect;
+    newHandle = mx_numSoundEffects;
 
     
 
@@ -19112,6 +19270,17 @@ int maxigin_initSoundEffect( const char  *inBulkResourceName ) {
     effect->numSampleFrames = wavFormat.numSampleFrames;
     effect->startByte = mx_numSoundBytes;
 
+
+    b = 0;
+    while( inBulkResourceName[ b ] != '\0'
+           &&
+           b < MAXIGIN_RES_MAX_BULK_NAME_LENGTH - 1 ) {
+
+        effect->bulkResourceName[ b ] = inBulkResourceName[ b ];
+        b++;
+        }
+    effect->bulkResourceName[ b ] = '\0';
+    
 
     /* now read all sample bytes into memory buffer */
 
@@ -19128,7 +19297,9 @@ int maxigin_initSoundEffect( const char  *inBulkResourceName ) {
         return -1;
         }
 
-    mx_numSoundEffect ++;
+    
+
+    mx_numSoundEffects ++;
     mx_numSoundBytes += sampleBytes;
 
     mingin_endReadBulkData( wavFormat.bulkResourceHandle );

@@ -5174,55 +5174,12 @@ int mingin_startAppendPersistData( const char  *inStoreName ) {
     }
 
 
-#define  MN_FILE_BUFFER_SIZE  4096
-
-typedef struct MinginBufferedFile {
-
-        int            fd;
-
-        unsigned char  buffer[ MN_FILE_BUFFER_SIZE ];
-
-        int            inPos;
-        int            outPos;
-        
-    } MinginBufferedFile;
-
-#define  MN_MAX_NUM_BUFFERED_FILES  1000
-
-static  MinginBufferedFile  mnBufferedFiles[ MN_MAX_NUM_BUFFERED_FILES ];
-
-static  int                 mnNumBufferedFiles  =  0;
-
-
 
 int mingin_startReadPersistData( const char  *inStoreName,
                                  int         *outTotalBytes ) {
-    int  fd;
-    int  handle;
-
-    if( mnNumBufferedFiles >= MN_MAX_NUM_BUFFERED_FILES ) {
-        mingin_log( "Mingin:  too many open files.\n" );
-        
-        return -1;
-        }
-
-    fd =  mn_linuxFileOpenRead( mn_settingsDirName,
-                                inStoreName,
-                                outTotalBytes );
-
-    if( fd < 0 ) {
-        return fd;
-        }
-
-    handle = mnNumBufferedFiles;
-    
-    mnNumBufferedFiles ++;
-    
-    mnBufferedFiles[ handle ].fd = fd;
-    mnBufferedFiles[ handle ].inPos = 0;
-    mnBufferedFiles[ handle ].outPos = 0;
-
-    return handle;
+    return mn_linuxFileOpenRead( mn_settingsDirName,
+                                 inStoreName,
+                                 outTotalBytes );
     }
 
 
@@ -5242,89 +5199,23 @@ int mingin_readPersistData( int             inStoreReadHandle,
                             int             inNumBytesToRead,
                             unsigned char  *inByteBuffer ) {
 
-    int  i       =  0;
-    int  inPos   =  mnBufferedFiles[ inStoreReadHandle ].inPos;
-    int  outPos  =  mnBufferedFiles[ inStoreReadHandle ].outPos;
-    
-    while( inPos < outPos
-           &&
-           i < inNumBytesToRead ) {
-
-        inByteBuffer[ i ] =
-            mnBufferedFiles[ inStoreReadHandle ].buffer[ inPos ];
-        
-        inPos ++;
-        i     ++;
-        }
-
-    if( inPos == outPos ) {
-        /* buffer data fully consumed */
-        inPos = 0;
-        outPos = 0;
-        }
-
-    if( i < inNumBytesToRead ) {
-
-        int  numRead  =
-            mn_linuxFileRead( mnBufferedFiles[ inStoreReadHandle ].fd,
-                              inNumBytesToRead - i,
-                              &( inByteBuffer[ i ] ) );
-
-        if( numRead == -1 ) {
-            return -1;
-            }
-        i += numRead;
-        }
-
-    if( i == inNumBytesToRead
-        &&
-        i < MN_FILE_BUFFER_SIZE
-        &&
-        outPos == 0 ) {
-        /* small completed read
-           read to fill buffer */
-        int  numRead  =
-            mn_linuxFileRead(
-                mnBufferedFiles[ inStoreReadHandle ].fd,
-                MN_FILE_BUFFER_SIZE,
-                mnBufferedFiles[ inStoreReadHandle ].buffer );
-
-        if( numRead != -1 ) {
-            outPos = numRead;
-            }
-        }
-
-    mnBufferedFiles[ inStoreReadHandle ].inPos  = inPos;
-    mnBufferedFiles[ inStoreReadHandle ].outPos = outPos;
-    
-
-    return i;
+    return mn_linuxFileRead( inStoreReadHandle,
+                             inNumBytesToRead,
+                             inByteBuffer );
     }
 
 
 
 char mingin_seekPersistData( int  inStoreReadHandle,
                              int  inAbsoluteBytePosition ) {
-
-    mnBufferedFiles[ inStoreReadHandle ].inPos  = 0;
-    mnBufferedFiles[ inStoreReadHandle ].outPos = 0;
-    
-    
-    return mn_linuxFileSeek( mnBufferedFiles[ inStoreReadHandle ].fd,
+    return mn_linuxFileSeek( inStoreReadHandle,
                              inAbsoluteBytePosition );
     }
 
 
 
 int mingin_getPersistDataPosition( int  inStoreReadHandle ) {
-    int  pos  =  mn_linuxFileGetPos( mnBufferedFiles[ inStoreReadHandle ].fd );
-
-    if( pos < 0 ) {
-        return pos;
-        }
-
-    return pos - ( mnBufferedFiles[ inStoreReadHandle ].outPos -
-                   mnBufferedFiles[ inStoreReadHandle ].inPos );
+    return mn_linuxFileGetPos( inStoreReadHandle );
     }
 
 
@@ -5336,7 +5227,7 @@ void mingin_endWritePersistData( int  inStoreWriteHandle ) {
 
 
 void mingin_endReadPersistData( int  inStoreReadHandle ) {
-    close( mnBufferedFiles[ inStoreReadHandle ].fd );
+    close( inStoreReadHandle );
     }
 
 

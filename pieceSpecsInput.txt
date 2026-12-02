@@ -31,7 +31,7 @@ name                     "pawn"
 moveFunction             pawnMove
 repickMoveAtEnd          0
 effectsFunction          nullEffects
-captureMoney             1
+captureMoney             NON_PAWN_CAPTURE_VALUE
 initFunction             defaultPieceInit
 stepFunction             defaultPieceStep
 drawFunction             defaultPieceDraw

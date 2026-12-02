@@ -124,7 +124,7 @@
 
 #define PIECE_CAPTURE_MONEY_LIST( C, V ) \
     V( C,   0,  noPiece,        0                       ) \
-    V( C,   1,  pawn,           1                       ) \
+    V( C,   1,  pawn,           NON_PAWN_CAPTURE_VALUE  ) \
     V( C,   2,  bishop,         NON_PAWN_CAPTURE_VALUE  ) \
     V( C,   3,  knight,         NON_PAWN_CAPTURE_VALUE  ) \
     V( C,   4,  rook,           NON_PAWN_CAPTURE_VALUE  ) \

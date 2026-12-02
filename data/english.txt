@@ -58,8 +58,8 @@ defaults       "Defaults"
 
 drawInstruct   "Draft ## your army"
 
-swapInstructA   "Pick two pieces"
-swapInstructB   "to swap positions"
+swapInstructA   "You can pick two pieces"
+swapInstructB   "to swap their positions"
 
 
 unusedDraws    "Unused draws:"

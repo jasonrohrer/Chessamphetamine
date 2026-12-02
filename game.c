@@ -453,6 +453,16 @@ static void drawDraftLimitLine( void ) {
 
 
 
+static char draftingCanGo( void ) {
+    return draftingPieces
+           &&
+           ( numPiecesPlaced > 1
+             ||
+             drawsLeft == 0 );
+    }
+
+
+
 void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
     
     int   numPixels           =  MAXIGIN_GAME_NATIVE_W * MAXIGIN_GAME_NATIVE_H;
@@ -814,7 +824,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
     moveDiagramWindowDraw();
 
-    if( ( draftingPieces
+    if( ( draftingCanGo()
           ||
           spinning )
         &&
@@ -1985,7 +1995,9 @@ void maxiginGame_step( char  inFinalStep  ) {
         }
     
 
-    if( ! shopShowing
+    if( draftingCanGo()
+        &&
+        ! shopShowing
         &&
         ! deckViewShowing
         &&

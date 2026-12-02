@@ -76,6 +76,7 @@ permanent      "永久"
 level          "關"
 
 gameOverInstruct  "請再 ## 玩一次"
+welcomeInstruct   "歡迎！ ## ## 按下按鈕 ## 開始遊戲"
 
 pickToKeepInstructA  "選擇一枚棋子"
 pickToKeepInstructB  "從上一局保留"

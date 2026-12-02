@@ -76,6 +76,7 @@ permanent      "À vie"
 level          "Niv:"
 
 gameOverInstruct  "Veuillez ## rejouer"
+welcomeInstruct   "Bienvenue! ## ## Appuyez ## pour ## commencer"
 
 pickToKeepInstructA  "Gardez une pièce"
 pickToKeepInstructB  "de la dernière partie"

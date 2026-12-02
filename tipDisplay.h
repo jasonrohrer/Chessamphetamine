@@ -393,14 +393,12 @@ void tipDisplayDraw( int  inCenterX,
 
         maxigin_setLanguageFontIndex( 0 );
 
-        if( tdVertPosToggle ) {
-            inCenterY -= 30;
-            }
+        inCenterY = origCenterY;
         
         if( tdShowGoArrow ) {
 
             int  x    =  inCenterX - 21;
-            int  y    =  inCenterY + 46;
+            int  y    =  inCenterY + 57;
             int  sep  =  13;
             
             for( i = 0;

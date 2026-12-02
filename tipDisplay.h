@@ -32,7 +32,8 @@ void tipDisplaySet( int   inMessageKeyA,
                     int   inNumber,
                     int   inMessageKeyB,
                     char  inPriority,
-                    char  inVertPosToggle );
+                    char  inVertPosToggle,
+                    char  inShowGoArrow );
 
 /* returns 1 if a message is set and higher than 0 priority.
    returns 0 as soon as the message expires and starts to fade,
@@ -62,31 +63,42 @@ void tipDisplayClear( void );
 
 #include "memoryRegister.h"
 #include "speed.h"
+#include "liveValueTest.h"
 
 
 #define  TD_MAX_NUM_LINES     5
 #define  TD_MAX_LINE_LENGTH  20
 
 
-static  int            tdMessageKeyA    =  -1;
-static  int            tdMessageKeyB    =  -1;
-static  int            tdNumber         =  -1;
-static  char           tdPriority       =  0;
-static  unsigned char  tdFade           =  0;
-static  int            tdStepsSinceSet  =  0;
+static  int            tdMessageKeyA    =   -1;
+static  int            tdMessageKeyB    =   -1;
+static  int            tdNumber         =   -1;
+static  char           tdPriority       =    0;
+static  unsigned char  tdFade           =    0;
+static  int            tdStepsSinceSet  =    0;
 
 static  int            tdFadePoint      =  255;
 
 /* tips can be in two different vertical positions */
-static  char           tdVertPosToggle  =  0;
+static  char           tdVertPosToggle  =    0;
+static  char           tdShowGoArrow    =    0;
 
 static  int            tdNumLines;
 static  char           tdLines[ TD_MAX_NUM_LINES ][ TD_MAX_LINE_LENGTH ];
 
+static  int            tdGoArrowSprite  =   -1;
 
 
 
 void tipDisplayInit( void ) {
+
+    tdGoArrowSprite = maxigin_initSprite( "goButtonArrow.tga" );
+
+    if( tdGoArrowSprite != -1 ) {
+        maxigin_initMakeGlowSprite( tdGoArrowSprite,
+                                    4,
+                                    2 );
+        }
 
     REGISTER_VAL_MEM( tdMessageKeyA );
     REGISTER_VAL_MEM( tdMessageKeyB );
@@ -95,6 +107,7 @@ void tipDisplayInit( void ) {
     REGISTER_VAL_MEM( tdFade );
     REGISTER_VAL_MEM( tdStepsSinceSet );
     REGISTER_VAL_MEM( tdVertPosToggle );
+    REGISTER_VAL_MEM( tdShowGoArrow );
     }
 
 
@@ -103,7 +116,8 @@ void tipDisplaySet( int   inMessageKeyA,
                     int   inNumber,
                     int   inMessageKeyB,
                     char  inPriority,
-                    char  inVertPosToggle ) {
+                    char  inVertPosToggle,
+                    char inShowGoArrow ) {
 
     if( tdFade >= 255
         &&
@@ -118,6 +132,7 @@ void tipDisplaySet( int   inMessageKeyA,
     tdNumber        = inNumber;
     tdPriority      = inPriority;
     tdVertPosToggle = inVertPosToggle;
+    tdShowGoArrow   = inShowGoArrow;
     
 
     if( tdMessageKeyA != -1
@@ -297,7 +312,7 @@ void tipDisplayDraw( int  inCenterX,
 
     int  lineSpace    =  -1;
     int  origCenterY  =  inCenterY;
-    
+    int  i;
     
     if( tdFade > 0 ) {
 
@@ -377,6 +392,28 @@ void tipDisplayDraw( int  inCenterX,
         
 
         maxigin_setLanguageFontIndex( 0 );
+
+        if( tdVertPosToggle ) {
+            inCenterY -= 30;
+            }
+        
+        if( tdShowGoArrow ) {
+
+            int  x    =  inCenterX - 21;
+            int  y    =  inCenterY + 46;
+            int  sep  =  13;
+            
+            for( i = 0;
+                 i < 3;
+                 i   ++ ) {
+
+                maxigin_drawSprite( tdGoArrowSprite,
+                                    x,
+                                    y );
+                x += sep;
+                }
+
+            }
         }
     }
 

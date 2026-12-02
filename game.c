@@ -134,6 +134,7 @@ static  int            lang_speed;
 static  int            lang_drawInstruct;
 static  int            lang_level;
 static  int            lang_gameOverInstruct;
+static  int            lang_welcomeInstruct;
 static  int            lang_swapInstructA;
 static  int            lang_swapInstructB;
 
@@ -3441,18 +3442,28 @@ void maxiginGame_step( char  inFinalStep  ) {
                        -1,
                        -1,
                        0,
-                       0);
+                       0,
+                       0 );
         }
     
     if( isNewGameWaiting() ) {
 
+        int   key   =  lang_gameOverInstruct;
+        char  vert  =  0;
+        
+        if( ! firstDraftingStarted ) {
+            key   = lang_welcomeInstruct;
+            vert = 1;
+            }
+
         unlocksToggleDifficultyPicking( 1 );
 
-        tipDisplaySet( lang_gameOverInstruct,
+        tipDisplaySet( key,
                        -1,
                        -1,
                        0,
-                       0 );
+                       vert,
+                       1 );
         }
     else {
         unlocksToggleDifficultyPicking( 0 );
@@ -4334,6 +4345,7 @@ void maxiginGame_init( void ) {
     lang_drawInstruct     = maxigin_initTranslationKey( "drawInstruct" );
     lang_level            = maxigin_initTranslationKey( "level" );
     lang_gameOverInstruct = maxigin_initTranslationKey( "gameOverInstruct" );
+    lang_welcomeInstruct  = maxigin_initTranslationKey( "welcomeInstruct" );
     lang_swapInstructA    = maxigin_initTranslationKey( "swapInstructA" );
     lang_swapInstructB    = maxigin_initTranslationKey( "swapInstructB" );
     
@@ -4644,13 +4656,14 @@ void maxiginGame_init( void ) {
         sideBoardForceFullLift();
         }
 
-    /* default to showing new game instruction from very first
+    /* default to showing welcome instruction from very first
        frame if there's no saved game */
-    tipDisplaySet( lang_gameOverInstruct,
+    tipDisplaySet( lang_welcomeInstruct,
                    -1,
                    -1,
                    0,
-                   0 );
+                   0,
+                   1 );
 
     REGISTER_VAL_MEM( boardState );
     REGISTER_VAL_MEM( postMoveCaptured );

@@ -120,6 +120,7 @@ void speedLeverStep( int  inChangeSound ) {
                            100 / slowDownFactor,
                            -1,
                            1,
+                           0,
                            0 );
             
             if( maxigin_isButtonDown( leverPointerActionHandle ) ) {

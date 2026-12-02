@@ -1177,6 +1177,7 @@ void unlocksStep( int  inPosX,
                            -1,
                            -1,
                            1,
+                           0,
                            0 );
             }
         else if( nextQuestUnlockLevel < 6 ) {
@@ -1186,6 +1187,7 @@ void unlocksStep( int  inPosX,
                 -1,
                 -1,
                 1,
+                0,
                 0 );
             }
         else {
@@ -1193,6 +1195,7 @@ void unlocksStep( int  inPosX,
                            -1,
                            -1,
                            1,
+                           0,
                            0 );
             }
 
@@ -1256,6 +1259,7 @@ void unlocksStep( int  inPosX,
                        level,
                        lang_lockedB,
                        1,
+                       0,
                        0 );
         }
     else if( winOver ) {
@@ -1266,6 +1270,7 @@ void unlocksStep( int  inPosX,
                            -1,
                            -1,
                            1,
+                           0,
                            0 );
 
             }
@@ -1282,6 +1287,7 @@ void unlocksStep( int  inPosX,
                            level,
                            lang_winB,
                            1,
+                           0,
                            0 );
             }
         }

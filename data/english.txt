@@ -79,6 +79,7 @@ level          "Lvl:"
 
 gameOverInstruct  "Please ## Play ## Again"
 
+welcomeInstruct "Welcome! ## ## Press ## Button ## To Start"
 
 pickToKeepInstructA  "Pick a piece to keep"
 pickToKeepInstructB  "from your previous run"

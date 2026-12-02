@@ -321,6 +321,7 @@ void moneyStep( void ) {
                        moneyLabeledAdd,
                        -1,
                        2,
+                       0,
                        0 );
         }
     
@@ -475,7 +476,8 @@ void moneyStep( void ) {
                        unusedDraws,
                        -1,
                        2,
-                       1 );
+                       1,
+                       0 );
         }
     
 

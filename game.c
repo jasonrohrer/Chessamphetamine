@@ -203,44 +203,45 @@ static long           stepMSec                    =  0;
 
 static  int            boardCenterX;
 static  int            boardCenterY;
-static  int            boardSlideUp            =    0;
-static  int            boardSlideUpMax         =  100;
-static  int            shopSlideUp             =    0;
+static  int            boardSlideUp                 =    0;
+static  int            boardSlideUpMax              =  100;
+static  int            shopSlideUp                  =    0;
 
-static  char           shopShowing             =    0;
-static  char           shopDone                =    0;
-static  char           sideBoardShowing        =    0;
-static  char           sideBoardRedrawDone     =    0;
-static  char           sideBoardRedrawBlocked  =    0;
-static  char           deckViewShowing         =    0;
-static  char           deckViewDone            =    0;
-static  char           pickToKeepShowing       =    0;
-static  char           pickToKeepDone          =    0;
+static  char           shopShowing                  =    0;
+static  char           shopDone                     =    0;
+static  char           sideBoardShowing             =    0;
+static  char           sideBoardRedrawDone          =    0;
+static  char           sideBoardRedrawBlocked       =    0;
+static  char           deckViewShowing              =    0;
+static  char           deckViewDone                 =    0;
+static  char           pickToKeepShowing            =    0;
+static  char           pickToKeepDone               =    0;
 
-static  ChessPiece     infoPanelPiece          =  noPiece;
-static  ChessPiece     infoPanelLastPiece      =  noPiece;
-static  unsigned char  infoPanelFade           =    0;
-static  char           sideBoardHadController  =    0;
-static  char           heartsGainWaiting       =    0;
+static  ChessPiece     infoPanelPiece               =  noPiece;
+static  ChessPiece     infoPanelLastPiece           =  noPiece;
+static  unsigned char  infoPanelFade                =    0;
+static  char           sideBoardHadController       =    0;
+static  char           heartsGainWaiting            =    0;
+static  char           infoPanelPieceFromSideboard  =    0;
 
-static  int            preSideBoardX           =   -1;
-static  int            preSideBoardY           =   -1;
+static  int            preSideBoardX                =   -1;
+static  int            preSideBoardY                =   -1;
 
-static  unsigned char  sideBoardDestSpotFade   =    0;
+static  unsigned char  sideBoardDestSpotFade        =    0;
 
 static  int            swapLineSprites    [ 4 ];
 static  int            swapLineVertSprites[ 3 ];
 static  int            swapLineStemSprite;
 
-static  int            successfulSwapCount     =    0;
+static  int            successfulSwapCount          =    0;
 
-static  int            logoBaseSprite          =   -1;
-static  int            logoPulseSprite         =   -1;
-static  int            logoPulseGlintSprite    =   -1;
+static  int            logoBaseSprite               =   -1;
+static  int            logoPulseSprite              =   -1;
+static  int            logoPulseGlintSprite         =   -1;
 
-static  unsigned char  logoFade                =    0;
-static  int            logoGlintXPos           =    0;
-static  char           logoGlintSpeed          =    1;
+static  unsigned char  logoFade                     =    0;
+static  int            logoGlintXPos                =    0;
+static  char           logoGlintSpeed               =    1;
 
 
 /* 0 for no mark
@@ -932,7 +933,9 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
             ||
             shopShowing
             ||
-            pickToKeepShowing ) {
+            pickToKeepShowing
+            ||
+            infoPanelPieceFromSideboard ) {
             showDeployCost = 1;
             }
         
@@ -1907,6 +1910,8 @@ static void startDraftingPieces( void ) {
 static void forceInfoPanelPiece( ChessPiece  inPiece ) {
 
     if( inPiece != infoPanelPiece ) {
+        infoPanelPieceFromSideboard = 0;
+        
         infoPanelLastPiece = infoPanelPiece;
         infoPanelPiece = inPiece;
         clearInfoPanelPieceMoveMarkers();
@@ -2574,6 +2579,7 @@ void maxiginGame_step( char  inFinalStep  ) {
                     /* and don't bother landing on our own king */
                         
                     sideBoardHadController = 0;
+                    infoPanelPieceFromSideboard = 0;
 
                     if( preSideBoardY != -1
                         &&
@@ -2737,7 +2743,9 @@ void maxiginGame_step( char  inFinalStep  ) {
                             &&
                             mouseY < cY + squareR ) {
 
-                            infoPanelPiece = boardState.grid[y][x];
+                            infoPanelPiece = boardState.grid[ y ][ x ];
+                            infoPanelPieceFromSideboard = 0;
+                            
                             panRow = y;
                             panCol = x;
                             
@@ -3502,10 +3510,14 @@ void maxiginGame_step( char  inFinalStep  ) {
                                             &sY );
 
         newInfoPiece   =  sideBoardStep( examinePieceSound,
-                                                     pickFailedSound,
-                                                     blockPurchase,
-                                                     &pickedPiece,
-                                                     &sideBoardDestSpotFade );
+                                         pickFailedSound,
+                                         blockPurchase,
+                                         &pickedPiece,
+                                         &sideBoardDestSpotFade );
+
+        if( newInfoPiece != noPiece ) {
+            infoPanelPieceFromSideboard = 1;
+            }
         
         if( pickedPiece != noPiece ) {
 
@@ -3691,6 +3703,8 @@ void maxiginGame_step( char  inFinalStep  ) {
     if( shopShowing
         &&
         ! deckViewShowing ) {
+
+        infoPanelPieceFromSideboard = 0;
 
         if( ! shopDone ) {
             
@@ -4706,6 +4720,7 @@ void maxiginGame_init( void ) {
     REGISTER_VAL_MEM( infoPanelPiece );
     REGISTER_VAL_MEM( infoPanelLastPiece );
     REGISTER_VAL_MEM( infoPanelFade );
+    REGISTER_VAL_MEM( infoPanelPieceFromSideboard );
 
     REGISTER_VAL_MEM( sideBoardHadController );
 

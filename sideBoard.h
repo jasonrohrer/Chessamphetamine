@@ -446,11 +446,11 @@ ChessPiece sideBoardStep( int             inPieceLiftSound,
     int            pointerX;
     int            pointerY;
     int            i;
-    int            r                    =  speedGetStepsPerSecond();
-    int            deltaFade            =  ( 20 * 60 ) / r;
-    char           liftPhaseDone        =  0;
-    char           controllerMovedSlot  =  0;
-    unsigned char  maxFade              =  0;
+    int            r              =  speedGetStepsPerSecond();
+    int            deltaFade      =  ( 20 * 60 ) / r;
+    char           liftPhaseDone  =  0;
+    char           slotChanged    =  0;
+    unsigned char  maxFade        =  0;
 
     sbPurchaseBlocked = inBlockPurchase;
 
@@ -463,7 +463,10 @@ ChessPiece sideBoardStep( int             inPieceLiftSound,
     
     if( maxigin_getActivePointerLocation( &pointerX,
                                           &pointerY ) ) {
+        int  wasOverSlot  =  -1;
+        
         if( sbOverSlot != -1 ) {
+            wasOverSlot = sbOverSlot;
             sbPrevSlot = sbOverSlot;
             }
         sbOverSlot = -1;
@@ -477,14 +480,22 @@ ChessPiece sideBoardStep( int             inPieceLiftSound,
 
             if( p != noPiece ) {
 
-                if( getPixelOverPiece( p | CHESS_WHITE,
-                                       sbSlotPosX[i],
-                                       sbSlotPosY[i],
-                                       pointerX,
-                                       pointerY ) ) {
+                if( getPixelOverPieceHitbox( p | CHESS_WHITE,
+                                             sbSlotPosX[i],
+                                             sbSlotPosY[i],
+                                             pointerX,
+                                             pointerY ) ) {
 
                     sbOverSlot = i;
                     sbPrevSlot = i;
+
+                    if( wasOverSlot != -1
+                        &&
+                        sbOverSlot != wasOverSlot ) {
+                        
+                        slotChanged = 1;
+                        }
+                        
 
                     if( sbLift[ sbOverSlot ] == 0 ) {
                         sbHighlightFade[ sbOverSlot ] = 255;
@@ -513,7 +524,7 @@ ChessPiece sideBoardStep( int             inPieceLiftSound,
                 }
             sbPrevSlot = sbOverSlot;
             
-            controllerMovedSlot = 1;
+            slotChanged = 1;
             sbHighlightFade[ sbOverSlot ] = 255;
             unlocksCancelViewer();
             }
@@ -524,7 +535,7 @@ ChessPiece sideBoardStep( int             inPieceLiftSound,
                 }
             sbPrevSlot = sbOverSlot;
             
-            controllerMovedSlot = 1;
+            slotChanged = 1;
             if( sbLift[ sbOverSlot ] == 0 ) {
                 sbHighlightFade[ sbOverSlot ] = 255;
                 }
@@ -659,7 +670,7 @@ ChessPiece sideBoardStep( int             inPieceLiftSound,
         sbActionDown = 0;
         }
 
-    if( controllerMovedSlot ) {
+    if( slotChanged ) {
         /* return noPiece for one step, to allow piece info panel
            to fade slightly, and so that game will play sound */
         return noPiece;

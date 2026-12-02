@@ -848,11 +848,11 @@ ChessPiece shopStep( int  inPickFailedSound,
                 int  pieceXBase  =  shopCenterX + shopSlotPosX[i];
                 int  pieceYBase  =  shopCenterY + shopSlotPosY[i];
                 
-                if( getPixelOverPiece( p | CHESS_WHITE,
-                                       pieceXBase,
-                                       pieceYBase,
-                                       pointerX,
-                                       pointerY ) ) {
+                if( getPixelOverPieceHitbox( p | CHESS_WHITE,
+                                             pieceXBase,
+                                             pieceYBase,
+                                             pointerX,
+                                             pointerY ) ) {
 
                     shopSelectedSlot = i;
                     shopSlotHighlightFade[ i ] = 255;

@@ -252,11 +252,11 @@ ChessPiece pickToKeepStep( void ) {
 
             if( p != noPiece ) {
 
-                if( getPixelOverPiece( p | CHESS_WHITE,
-                                       pickSlotsX[ i ],
-                                       pickSlotsY[ i ],
-                                       pointerX,
-                                       pointerY ) ) {
+                if( getPixelOverPieceHitbox( p | CHESS_WHITE,
+                                             pickSlotsX[ i ],
+                                             pickSlotsY[ i ],
+                                             pointerX,
+                                             pointerY ) ) {
 
                     pickOverChoice = i;
                     pickSlotsFade[ i ] = 255;

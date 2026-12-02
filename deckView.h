@@ -472,11 +472,11 @@ ChessPiece deckViewStep( int  inPageSound ) {
 
             if( p != noPiece ) {
 
-                if( getPixelOverPiece( p | CHESS_WHITE,
-                                       deckViewSlotPosX[i],
-                                       deckViewSlotPosY[i],
-                                       pointerX,
-                                       pointerY ) ) {
+                if( getPixelOverPieceHitbox( p | CHESS_WHITE,
+                                             deckViewSlotPosX[i],
+                                             deckViewSlotPosY[i],
+                                             pointerX,
+                                             pointerY ) ) {
 
                     deckViewOverSlot = i;
                     deckViewHighlightFade[ i ] = 255;

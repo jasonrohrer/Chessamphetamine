@@ -159,6 +159,12 @@ char getPixelOverPiece( ChessPiece  inPiece,
                         int         inNativeScreenY );
 
 
+char getPixelOverPieceHitbox( ChessPiece  inPiece,
+                              int         inBaseCenterX,
+                              int         inBaseCenterY,
+                              int         inNativeScreenX,
+                              int         inNativeScreenY );
+
 
 void drawPieceHighlight( ChessPiece     inPiece,
                          int            inBaseCenterX,
@@ -1122,6 +1128,37 @@ char getPixelOverPiece( ChessPiece  inPiece,
         }
     return 0;
     }
+
+
+
+char getPixelOverPieceHitbox( ChessPiece  inPiece,
+                              int         inBaseCenterX,
+                              int         inBaseCenterY,
+                              int         inNativeScreenX,
+                              int         inNativeScreenY ) {
+    /* all pieces have same hitbox */
+
+    int  leftX   =  inBaseCenterX - 9;
+    int  rightX  =  inBaseCenterX + 8;
+    int  topY    =  inBaseCenterY - 30;
+    int  botY    =  inBaseCenterY + 5;
+
+    (void)inPiece;
+
+    if( inNativeScreenX >= leftX
+        &&
+        inNativeScreenX <= rightX
+        &&
+        inNativeScreenY >= topY
+        &&
+        inNativeScreenY <= botY ) {
+        
+        return 1;
+        }
+    
+    return 0;
+    }
+
 
 
 

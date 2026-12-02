@@ -3579,7 +3579,18 @@ void maxiginGame_step( char  inFinalStep  ) {
             
             /* press attempt */
 
-            if( sideBoardIsRedrawHelpful() ) {
+            /* disable "helpful" detection for redraws,
+               becuase it's too confusing for the button to stop
+               working when there are still redraws left.
+               
+               Redraws used to cost more and more money, so we really wanted
+               to prevent them from shooting themselves in the foot before,
+               but now it's fine if they waste their last redraws
+               cycling through the same stuff */
+            
+            if( 1
+                ||
+                sideBoardIsRedrawHelpful() ) {
                 
                 if( drawsLeft <= 0
                     &&

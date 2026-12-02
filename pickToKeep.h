@@ -230,7 +230,7 @@ ChessPiece pickToKeepStep( void ) {
     int   r                    =  speedGetStepsPerSecond();
     int   deltaFade            =  ( 20 * 60 ) / r;
     
-    char  controllerMovedSlot  =  0;
+    char  slotChanged  =  0;
     char  finalPickMade        =  0;
 
     if( unlocksIsViewerActive()
@@ -241,6 +241,8 @@ ChessPiece pickToKeepStep( void ) {
     
     if( maxigin_getActivePointerLocation( &pointerX,
                                           &pointerY ) ) {
+
+        int  oldSlot  =  pickOverChoice;
         
         pickOverChoice = -1;
         
@@ -261,6 +263,12 @@ ChessPiece pickToKeepStep( void ) {
                     pickOverChoice = i;
                     pickSlotsFade[ i ] = 255;
                     pickMadeWithController = 0;
+
+                    if( oldSlot != -1
+                        &&
+                        pickOverChoice != oldSlot ) {
+                        slotChanged = 1;
+                        }
                     break;
                     }
                 }
@@ -319,7 +327,7 @@ ChessPiece pickToKeepStep( void ) {
 
             if( old != pickOverChoice ) {
                 if( old != -1 ) {
-                    controllerMovedSlot = 1;
+                    slotChanged = 1;
                     }
                 unlocksCancelViewer();
                 }
@@ -367,7 +375,7 @@ ChessPiece pickToKeepStep( void ) {
             }
         }
 
-    if( controllerMovedSlot ) {
+    if( slotChanged ) {
         /* return noPiece for one step, to allow piece info panel
            to fade slightly, and so that game will play sound */
         

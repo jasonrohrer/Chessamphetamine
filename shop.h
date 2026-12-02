@@ -770,7 +770,7 @@ ChessPiece shopStep( int  inPickFailedSound,
     int   r                    =  speedGetStepsPerSecond();
     int   deltaFade            =  ( 20 * 60 ) / r;
     int   liftPhaseDone        =  0;
-    char  controllerMovedSlot  =  0;
+    char  slotChanged  =  0;
     
 
     if( ! shopAllLocked
@@ -832,6 +832,7 @@ ChessPiece shopStep( int  inPickFailedSound,
                                           &pointerY ) ) {
 
         char  overAnyLocks  =  0;
+        int   oldSlot       =  shopSelectedSlot;
 
         shopSlotPickedWithController = 0;
         
@@ -856,6 +857,12 @@ ChessPiece shopStep( int  inPickFailedSound,
 
                     shopSelectedSlot = i;
                     shopSlotHighlightFade[ i ] = 255;
+
+                    if( oldSlot != -1
+                        &&
+                        shopSelectedSlot != oldSlot ) {
+                        slotChanged = 1;
+                        }
                     break;
                     }
 
@@ -943,7 +950,7 @@ ChessPiece shopStep( int  inPickFailedSound,
                     }
 
                 if( shopSelectedSlot != start ) {
-                    controllerMovedSlot = 1;
+                    slotChanged = 1;
                     }
 
                 unlocksCancelViewer();
@@ -1099,7 +1106,7 @@ ChessPiece shopStep( int  inPickFailedSound,
         shopActionDown = 1;
         }
 
-    if( controllerMovedSlot ) {
+    if( slotChanged ) {
         /* return noPiece for one step, to allow piece info panel
            to fade slightly, and so that game will play sound */
         return noPiece;

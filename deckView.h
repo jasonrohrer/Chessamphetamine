@@ -422,7 +422,7 @@ ChessPiece deckViewStep( int  inPageSound ) {
     int   r          =  speedGetStepsPerSecond();
     int   deltaFade  =  ( 20 * 60 ) / r;
 
-    char  controllerMovedSlot  =  0;
+    char  slotChanged  =  0;
 
     
     if( deckViewPageNumber > 0 ) {
@@ -455,6 +455,8 @@ ChessPiece deckViewStep( int  inPageSound ) {
     
     if( maxigin_getActivePointerLocation( &pointerX,
                                           &pointerY ) ) {
+
+        int  oldOverSlot  =  deckViewOverSlot;
         
         deckViewOverSlot = -1;
         
@@ -480,6 +482,13 @@ ChessPiece deckViewStep( int  inPageSound ) {
 
                     deckViewOverSlot = i;
                     deckViewHighlightFade[ i ] = 255;
+
+                    if( oldOverSlot != -1
+                        &&
+                        deckViewOverSlot != oldOverSlot ) {
+                        
+                        slotChanged = 1;
+                        }
                     break;
                     }
                 }
@@ -529,7 +538,7 @@ ChessPiece deckViewStep( int  inPageSound ) {
 
             if( old != deckViewOverSlot ) {
                 if( old != -1 ) {
-                    controllerMovedSlot = 1;
+                    slotChanged = 1;
                     }
                 unlocksCancelViewer();
                 }
@@ -561,7 +570,7 @@ ChessPiece deckViewStep( int  inPageSound ) {
         }
     
 
-    if( controllerMovedSlot ) {
+    if( slotChanged ) {
         /* return noPiece for one step, to allow piece info panel
            to fade slightly, and so that game will play sound */
         

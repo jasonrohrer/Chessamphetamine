@@ -137,6 +137,7 @@ static  int            lang_gameOverInstruct;
 static  int            lang_welcomeInstruct;
 static  int            lang_swapInstructA;
 static  int            lang_swapInstructB;
+static  int            lang_nextPieceInstruct;
 
 static  int            lang_readyCount;
 static  int            lang_discardCount;
@@ -232,6 +233,8 @@ static  unsigned char  sideBoardDestSpotFade        =    0;
 static  int            swapLineSprites    [ 4 ];
 static  int            swapLineVertSprites[ 3 ];
 static  int            swapLineStemSprite;
+static  int            nextLineVertSprites[ 3 ];
+
 
 static  int            successfulSwapCount          =    0;
 
@@ -1390,6 +1393,75 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                         } 
                     }
                 }
+            
+            if( ! mulitpleTypes
+                &&
+                sideBoardDestSpotFade > 0
+                &&
+                ! unlocksGetFourthRowToggleAvailable() ) {
+
+                /* draw instruct for next piece placement */
+                
+                formationSpotGet( numPiecesPlaced,
+                                  &spotX,
+                                  &spotY );
+                
+                maxigin_drawResetColor();
+
+                maxigin_drawSetAlpha( sideBoardDestSpotFade );
+                
+                maxigin_setLanguageFontIndex( 1 );
+
+                maxigin_drawLangText( lang_nextPieceInstruct,
+                                      boardCenterX,
+                                      boardCenterY - BOARD_SQUARE_SIZE / 2,
+                                      MAXIGIN_CENTER );
+
+                maxigin_setLanguageFontIndex( 0 );
+
+                maxigin_drawSprite( swapLineStemSprite,
+                                    boardCenterX,
+                                    boardCenterY + 1 );
+
+                if( spotX >= BW / 2 ) {
+
+                    int  swapI   =  spotX -  BW / 2;
+                    int  lineLen =  13 + 25 * swapI;
+
+                    maxigin_drawSprite( swapLineSprites[ swapI ],
+                                        boardCenterX + lineLen / 2,
+                                        boardCenterY + 5 );
+                    }
+                
+                if( spotX < BW / 2 ) {
+
+                    int  swapI   =  ( BW / 2 - 1 ) - spotX;
+                    int  lineLen =  13 + 25 * swapI;
+                    int  extra   =  0;
+
+                    if( lineLen % 2 != 0 ) {
+                        extra = -1;
+                        }
+
+                    maxigin_drawSprite( swapLineSprites[ swapI ],
+                                        boardCenterX - lineLen / 2 + extra,
+                                        boardCenterY + 5 );
+                    }
+
+                if( spotY >= 5 ) {
+
+                    int  swapI  =  spotY - 5;
+                    int  lineLen =  45 + 25 * swapI;
+
+                    maxigin_drawSprite( nextLineVertSprites[ swapI ],
+                                        boardCenterX +
+                                        BOARD_SQUARE_SIZE * ( spotX - 4 ) +
+                                        BOARD_SQUARE_SIZE / 2,
+                                        boardCenterY + lineLen / 2 + 1 );
+
+                    }
+                }
+            
             } 
 
         
@@ -4293,6 +4365,10 @@ void maxiginGame_init( void ) {
     swapLineVertSprites[ 0 ] = maxigin_initSprite( "swapLineVert1.tga" );
     swapLineVertSprites[ 1 ] = maxigin_initSprite( "swapLineVert2.tga" );
     swapLineVertSprites[ 2 ] = maxigin_initSprite( "swapLineVert3.tga" );
+    
+    nextLineVertSprites[ 0 ] = maxigin_initSprite( "nextLineVert1.tga" );
+    nextLineVertSprites[ 1 ] = maxigin_initSprite( "nextLineVert2.tga" );
+    nextLineVertSprites[ 2 ] = maxigin_initSprite( "nextLineVert3.tga" );
 
     for( i = 0;
          i < 4;
@@ -4307,6 +4383,9 @@ void maxiginGame_init( void ) {
          i   ++ ) {
         
         maxigin_initMakeGlowSprite( swapLineVertSprites[ i ],
+                                    4,
+                                    2 );
+        maxigin_initMakeGlowSprite( nextLineVertSprites[ i ],
                                     4,
                                     2 );
         }
@@ -4385,6 +4464,8 @@ void maxiginGame_init( void ) {
     lang_welcomeInstruct  = maxigin_initTranslationKey( "welcomeInstruct" );
     lang_swapInstructA    = maxigin_initTranslationKey( "swapInstructA" );
     lang_swapInstructB    = maxigin_initTranslationKey( "swapInstructB" );
+    lang_nextPieceInstruct
+        = maxigin_initTranslationKey( "nextPieceInstruct" );
     
     lang_unlockView       = maxigin_initTranslationKey( "unlockView" );
     lang_shopLock         = maxigin_initTranslationKey( "shopLock" );

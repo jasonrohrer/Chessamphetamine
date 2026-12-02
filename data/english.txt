@@ -61,6 +61,8 @@ drawInstruct   "Draft ## your army"
 swapInstructA   "You can pick two pieces"
 swapInstructB   "to swap their positions"
 
+nextPieceInstruct "Next piece goes here"
+
 
 unusedDraws    "Unused draws:"
 
@@ -83,6 +85,7 @@ welcomeInstruct "Welcome! ## ## Press ## Button ## To Start"
 
 pickToKeepInstructA  "Pick a piece to keep"
 pickToKeepInstructB  "from your previous run"
+
 
 
 unlockDes      "Permanent Unlock"

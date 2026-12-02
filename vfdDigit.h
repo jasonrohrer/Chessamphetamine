@@ -33,7 +33,8 @@ void vfdDigitDrawNumber( int  inNumber,
                          int  inCenterX,
                          int  inCenterY );
 
-
+void vfdDrawRuble( int  inCenterX,
+                   int  inCenterY );
 
 
 
@@ -51,6 +52,7 @@ void vfdDigitDrawNumber( int  inNumber,
 
 static  int  vfdSegmentSprites[ NUM_SEGMENTS ];
 static  int  vfdDimSprite;
+static  int  vfdRubleSprite;
 
 /* x, then y, from center */
 static  int  vfdSegmentOffsets[ NUM_SEGMENTS ][ 2 ] = { {  2, -7 },
@@ -164,6 +166,12 @@ void vfdDigitInit( void ) {
             vfdLetterMapping[ c + 32 ][ i ] = vfdLetterMapping[ c ][ i ];
             }
         }
+
+    vfdRubleSprite = maxigin_initSprite( "vfdRuble.tga" );
+
+    maxigin_initMakeGlowSprite( vfdRubleSprite,
+                                4,
+                                2 );
         
     }
 
@@ -307,6 +315,16 @@ void vfdDigitDrawNumber( int  inNumber,
         
     }
 
+
+
+void vfdDrawRuble( int  inCenterX,
+                   int  inCenterY ) {
+    maxigin_drawResetColor();
+
+    maxigin_drawSprite( vfdRubleSprite,
+                        inCenterX,
+                        inCenterY );
+    }
 
 
 

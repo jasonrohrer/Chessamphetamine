@@ -293,9 +293,12 @@ void moneyDraw( int  inPosX,
         }
 
 
+    vfdDrawRuble( inPosX + 17,
+                  inPosY - 5 );
+    
     vfdDigitDrawNumber( moneyVal,
                         MONEY_DIGITS,
-                        inPosX + 37,
+                        inPosX + 39,
                         inPosY + 1 );
     }
 

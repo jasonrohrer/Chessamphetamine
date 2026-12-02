@@ -800,7 +800,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
     
 
-    moneyDraw( MAXIGIN_GAME_NATIVE_W - 65,
+    moneyDraw( MAXIGIN_GAME_NATIVE_W - 66,
                12 );
 
     unlocksDraw( unlocksX,

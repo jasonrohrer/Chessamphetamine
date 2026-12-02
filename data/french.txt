@@ -59,6 +59,8 @@ drawInstruct   "Composez ## votre armé"
 swapInstructA  "Choisissez deux pièces pour"
 swapInstructB  "intervertir leurs positions"
 
+nextPieceInstruct "La prochaine pièce ira ici"
+
 
 unusedDraws    "Tirages:"
 

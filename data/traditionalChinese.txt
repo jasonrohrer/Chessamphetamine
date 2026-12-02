@@ -56,6 +56,8 @@ drawInstruct   "徵召你 ## 的軍隊"
 swapInstructA   " "
 swapInstructB   "選取兩個棋子交換位置"
 
+nextPieceInstruct "下一枚棋子將放在這裡"
+
 
 unusedDraws    "餘抽："
 

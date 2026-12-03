@@ -71,6 +71,9 @@ bailout        "Bailout:"
 wages          "Wages:"
 
 
+nextAllowance  "Next match allowance:"
+
+
 shopTitle      "Shop!"
 shopInstructA  "Improve your deck!"
 shopInstructB  "Pick a piece to buy it"

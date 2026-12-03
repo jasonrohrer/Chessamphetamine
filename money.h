@@ -25,6 +25,8 @@ void moneyAdd( int  inValToAdd );
 void moneyAddDelayed( int  inValToAdd );
 
 
+int moneyGetNextLevelAllowance( void );
+
 
 
 void moneyAddCapture( ChessPiece  inPiece );
@@ -657,6 +659,14 @@ void moneyAddWages( int  inLevelNumber ) {
 
 void moneyReleaseWages( void ) {
     moneyReleaseLabeled();
+    }
+
+
+
+int moneyGetNextLevelAllowance( void ) {
+    
+    /* fixed at 5 for now */
+    return 5;
     }
 
 

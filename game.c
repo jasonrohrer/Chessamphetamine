@@ -264,7 +264,7 @@ static  int            currentLevel                 =   0;
 
 static  char           gameOver                     =   0;
 
-static  int            startingMoney                =   0;
+static  int            startingMoney                =   8;
 
 static  int            draftingPieces               =   0;
 static  int            numPiecesPlaced              =   0;
@@ -1967,9 +1967,13 @@ static void startDraftingPieces( void ) {
         }
     
 
-    /* give them an allowance for drafting army in each level */
-    moneyAddWages( currentLevel );
-    moneyReleaseWages();
+    /* no wages for now */
+    if( 0 ) {
+        /* give them an allowance for drafting army in each level */
+        moneyAddWages( currentLevel );
+        moneyReleaseWages();
+        }
+    
 
             
     sideBoardRedraw();
@@ -3834,6 +3838,9 @@ void maxiginGame_step( char  inFinalStep  ) {
                 maxigin_playSoundEffect( boardSlideSound,
                                          256 );
                 shopDone = 1;
+
+                /* next level allowance */
+                moneyAdd( moneyGetNextLevelAllowance() );
 
                 /* go on to next level */
 

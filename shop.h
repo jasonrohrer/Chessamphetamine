@@ -86,6 +86,7 @@ void shopPlayPurchaseSound( void );
 #include "pieceSpecs.h"
 
 #include "speed.h"
+#include "liveValueTest.h"
 
 
 
@@ -126,40 +127,43 @@ static  unsigned char  shopSlotHighlightFade [ NUM_SHOP_SLOTS ];
 static  char           shopActionDown                             =   0;
 
 
-static  int            purchaseSound                              =  -1;
-static  int            lockSound                                  =  -1;
+static  int          purchaseSound                 =   -1;
+static  int          lockSound                     =   -1;
 
-static  int            lang_shopTitle                             =  -1;
-static  int            lang_shopInstructA                         =  -1;
-static  int            lang_shopInstructB                         =  -1;
-static  int            lang_sale                                  =  -1;
-static  int            lang_permanent                             =  -1;
+static  int          lang_shopTitle                =   -1;
+static  int          lang_shopInstructA            =   -1;
+static  int          lang_shopInstructB            =   -1;
+static  int          lang_sale                     =   -1;
+static  int          lang_permanent                =   -1;
+static  int          lang_nextAllowance            =   -1;
 
-static  int            rerollButton                               =  -1;
+static  int          rerollButton                  =   -1;
 
-static  int            shopPointerActionHandle                    =  -1;
-static  int            shopActionHandle                           =  -1;
-static  int            shopLockActionHandle                       =  -1;
+static  int          shopPointerActionHandle       =   -1;
+static  int          shopActionHandle              =   -1;
+static  int          shopLockActionHandle          =   -1;
 
-static  int            shopCenterX;
-static  int            shopCenterY;
+static  int          shopCenterX;
+static  int          shopCenterY;
 
-static  MaxiginRand    shopRand;
-static  int            shopOnSaleOneIn                            =  10;
-static  RollInfo       shopOnSaleRoll;
+static  MaxiginRand  shopRand;
+static  int          shopOnSaleOneIn               =   10;
+static  RollInfo     shopOnSaleRoll;
 
-static  int            shopRerollCost;
+static  int          shopRerollCost;
 
-
-static  char           shopSlotPickedWithController               =  0;
+static  char         shopSlotPickedWithController  =    0;
 
 /* show things that are at most double what the player currently has to spend */
-static  int            shopMaxBudgetPercentToShow                 =  200;
+static  int          shopMaxBudgetPercentToShow    =  200;
 
-static  int            shopUnlockedSprite                         =  -1;
-static  int            shopUnlockedClickMaskSprite                =  -1;
-static  int            shopLockedSprite                           =  -1;
-static  int            shopUnlockedYOffset                        =  35;
+static  int          shopUnlockedSprite            =   -1;
+static  int          shopUnlockedClickMaskSprite   =   -1;
+static  int          shopLockedSprite              =   -1;
+static  int          shopUnlockedYOffset           =   35;
+
+static  int          shopNextArrowSprite           =   -1;
+
 
 
 static void shopResetHightlighFades( void ) {
@@ -359,11 +363,18 @@ void shopInit( int  inPointerActionHandle,
     purchaseSound = maxigin_initSoundEffect( "purchase_sd_30.wav" );
     lockSound     = maxigin_initSoundEffect( "lock_sd_6.wav" );
 
-    lang_shopTitle          = maxigin_initTranslationKey( "shopTitle"          );
-    lang_shopInstructA      = maxigin_initTranslationKey( "shopInstructA"      );
-    lang_shopInstructB      = maxigin_initTranslationKey( "shopInstructB"      );
-    lang_sale               = maxigin_initTranslationKey( "sale"               );
-    lang_permanent          = maxigin_initTranslationKey( "permanent"          );
+    lang_shopTitle          = maxigin_initTranslationKey( "shopTitle"     );
+    lang_shopInstructA      = maxigin_initTranslationKey( "shopInstructA" );
+    lang_shopInstructB      = maxigin_initTranslationKey( "shopInstructB" );
+    lang_sale               = maxigin_initTranslationKey( "sale"          );
+    lang_permanent          = maxigin_initTranslationKey( "permanent"     );
+    lang_nextAllowance      = maxigin_initTranslationKey( "nextAllowance" );
+
+    shopNextArrowSprite = maxigin_initSprite( "nextArrow.tga" );
+
+    maxigin_initMakeGlowSprite( shopNextArrowSprite,
+                                4,
+                                2 );
     
     /* all have discount turned off, but potential 50 % discount for now */
     shopIsOnSale[ 0 ] = 0;
@@ -404,7 +415,7 @@ void shopInit( int  inPointerActionHandle,
          i ++ ) {
 
         shopSlotPosX[ i ] =  curPos;
-        shopSlotPosY[ i ] =  0;
+        shopSlotPosY[ i ] =  -10;
 
         curPos += hopSize;
         }
@@ -431,7 +442,7 @@ void shopInit( int  inPointerActionHandle,
                                -1,
                                spriteB,
                                shopCenterX,
-                               shopCenterY + 55,
+                               shopCenterY + 45,
                                1,
                                shopPointerActionHandle,
                                inDynamicRerollButtonHandle,
@@ -547,10 +558,10 @@ void shopReset( void ) {
 void shopDraw( int  inLiftAmount ) {
 
     int  i;
-
     int  shopLiveY  =  shopCenterY - inLiftAmount;
+    int  nextX      =  58;
+    int  nextY      =  89;
     
-
     maxigin_drawResetColor();
 
     maxigin_setLanguageFontIndex( 1 );
@@ -570,6 +581,25 @@ void shopDraw( int  inLiftAmount ) {
                           shopCenterX,
                           shopLiveY - 75,
                           MAXIGIN_CENTER );
+
+    maxigin_drawLangText( lang_nextAllowance,
+                          shopCenterX + nextX,
+                          shopLiveY + nextY,
+                          MAXIGIN_RIGHT );
+
+    colorsApplyMoneyColor();
+
+    numbersToggleBorder( 0 );
+    
+    numberDrawRublesRight( moneyGetNextLevelAllowance(),
+                           shopCenterX + nextX  + 22,
+                           shopLiveY + nextY,
+                           0 );
+
+    maxigin_drawSprite( shopNextArrowSprite,
+                        shopCenterX + nextX  + 34,
+                        shopLiveY + nextY );
+    numbersToggleBorder( 1 );
     
     maxigin_setLanguageFontIndex( 0 );
 
@@ -715,6 +745,14 @@ void shopDraw( int  inLiftAmount ) {
         }
 
     if( inLiftAmount == 0 ) {
+
+        int  buttonX;
+        int  buttonY;
+
+        buttonGetPos( rerollButton,
+                      &buttonX,
+                      &buttonY );
+        
         if( shopAllLocked ) {
             buttonDrawDisabled( rerollButton );
             }
@@ -723,14 +761,14 @@ void shopDraw( int  inLiftAmount ) {
             }
 
         moneyDrawCoin( shopCenterX,
-                       shopLiveY + 66 + 8,
+                       buttonY + 11 + 8,
                        64 );
 
         colorsApplyMoneyColor();
 
         numberDrawCenter( costGet( shopRerollCost ),
                           shopCenterX,
-                          shopLiveY + 66,
+                          buttonY + 11,
                           1 );
         }
     

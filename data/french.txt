@@ -68,6 +68,9 @@ bailout        "Secours:"
 
 wages          "Salaire:"
 
+nextAllowance  "Allocation du prochain match:"
+
+
 shopTitle      "Boutique!"
 shopInstructA  "Améliorez votre deck!"
 shopInstructB  "Choisissez une pièce pour l’acheter"

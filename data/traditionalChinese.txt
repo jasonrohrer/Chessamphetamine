@@ -65,6 +65,8 @@ bailout        "紓困："
 
 wages          "工資："
 
+nextAllowance  "下場對局津貼："
+
 
 shopTitle      "商店！"
 shopInstructA  "強化你的牌組！"

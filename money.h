@@ -39,6 +39,8 @@ int  moneyGetTotal( void );
 void moneyAddUnusedDraws( int  inNumUnused );
 
 
+int moneyGetBailout( int  inLevelNumber );
+
 void moneyAddBailout( int  inLevelNumber );
 void moneyReleaseBailout( void );
 
@@ -598,14 +600,21 @@ char moneyGetSubMessageShowing( void ) {
     }
 
 
+int moneyGetBailout( int  inLevelNumber ) {
+
+    int  val  =  10 + inLevelNumber;
+
+    if( val > 25 ) {
+        return 25;
+        }
+    return val;
+    }
+
 
 void moneyAddBailout( int  inLevelNumber ) {
 
-    moneyLabeledAdd = 10 + inLevelNumber;
+    moneyLabeledAdd = moneyGetBailout( inLevelNumber );
 
-    if( moneyLabeledAdd > 25 ) {
-        moneyLabeledAdd = 25;
-        }
 
     moneyLabeledShowing = 0;
 

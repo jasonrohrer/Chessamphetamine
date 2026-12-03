@@ -1477,7 +1477,14 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         }
 
 
-    
+    maxigin_drawPushClipRectangle( 0,
+                                   MAXIGIN_GAME_NATIVE_W,
+                                   0,
+                                   MAXIGIN_GAME_NATIVE_H - 10 );
+
+    if(0)postMatchReportDraw( boardCenterX,
+                         boardCenterY + 67 );
+    maxigin_drawPopClipRectangle();
     
 
     
@@ -4753,6 +4760,9 @@ void maxiginGame_init( void ) {
                     spinButtonY + 2,
                     MOUSE_CLICK,
                     SPEED );
+
+    postMatchReportInit();
+    
                     
     clearDrawMarkers();
 

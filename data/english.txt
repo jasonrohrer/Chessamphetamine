@@ -152,6 +152,10 @@ everythingUnlocked "Everything ## unlocked"
 unlockMouseOver "Pick a quest"
 
 
+reportCheckmate "Won with checkmate"
+reportCaptured  "Pieces captured"
+reporeRedraws   "Unused redraws"
+reportBailout   "Lost Heart Bailout"
 
 
 

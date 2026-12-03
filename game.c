@@ -3378,7 +3378,7 @@ void maxiginGame_step( char  inFinalStep  ) {
             }
         }
 
-    if( gameOver
+    if( isNewGameWaiting()
         &&
         ! pickToKeepShowing ) {
 

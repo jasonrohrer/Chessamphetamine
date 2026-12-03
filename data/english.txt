@@ -153,10 +153,12 @@ unlockMouseOver "Pick a quest"
 
 
 reportCheckmate "Won with checkmate"
-reportCaptured  "Pieces captured"
-reporeRedraws   "Unused redraws"
+reportCapture   "Piece captured"
+reportCaptures  "Pieces captured"
+reportRedraw    "Unused redraw"
+reportRedraws   "Unused redraws"
 reportBailout   "Lost Heart Bailout"
-
+reportTotal     "Total Earned"
 
 
 pawn           "Pawn"

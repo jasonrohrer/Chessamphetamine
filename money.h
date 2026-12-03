@@ -81,6 +81,8 @@ void moneyForce( int  inVal );
 char moneyGetSubMessageShowing( void );
 
 
+void moneyPlayCoinSound( void );
+
 
 
 #endif
@@ -372,8 +374,7 @@ void moneyStep( void ) {
                         }
                     }
     
-                maxigin_playSoundEffect( coinSound,
-                                         256 );
+                moneyPlayCoinSound();
                 }
             else {
                 if( moneyToAdd <= -50 ) {
@@ -676,6 +677,13 @@ int moneyGetNextLevelAllowance( void ) {
     
     /* fixed at 5 for now */
     return 5;
+    }
+
+
+
+void moneyPlayCoinSound( void ) {
+    maxigin_playSoundEffect( coinSound,
+                             256 );
     }
 
 

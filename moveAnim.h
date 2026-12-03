@@ -158,6 +158,8 @@ void playAddSound( void );
 
 #include "speed.h"
 
+#include "postMatchReport.h"
+
 
 static  int  beepUp       =  -1;
 static  int  beepDown     =  -1;
@@ -499,21 +501,6 @@ static void processCaptureMoney( Captured  *inCaptured,
                                  int        inStartC,
                                  int        inEndC ) {
     int  c;
-    int  anyKing  =  0;
-
-    /* first check if any is a king */
-
-    for( c  = inStartC;
-         c <= inEndC;
-         c ++ ) {
-                    
-        ChessPiece  cp  = inCaptured->pieces[c].p;
-
-        if( ( cp & CHESS_TYPE_MASK ) == king ) {
-            anyKing = 1;
-            }
-        }
-
     
     for( c  = inStartC;
          c <= inEndC;
@@ -521,14 +508,7 @@ static void processCaptureMoney( Captured  *inCaptured,
 
         ChessPiece  cp  = inCaptured->pieces[c].p;
 
-        if( anyKing ) {
-            /* if king is in the capture batch, delay showing money
-               getting added until later, b/c game is over */
-            moneyAddCaptureDelayed( cp );
-            }
-        else {
-            moneyAddCapture( cp );
-            }
+        postMatchReportAddCapture( cp );
         }
     }
 

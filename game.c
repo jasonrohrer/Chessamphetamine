@@ -218,6 +218,9 @@ static  char           deckViewDone                 =    0;
 static  char           pickToKeepShowing            =    0;
 static  char           pickToKeepDone               =    0;
 
+static  char           reportShowing                =    0;
+static  char           reportDone                   =    0;
+
 static  ChessPiece     infoPanelPiece               =  noPiece;
 static  ChessPiece     infoPanelLastPiece           =  noPiece;
 static  unsigned char  infoPanelFade                =    0;
@@ -1477,15 +1480,18 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         }
 
 
-    maxigin_drawPushClipRectangle( 0,
-                                   MAXIGIN_GAME_NATIVE_W,
-                                   0,
-                                   MAXIGIN_GAME_NATIVE_H - 10 );
+    if( reportShowing ) {
 
-    if(0)postMatchReportDraw( boardCenterX,
-                         boardCenterY + 67 );
-    maxigin_drawPopClipRectangle();
-    
+        maxigin_drawPushClipRectangle( 0,
+                                       MAXIGIN_GAME_NATIVE_W,
+                                       0,
+                                       MAXIGIN_GAME_NATIVE_H - 10 );
+
+
+        postMatchReportDraw( boardCenterX,
+                             boardCenterY + 67 );
+        maxigin_drawPopClipRectangle();
+        }
 
     
     if( explodingEndMessageProgress != -1 ) {
@@ -2020,6 +2026,24 @@ static void forceInfoPanelPiece( ChessPiece  inPiece ) {
     }
 
 
+
+
+static void showShop( void ) {
+    playerDeckReshuffle();
+
+    shopShowing = 1;
+    shopDone    = 0;
+
+    postMatchReportReset();
+
+    shopReroll();
+
+    maxigin_playSoundEffect( boardSlideSound,
+                             256 );
+    }
+
+
+
 void maxiginGame_step( char  inFinalStep  ) {
     
     int   r;
@@ -2458,10 +2482,14 @@ void maxiginGame_step( char  inFinalStep  ) {
                                              512 );
                     endMessageColor = CHESS_BLACK;
                     heartsLose();
-                    moneyAddBailout( currentLevel );
+
+                    postMatchReportAddBailout(
+                        moneyGetBailout( currentLevel ) );
 
                     runStatsLogString( "\nlost" );
                     }
+
+                postMatchReportAddUnusedRedraws( drawsLeft );
 
                 chessGameOver = 1;
 
@@ -2514,6 +2542,10 @@ void maxiginGame_step( char  inFinalStep  ) {
                     endMessagePreFadeSteps = 0;
 
                     runStatsLogString( "\ntied" );
+
+                    postMatchReportAddUnusedRedraws( drawsLeft );
+
+                    chessGameOver = 1;
                     }
                 }
             else {
@@ -3222,6 +3254,11 @@ void maxiginGame_step( char  inFinalStep  ) {
                 heartsGain();
                 heartsGainWaiting = 0;
                 }
+
+            if( ! heartsIsDead() ) {
+                reportShowing = 1;
+                reportDone = 0;
+                }
             }
         }
     else if( chessGameOver
@@ -3250,25 +3287,8 @@ void maxiginGame_step( char  inFinalStep  ) {
                 endMessageFade = 0;
                 winnerMessageSpread = -1;
 
-                if( ! heartsIsDead() ) {
+                if( heartsIsDead() ) {
 
-                    playerDeckReshuffle();
-                    
-                    shopShowing = 1;
-                    shopDone    = 0;
-
-                    shopReroll();
-                
-                    maxigin_playSoundEffect( boardSlideSound,
-                                             256 );
-                    
-                    if( drawsLeft > 0 ) {
-                        /* they get money for each unused draw from the
-                           last round too */
-                        moneyAddUnusedDraws( drawsLeft );
-                        }
-                    }
-                else {
                     gameOver = 1;
 
                     runStatsLogString( "\ngameOver" );
@@ -3800,6 +3820,21 @@ void maxiginGame_step( char  inFinalStep  ) {
         maxigin_playSoundEffect( boardSlideSound,
                                  256 );
         }
+
+    if( reportShowing
+        &&
+        ! reportDone ) {
+        reportDone = postMatchReportStep( plunkSound );
+        }
+
+    if( reportShowing
+        &&
+        reportDone ) {
+        
+        reportShowing = 0;
+        showShop();
+        }
+    
 
 
     if( shopShowing
@@ -4910,6 +4945,9 @@ void maxiginGame_init( void ) {
     REGISTER_VAL_MEM( fourthRowOn );
 
     REGISTER_VAL_MEM( shopSlideUp );
+
+    REGISTER_VAL_MEM( reportShowing );
+    REGISTER_VAL_MEM( reportDone );
     
 
     /* trick:

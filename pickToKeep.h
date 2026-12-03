@@ -145,7 +145,7 @@ void pickToKeepSetup( void ) {
 
     int  i;
     
-    playerDeckFullRefresh();
+    playerDeckFullRefresh( 0 );
 
     pickOverChoice = -1;
     pickFinalChoice = noPiece;

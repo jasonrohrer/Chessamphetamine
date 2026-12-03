@@ -73,7 +73,7 @@ int playerDeckGetDiscardCount( void );
 
 
 /* returns all discarded pieces to draw deck */
-void playerDeckFullRefresh( void );
+void playerDeckFullRefresh( char  inPlaySound );
 
 
 
@@ -130,7 +130,7 @@ Deck *playerDeckGetDiscardDeck( void ) {
 
 
 
-void playerDeckFullRefresh( void ) {
+void playerDeckFullRefresh( char inPlaySound ) {
 
     ChessPiece  played  =  deckDraw( &playerDiscardDeck );
 
@@ -140,8 +140,10 @@ void playerDeckFullRefresh( void ) {
         played = deckDraw( &playerDiscardDeck );
         }
 
-    maxigin_playSoundEffect( playerDeckRefreshSound,
-                             256 );
+    if( inPlaySound ) {
+        maxigin_playSoundEffect( playerDeckRefreshSound,
+                                 256 );
+        }
 
     playerDeckReshuffle();
 
@@ -170,7 +172,7 @@ ChessPiece playerDeckDraw( void ) {
            the discard deck.
            Return all discarded pieces  */
 
-        playerDeckFullRefresh(); 
+        playerDeckFullRefresh( 1 ); 
 
         p = deckDraw( &playerDrawDeck );
         }

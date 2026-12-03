@@ -864,11 +864,19 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                                 spinButtonY );
             }
         }
+    else if( reportShowing
+             &&
+             reportDone ) {
+        /* spin button used to close report */
+        spinUnpressedDrawn = 1;
+        }
     else if( shopShowing
              &&
              ! shopDone
              &&
-             ! deckViewShowing ) {
+             ! deckViewShowing
+             &&
+             boardSlideUp >= boardSlideUpMax ) {
 
         /* spin button used to close shop */
         
@@ -2152,7 +2160,9 @@ void maxiginGame_step( char  inFinalStep  ) {
         }
     else if( ! gameOver
              &&
-             ! shopShowing ) {
+             ! shopShowing
+             &&
+             ! reportShowing ) {
         spinButtonHover = 0;
         }
         
@@ -3513,15 +3523,17 @@ void maxiginGame_step( char  inFinalStep  ) {
         
     
 
-    if( shopShowing
-        &&
-        ! shopDone
-        &&
-        ! deckViewShowing ) {
+    if( ( shopShowing
+          &&
+          ! shopDone
+          &&
+          ! deckViewShowing )
+        ||
+        ( reportShowing
+          &&
+          reportDone ) ) {
 
         char  oldHover  =  spinButtonHover;
-
-        spinSeenUnpressed = 1;
 
         if( maxigin_isPointerInsideSprite( spinUnpressedSprite,
                                            spinButtonX,
@@ -3537,6 +3549,8 @@ void maxiginGame_step( char  inFinalStep  ) {
             spinButtonHover = 0;
             }
         }
+
+    
 
 
     
@@ -3830,11 +3844,19 @@ void maxiginGame_step( char  inFinalStep  ) {
     if( reportShowing
         &&
         reportDone ) {
-        
-        reportShowing = 0;
-        showShop();
+
+        if( isSpinPressedDown() ) {
+
+            if( spinSeenUnpressed ) {
+                reportShowing = 0;
+                showShop();
+                }
+            spinSeenUnpressed = 0;
+            }
+        else {
+            spinSeenUnpressed = 1;
+            }
         }
-    
 
 
     if( shopShowing

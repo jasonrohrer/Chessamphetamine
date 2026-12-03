@@ -362,7 +362,7 @@ char postMatchReportStep( int inMoneyMissSound ) {
     
     if( reportBetweenProgress < 100 ) {
 
-        reportBetweenProgress += ( 5 * 60 ) / r;
+        reportBetweenProgress += ( 10 * 60 ) / r;
 
         if( reportBetweenProgress > 100 ) {
             reportBetweenProgress = 100;

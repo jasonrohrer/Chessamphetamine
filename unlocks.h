@@ -762,7 +762,10 @@ void unlocksDraw( int  inPosX,
                             y );
         }
 
-    if( difficultyPickingOn ) {
+    if( difficultyPickingOn
+        &&
+        nextQuestUnlockLevel > 0 ) {
+        
         maxigin_drawAddButtonHint(
             unlockDifficultyActionHandle,
             nextQuestPosX + inPosX - 11,

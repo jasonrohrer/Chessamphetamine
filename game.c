@@ -220,6 +220,7 @@ static  char           pickToKeepShowing            =    0;
 static  char           pickToKeepDone               =    0;
 
 static  char           reportShowing                =    0;
+static  char           reportShowGo                 =    0;
 static  char           reportDone                   =    0;
 
 static  ChessPiece     infoPanelPiece               =  noPiece;
@@ -1489,7 +1490,9 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         }
 
 
-    if( reportShowing ) {
+    if( reportShowing
+        &&
+        reportShowGo ) {
 
         maxigin_drawPushClipRectangle( 0,
                                        MAXIGIN_GAME_NATIVE_W,
@@ -3268,6 +3271,10 @@ void maxiginGame_step( char  inFinalStep  ) {
 
             if( ! heartsIsDead() ) {
                 reportShowing = 1;
+                reportShowGo = 0;
+                if( heartsIsSettled() ) {
+                    reportShowGo = 1;
+                    }
                 reportDone = 0;
                 }
             }
@@ -3838,9 +3845,22 @@ void maxiginGame_step( char  inFinalStep  ) {
 
     if( reportShowing
         &&
+        reportShowGo
+        &&
         ! reportDone ) {
-        reportDone = postMatchReportStep( plunkSound );
+        reportDone = postMatchReportStep( plunkSound,
+                                          examinePieceSound );
         }
+
+    if( reportShowing
+        &&
+        ! reportShowGo ) {
+
+        if( heartsIsSettled() ) {
+            reportShowGo = 1;
+            }
+        }
+    
 
     if( reportShowing
         &&
@@ -3860,6 +3880,7 @@ void maxiginGame_step( char  inFinalStep  ) {
                 int  total  =  postMatchReportGetTotal();
                 
                 reportShowing = 0;
+                reportShowGo = 0;
 
                 if( total > 0 ) {
                     moneyAdd( total );
@@ -4987,6 +5008,7 @@ void maxiginGame_init( void ) {
     REGISTER_VAL_MEM( shopSlideUp );
 
     REGISTER_VAL_MEM( reportShowing );
+    REGISTER_VAL_MEM( reportShowGo );
     REGISTER_VAL_MEM( reportDone );
     
 

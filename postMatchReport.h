@@ -17,7 +17,8 @@
 
 void postMatchReportInit( void );
 
-char postMatchReportStep( int  inMoneyMissSound );
+char postMatchReportStep( int  inMoneyMissSound,
+                          int  inClickSound );
 
 void postMatchReportDraw( int  inCenterX,
                           int  inCenterY );
@@ -345,10 +346,12 @@ void postMatchReportDraw( int  inCenterX,
 
 
 
-char postMatchReportStep( int inMoneyMissSound ) {
+char postMatchReportStep( int  inMoneyMissSound,
+                          int  inClickSound ) {
     
     int  r           =  mingin_getStepsPerSecond();
     int  prevPhase;
+    int  prevProg;
 
     if( reportProgress >= 500 ) {
 
@@ -404,10 +407,16 @@ char postMatchReportStep( int inMoneyMissSound ) {
         reportProgress += 100;
         }
 
+    prevProg = reportProgress;
     
     prevPhase = reportProgress / 100;
 
     reportProgress += ( 5 * 60 ) / r;
+
+    if( reportProgress / 20 > prevProg / 20 ) {
+        maxigin_playSoundEffect( inClickSound,
+                                 256 );
+        }
 
     if( reportProgress / 100 > prevPhase ) {
 

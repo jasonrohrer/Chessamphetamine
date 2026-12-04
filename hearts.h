@@ -37,6 +37,7 @@ void heartsStep( void );
 
 void heartsForceEmpty( void );
 
+char heartsIsSettled( void );
 
 
 
@@ -84,6 +85,26 @@ static  unsigned char  heartsSkullShineFade              =   0;
 static  unsigned char  heartsSkullFlashCount             =   0;
 
 static  char           heartsJustLost                    =   0;
+
+
+
+char heartsIsSettled( void ) {
+    
+    int   i;
+
+    for( i = 0;
+         i < HEARTS_MAX;
+         i   ++ ) {
+        if( heartsFlashCount[ i ] > 0 ) {
+            return 0;
+            }
+        }
+    if( heartsSkullFlashCount > 0 ) {
+        return 0;
+        }
+    return 1;
+    }
+
 
 
 static void heartsResetFade( void ) {
@@ -341,7 +362,7 @@ void heartsStep( void ) {
     int            r;
     int            d;
     
-    /* fixme:  animate gain and loss */
+    /* animate gain and loss */
 
     for( i = 0;
          i < HEARTS_MAX;

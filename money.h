@@ -398,14 +398,14 @@ void moneyStep( void ) {
                 moneyPlayCoinSound();
                 }
             else {
-                if( moneyToAdd <= -50 ) {
+                if( moneyToAdd <= -20 ) {
                     moneyVal   -= 10;
                     moneyToAdd += 10;
 
                     maxigin_playSoundEffect( spendSound,
                                              512 );
                     }
-                else if( moneyToAdd <= -10 ) {
+                else if( moneyToAdd <= -8 ) {
                     moneyVal   -= 5;
                     moneyToAdd += 5;
                 

@@ -356,14 +356,35 @@ void moneyStep( void ) {
             moneyAddProgress >= moneyAddProgressMax / 2 ) {
 
             if( moneyToAdd > 0 ) {
-                moneyVal += 1;
+                
+                int  moneyAdded  =  0;
 
-                moneyToAdd -= 1;
+                if( moneyToAdd >= 20 ) {
+                    moneyAdded  = 10;
+                    moneyVal   += moneyAdded;
+                    moneyToAdd -= moneyAdded;
+                    
+                    }
+                else if( moneyToAdd >= 8 ) {
+                    moneyAdded  = 5;
+                    moneyVal   += moneyAdded;
+                    moneyToAdd -= moneyAdded;
+                
+                    }
+                else {
+                    moneyAdded  = 1;
+                    moneyVal   += moneyAdded;
+                    moneyToAdd -= moneyAdded;
+                
+                    }
 
                 if( moneyLabeledShowing ) {
                     
                     if( moneyLabeledAdd > 0 ) {
-                        moneyLabeledAdd -= 1;
+                        moneyLabeledAdd -= moneyToAdd;
+                        if( moneyLabeledAdd < 0 ) {
+                            moneyLabeledAdd = 0;
+                            }
                         }
 
                     if( moneyToAdd == 0
@@ -373,7 +394,7 @@ void moneyStep( void ) {
                         moneyLabeledAdd = 0;
                         }
                     }
-    
+
                 moneyPlayCoinSound();
                 }
             else {

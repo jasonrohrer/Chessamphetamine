@@ -169,7 +169,7 @@ static void drawReportLine( int  inLangKey,
     
     if( inLangKey == lang_reportTotal ) {
         textStartX += 31;
-        inStartY += 3;
+        inStartY   +=  7;
         }
     dotsSpan = dotsEndX - ( textStartX + textLen + 5 );
 
@@ -250,7 +250,7 @@ void postMatchReportDraw( int  inCenterX,
     int  xStart  =  inCenterX - 73;
     int  yStart  =  inCenterY - 24;
     int  prog;
-    int  ySep    =  12;
+    int  ySep    =  14;
     
     maxigin_drawResetColor();
 

@@ -2053,8 +2053,6 @@ static void showShop( void ) {
     shopShowing = 1;
     shopDone    = 0;
 
-    postMatchReportReset();
-
     shopReroll();
 
     maxigin_playSoundEffect( boardSlideSound,
@@ -3880,6 +3878,12 @@ void maxiginGame_step( char  inFinalStep  ) {
 
             if( reportSlideUp > boardSlideUpMax ) {
                 reportSlideUp = boardSlideUpMax;
+
+                postMatchReportReset();
+                
+                reportDone = 0;
+                reportShowing = 0;
+                reportShowGo = 0;
                 }
             }
         }
@@ -3924,13 +3928,12 @@ void maxiginGame_step( char  inFinalStep  ) {
             if( spinSeenUnpressed ) {
 
                 int  total  =  postMatchReportGetTotal();
-                
-                reportShowing = 0;
-                reportShowGo = 0;
 
                 if( total > 0 ) {
                     moneyAdd( total );
                     }
+
+                reportDone = 1;
                 
                 showShop();
                 }

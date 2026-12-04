@@ -149,6 +149,15 @@ everythingUnlocked  "Tout est ## débloqué"
 
 unlockMouseOver  "Choisir ## une quête"
 
+reportCheckmate "Victoire par mat"
+reportCapture   "Pièce capturée"
+reportCaptures  "Pièces capturées"
+reportRedraw    "Retirage restant"
+reportRedraws   "Retirages restants"
+reportBailout   "Aide pour cœur perdu"
+reportTotal     "Total gagné"
+
+cashOutInstruct "Appuyez ## pour ## encaisser"
 
 
 pawn           "Pion"

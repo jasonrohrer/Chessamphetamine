@@ -146,6 +146,17 @@ everythingUnlocked  "全部 ## 已解鎖"
 unlockMouseOver  "選擇任務"
 
 
+reportCheckmate "將死獲勝"
+reportCapture   "枚棋子被吃"
+reportCaptures  "枚棋子被吃"
+reportRedraw    "次未用重抽"
+reportRedraws   "次未用重抽"
+reportBailout   "失心補助"
+reportTotal     "總收入"
+
+cashOutInstruct "按下按鈕 ## 領取收入"
+
+
 
 pawn           "兵"
 pawnDesc       "向前一或兩格，斜前吃子。最後一排升變為后"

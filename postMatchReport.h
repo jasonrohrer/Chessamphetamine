@@ -30,6 +30,8 @@ void postMatchReportAddUnusedRedraws( int  inNumRedraws );
 
 void postMatchReportAddBailout( int  inAmount );
 
+int postMatchReportGetTotal( void );
+
 
 #endif
 
@@ -354,9 +356,6 @@ char postMatchReportStep( int inMoneyMissSound ) {
             maxigin_playSoundEffect( inMoneyMissSound,
                                      256 );
             }
-        else {
-            moneyAdd( reportTotal );
-            }
         return 1;
         }
     
@@ -442,6 +441,15 @@ char postMatchReportStep( int inMoneyMissSound ) {
             case 3:
                 moneyPlayCoinSound();
                 break;
+            case 4:
+                if( reportTotal > 0 ) {
+                    moneyPlayCoinSound();
+                    }
+                else {
+                    maxigin_playSoundEffect( inMoneyMissSound,
+                                             256 );
+                    }
+                break;
             }
         }
 
@@ -509,6 +517,13 @@ void postMatchReportReset( void ) {
     reportProgress = 0;
     reportBetweenProgress = 0;
     }
+
+
+
+int postMatchReportGetTotal( void ) {
+    return reportTotal;
+    }
+
 
 
 #endif

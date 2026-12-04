@@ -135,6 +135,7 @@ static  int            lang_drawInstruct;
 static  int            lang_level;
 static  int            lang_gameOverInstruct;
 static  int            lang_welcomeInstruct;
+static  int            lang_cashOutInstruct;
 static  int            lang_swapInstructA;
 static  int            lang_swapInstructB;
 static  int            lang_nextPieceInstruct;
@@ -152,18 +153,18 @@ static  Move           boardMove;
 static  AnimProgress   moveProgress;
 
 static  char           boardMarkers[ BH ][ BW ];
-static  int            boardMarkersDownCount   =  0;
-static  char           boardMarkersHidden      =  0;
+static  int            boardMarkersDownCount    =  0;
+static  char           boardMarkersHidden       =  0;
 
 static  DrawBoardLift  redrawLift;
 static  DrawBoardLift  redrawSmoothLift;
 
-static  char           moveMade                =  0;
-static  char           chessGameOver           =  0;
+static  char           moveMade                 =  0;
+static  char           chessGameOver            =  0;
 
-static  int            noScoreMoveCount        =  0;
-static  int            statesTested            =  0;
-static  int            movePickTime            =  0;
+static  int            noScoreMoveCount         =  0;
+static  int            statesTested             =  0;
+static  int            movePickTime             =  0;
 
 
 static int            endMessageSprites[ 3 ]  = { -1,
@@ -3845,10 +3846,25 @@ void maxiginGame_step( char  inFinalStep  ) {
         &&
         reportDone ) {
 
+        tipDisplaySet( lang_cashOutInstruct,
+                       -1,
+                       -1,
+                       0,
+                       1,
+                       1 );
+
         if( isSpinPressedDown() ) {
 
             if( spinSeenUnpressed ) {
+
+                int  total  =  postMatchReportGetTotal();
+                
                 reportShowing = 0;
+
+                if( total > 0 ) {
+                    moneyAdd( total );
+                    }
+                
                 showShop();
                 }
             spinSeenUnpressed = 0;
@@ -4540,6 +4556,8 @@ void maxiginGame_init( void ) {
     lang_level            = maxigin_initTranslationKey( "level" );
     lang_gameOverInstruct = maxigin_initTranslationKey( "gameOverInstruct" );
     lang_welcomeInstruct  = maxigin_initTranslationKey( "welcomeInstruct" );
+    lang_cashOutInstruct  = maxigin_initTranslationKey( "cashOutInstruct" );
+    
     lang_swapInstructA    = maxigin_initTranslationKey( "swapInstructA" );
     lang_swapInstructB    = maxigin_initTranslationKey( "swapInstructB" );
     lang_nextPieceInstruct
@@ -4861,7 +4879,7 @@ void maxiginGame_init( void ) {
                    -1,
                    -1,
                    0,
-                   0,
+                   1,
                    1 );
 
     REGISTER_VAL_MEM( boardState );

@@ -222,6 +222,7 @@ static  char           pickToKeepDone               =    0;
 static  char           reportShowing                =    0;
 static  char           reportShowGo                 =    0;
 static  char           reportDone                   =    0;
+static  int            reportSlideUp                =  100;
 
 static  ChessPiece     infoPanelPiece               =  noPiece;
 static  ChessPiece     infoPanelLastPiece           =  noPiece;
@@ -1494,14 +1495,20 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         &&
         reportShowGo ) {
 
+        int  reportSlideUpY    =  0;
+        int  scaleFactor  =  ( boardSlideUpMax * boardSlideUpMax ) / 70;
+
+        reportSlideUpY = ( reportSlideUp * reportSlideUp ) / scaleFactor;
+
         maxigin_drawPushClipRectangle( 0,
                                        MAXIGIN_GAME_NATIVE_W,
                                        0,
                                        MAXIGIN_GAME_NATIVE_H - 10 );
 
+        
 
         postMatchReportDraw( boardCenterX,
-                             boardCenterY + 67 );
+                             boardCenterY + 67 + reportSlideUpY );
         maxigin_drawPopClipRectangle();
         }
 
@@ -3272,8 +3279,12 @@ void maxiginGame_step( char  inFinalStep  ) {
             if( ! heartsIsDead() ) {
                 reportShowing = 1;
                 reportShowGo = 0;
+                reportSlideUp = boardSlideUpMax;
+                
                 if( heartsIsSettled() ) {
                     reportShowGo = 1;
+                    maxigin_playSoundEffect( boardSlideSound,
+                                             256 );
                     }
                 reportDone = 0;
                 }
@@ -3843,11 +3854,44 @@ void maxiginGame_step( char  inFinalStep  ) {
                                  256 );
         }
 
+    
+    if( reportShowing
+        &&
+        reportShowGo ) {
+
+        if( ! reportDone
+            &&
+            reportSlideUp > 0 ) {
+
+            reportSlideUp -= ( 4 * 60 ) / r;
+
+            if( reportSlideUp <= 0 ) {
+                reportSlideUp = 0;
+                }
+
+            }
+        else if( reportDone
+                 &&
+                 shopShowing
+                 &&
+                 reportSlideUp < boardSlideUpMax ) {
+            
+            reportSlideUp += ( 4 * 60 ) / r;
+
+            if( reportSlideUp > boardSlideUpMax ) {
+                reportSlideUp = boardSlideUpMax;
+                }
+            }
+        }
+    
+
     if( reportShowing
         &&
         reportShowGo
         &&
-        ! reportDone ) {
+        ! reportDone
+        &&
+        reportSlideUp == 0 ) {
         reportDone = postMatchReportStep( plunkSound,
                                           examinePieceSound );
         }
@@ -3858,6 +3902,8 @@ void maxiginGame_step( char  inFinalStep  ) {
 
         if( heartsIsSettled() ) {
             reportShowGo = 1;
+            maxigin_playSoundEffect( boardSlideSound,
+                                     256 );
             }
         }
     
@@ -5010,6 +5056,7 @@ void maxiginGame_init( void ) {
     REGISTER_VAL_MEM( reportShowing );
     REGISTER_VAL_MEM( reportShowGo );
     REGISTER_VAL_MEM( reportDone );
+    REGISTER_VAL_MEM( reportSlideUp );
     
 
     /* trick:

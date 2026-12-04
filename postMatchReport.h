@@ -78,8 +78,8 @@ static  int  lang_reportTotal;
 
 
 /* steps up to 500 to go through all 5 phases */
-static  int  reportProgress         =   0;
-static  int  reportBetweenProgress  =   0;
+static  int  reportProgress         =    0;
+static  int  reportBetweenProgress  =  100;
 
 
 void postMatchReportInit( void ) {
@@ -524,7 +524,9 @@ void postMatchReportReset( void ) {
     reportComputeTotal();
 
     reportProgress = 0;
-    reportBetweenProgress = 0;
+
+    /* start at 100, so there's no between delay before first phase */
+    reportBetweenProgress = 100;
     }
 
 

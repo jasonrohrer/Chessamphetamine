@@ -3952,7 +3952,7 @@ void maxiginGame_step( char  inFinalStep  ) {
             
             reportSlideUp += ( 4 * 60 ) / r;
 
-            if( reportSlideUp > boardSlideUpMax ) {
+            if( reportSlideUp >= boardSlideUpMax ) {
                 reportSlideUp = boardSlideUpMax;
 
                 postMatchReportReset();

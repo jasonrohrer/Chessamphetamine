@@ -131,6 +131,15 @@ rerollTip       "Reroll Shop"
 fourthRowTip    "Toggle ## Fourth Row"
 speedTip        "Adjust ## Chess Match ## Speed"
 
+moneyTipA        "You have"
+moneyTipB        "Ruble"
+moneyTipBs       "Rubles"
+
+drawsTipA        "You have"
+drawsTipB        "Redraw ## left"
+drawsTipBs       "Redraws ## left"
+drawsBonusTipB   "Bonus ## Redraw ## left"
+
 
 quest0 "Base game selected"
 quest1 "Second quest selected"

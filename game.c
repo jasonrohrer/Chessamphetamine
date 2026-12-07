@@ -78,8 +78,13 @@ static  int   readyCountScreenSprite   =   -1;
 static  int   pieceInfoScreenSprite    =   -1;
 static  int   levelScreenSprite        =   -1;
 static  int   moneyWindowSprite        =   -1;
+static  int   moneyWindowX             =  MAXIGIN_GAME_NATIVE_W - 29;
+static  int   moneyWindowY             =  MAXIGIN_GAME_NATIVE_H / 2 - 107;
+
 static  int   drawsLeftWindowSprite    =   -1;
 static  int   drawsLeftGlintSprite     =   -1;
+static  int   drawsLeftWindowOffsetX   =   28;
+static  int   drawsLeftWindowOffsetY   =   -2;
 
 static  int   drawsLeft                =    0;
 static  int   baseNumDraws             =    4;
@@ -136,6 +141,14 @@ static  int            lang_cashOutInstruct;
 static  int            lang_swapInstructA;
 static  int            lang_swapInstructB;
 static  int            lang_nextPieceInstruct;
+
+static  int            lang_moneyTipA;
+static  int            lang_moneyTipB;
+static  int            lang_moneyTipBs;
+static  int            lang_drawsTipA;
+static  int            lang_drawsTipB;
+static  int            lang_drawsTipBs;
+static  int            lang_drawsBonusTipB;
 
 static  int            lang_readyCount;
 static  int            lang_discardCount;
@@ -729,8 +742,8 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
     maxigin_drawResetColor();
     
     maxigin_drawSprite( drawsLeftWindowSprite,
-                        drawButtonPosX + 28,
-                        drawButtonPosY - 2 );
+                        drawButtonPosX + drawsLeftWindowOffsetX,
+                        drawButtonPosY + drawsLeftWindowOffsetY );
     
     if( sideBoardShowing ) {
 
@@ -808,8 +821,8 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
 
     maxigin_drawSprite( moneyWindowSprite,
-                        MAXIGIN_GAME_NATIVE_W - 29,
-                        infoPanelY - 97 );
+                        moneyWindowX,
+                        moneyWindowY );
     
     maxigin_drawSprite( pieceInfoScreenSprite,
                         MAXIGIN_GAME_NATIVE_W - 39,
@@ -3584,6 +3597,71 @@ void maxiginGame_step( char  inFinalStep  ) {
 
     speedLeverStep( examinePieceSound );
 
+
+    if( maxigin_isPointerInsideSprite( moneyWindowSprite,
+                                       moneyWindowX,
+                                       moneyWindowY ) ) {
+        int  total  =  moneyGetTotal();
+
+        if( total == 1 ) {
+            tipDisplaySet( lang_moneyTipA,
+                           total,
+                           lang_moneyTipB,
+                           1,
+                           0,
+                           0 );
+            }
+        else {
+            tipDisplaySet( lang_moneyTipA,
+                           total,
+                           lang_moneyTipBs,
+                           1,
+                           0,
+                           0 );
+            }
+        }
+    else if( maxigin_isPointerInsideSprite( drawsLeftWindowSprite,
+                                            drawButtonPosX +
+                                                drawsLeftWindowOffsetX,
+                                            drawButtonPosY +
+                                                drawsLeftWindowOffsetY ) ) {
+        if( unlocksGetLastChanceBonusRedraw()
+            &&
+            drawsLeft == 0
+            &&
+            bonusDraw ) {
+
+            tipDisplaySet( lang_drawsTipA,
+                           1,
+                           lang_drawsBonusTipB,
+                           1,
+                           0,
+                           0 );
+
+            }
+        else {
+
+            if( drawsLeft == 1 ) {
+                tipDisplaySet( lang_drawsTipA,
+                               drawsLeft,
+                               lang_drawsTipB,
+                               1,
+                               0,
+                               0 );
+                }
+            else {
+                tipDisplaySet( lang_drawsTipA,
+                               drawsLeft,
+                               lang_drawsTipBs,
+                               1,
+                               0,
+                               0 );
+                }
+            
+            
+            }
+        }
+    
     
     if( ! spinning
         &&
@@ -4619,6 +4697,14 @@ void maxiginGame_init( void ) {
     lang_swapInstructB    = maxigin_initTranslationKey( "swapInstructB" );
     lang_nextPieceInstruct
         = maxigin_initTranslationKey( "nextPieceInstruct" );
+
+    lang_moneyTipA  = maxigin_initTranslationKey( "moneyTipA" );
+    lang_moneyTipB  = maxigin_initTranslationKey( "moneyTipB" );
+    lang_moneyTipBs = maxigin_initTranslationKey( "moneyTipBs" );
+    lang_drawsTipA  = maxigin_initTranslationKey( "drawsTipA" );
+    lang_drawsTipB  = maxigin_initTranslationKey( "drawsTipB" );
+    lang_drawsTipBs = maxigin_initTranslationKey( "drawsTipBs" );
+    lang_drawsBonusTipB = maxigin_initTranslationKey( "drawsBonusTipB" );
     
     lang_unlockView       = maxigin_initTranslationKey( "unlockView" );
     lang_shopLock         = maxigin_initTranslationKey( "shopLock" );

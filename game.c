@@ -837,7 +837,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                  unlocksY );
     
     heartsDraw( infoLightsX,
-                MAXIGIN_GAME_NATIVE_H - 40 );
+                MAXIGIN_GAME_NATIVE_H - 38 );
 
     rarityWindowDraw();
 

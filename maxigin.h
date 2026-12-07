@@ -4202,6 +4202,8 @@ typedef enum MaxiginUserAction {
     MAXIGIN_LIVE_VALUE_UP,
     MAXIGIN_LIVE_VALUE_DOWN,
     MAXIGIN_LIVE_VALUE_SWITCH,
+    MAXIGIN_SHIFT,
+    MAXIGIN_CONTROL,
     LAST_MAXIGIN_USER_ACTION
     } MaxiginUserAction;
 
@@ -13790,6 +13792,16 @@ static  MinginButton  mx_langSwitchMapping[] = { MGN_KEY_L,
 static  MinginButton  mx_mouseButtonMapping[] = { MGN_BUTTON_MOUSE_LEFT,
                                                   MGN_MAP_END };
 
+static  MinginButton  mx_shiftMapping[] = { MGN_KEY_SHIFT_L,
+                                            MGN_KEY_SHIFT_R,
+                                            MGN_MAP_END };
+
+static  MinginButton  mx_controlMapping[] = { MGN_KEY_CONTROL_L,
+                                              MGN_KEY_CONTROL_R,
+                                              MGN_MAP_END };
+
+
+
 static  MinginButton  mx_sliderIncreaseMapping[] = { MGN_KEY_RIGHT,
                                                      MGN_BUTTON_DPAD_RIGHT,
                                                      MGN_MAP_END };
@@ -13980,6 +13992,12 @@ static void mx_gameInit( void ) {
     mingin_registerButtonMapping( MAXIGIN_LIVE_VALUE_SWITCH,
                                   mx_liveSwitchMapping );
 
+    mingin_registerButtonMapping( MAXIGIN_SHIFT,
+                                  mx_shiftMapping );
+    
+    mingin_registerButtonMapping( MAXIGIN_CONTROL,
+                                  mx_controlMapping );
+    
     /* all translation keys start empty */
     mx_clearTranslationKeys();
 
@@ -25837,9 +25855,12 @@ int maxigin_liveValue( const char  *inValueName,
     }
 
 
+
 static void mx_liveValueStep( int  inUpActionHandle,
                               int  inDownActionHandle,
                               int  inNextActionHandle  ) {
+
+    int  jump  =  1;
 
     if( mx_liveIndex == -1 ) {
         return;
@@ -25860,13 +25881,20 @@ static void mx_liveValueStep( int  inUpActionHandle,
         return;
         }
 
+    if( mingin_isButtonDown( MAXIGIN_SHIFT ) ) {
+        jump *= 5;
+        }
+    if( mingin_isButtonDown( MAXIGIN_CONTROL ) ) {
+        jump *= 5;
+        }
+
     if( mingin_isButtonDown( inUpActionHandle ) ) {
         mx_liveButtonHeld = 1;
-        mx_liveValueMap[ mx_liveIndex ] ++;
+        mx_liveValueMap[ mx_liveIndex ] += jump;
         }
     else if( mingin_isButtonDown( inDownActionHandle ) ) {
         mx_liveButtonHeld = 1;
-        mx_liveValueMap[ mx_liveIndex ] --;
+        mx_liveValueMap[ mx_liveIndex ] -= jump;
         }
     else if( mingin_isButtonDown( inNextActionHandle ) ) {
         mx_liveButtonHeld = 1;
@@ -25883,6 +25911,7 @@ static void mx_liveValueStep( int  inUpActionHandle,
             }
         }
     }
+
 
 
 static void mx_liveValueDraw( int  inPosX,
@@ -25929,6 +25958,7 @@ static void mx_liveValueDraw( int  inPosX,
             }
         }
     }
+
 
 
 /* end #ifdef MAXIGIN_IMPLEMENTATION */

@@ -131,8 +131,8 @@ moneyTipB        "盧布"
 moneyTipBs       "盧布"
 
 drawsTipA        "你還有"
-drawsTipB        "次重抽機會"
-drawsTipBs       "次重抽機會"
+drawsTipB        "次重抽 ## 機會"
+drawsTipBs       "次重抽 ## 機會"
 drawsBonusTipB   "次額外 ## 重抽機會"
 
 readyTipA        "抽牌堆 ## 內有"

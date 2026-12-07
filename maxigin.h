@@ -2422,6 +2422,25 @@ void maxigin_measureLangTextStringVertical( const char  *inString,
                                             int         *outBelowH );
 
 
+
+/*
+  Gets the maximum vertical extent of any translation key from the
+  the active language and corresponding font.  May change
+  depending on currently-set font index.
+
+  Parameters:
+
+      outAboveH      pointer to where max above-center height is returned
+
+      outBelowH      pointer to where max below-center height is returned
+
+  [jumpMaxiginGeneral]
+*/
+void maxigin_getMaxLangTextVertical( int  *outAboveH,
+                                     int  *outBelowH );
+
+
+
 /*
   Gets a ASCII (or UTF8) character string for a phrase in the current language.
 
@@ -22898,18 +22917,24 @@ static   int           mx_numTranslationStringBytes = 0;
 
 typedef struct MaxiginLanguage {
 
-        char          displayName     [ MAXIGIN_LANGUAGE_NAME_MAX_LENGTH + 1 ];
-        char          bulkResourceName[ MAXIGIN_LANGUAGE_NAME_MAX_LENGTH + 1 ];
+        char  displayName     [ MAXIGIN_LANGUAGE_NAME_MAX_LENGTH + 1 ];
+        char  bulkResourceName[ MAXIGIN_LANGUAGE_NAME_MAX_LENGTH + 1 ];
 
-        int           numFonts;
-        int           fontHandles[  MAXIGIN_MAX_NUM_LANGUAGE_FONTS ];
+        int   numFonts;
+        int   fontHandles[  MAXIGIN_MAX_NUM_LANGUAGE_FONTS ];
 
+        /* maximum extent above and below center for any translation
+           string in the language, for each font used by the language */
+        int   maxAbove[ MAXIGIN_MAX_NUM_LANGUAGE_FONTS ];
+        int   maxBelow[ MAXIGIN_MAX_NUM_LANGUAGE_FONTS ];
+        
         /* pointers to starts of strings in mx_translationStringBytes,
            or -1 if not present */
-        int           stringStartBytes[ MAXIGIN_MAX_NUM_TRANSLATION_KEYS ];
+        int   stringStartBytes[ MAXIGIN_MAX_NUM_TRANSLATION_KEYS ];
 
-        /* some languages, like Chinese, don't have words separated by spaces */
-        char          hasWords;
+        /* some languages, like Chinese, don't have words separated by
+           spaces */
+        char  hasWords;
         
     } MaxiginLanguage;
 
@@ -23291,6 +23316,9 @@ static void mx_initLanguage( const char  *inLanguageBulkResourceName,
     int               f;
     const char       *nextKey;
     char              isNewLangSlot;
+    int               oldCurrent           =  mx_currentLanguage;
+    int               oldFontIndex         =  mx_languageFontIndex;
+    
     
     if( mx_numLanguages >= MAXIGIN_MAX_NUM_LANGUAGES ) {
         maxigin_logString( "Too many languages already loaded, skipping:  ",
@@ -23718,6 +23746,56 @@ static void mx_initLanguage( const char  *inLanguageBulkResourceName,
     if( isNewLangSlot ) {
         mx_numLanguages ++;
         }
+
+
+
+    /* make language current temporarily so we can measure strings */
+    
+    mx_currentLanguage = inSlot;
+    
+    
+    for( f = 0;
+         f < lang->numFonts;
+         f   ++ ) {
+        
+        lang->maxAbove[ f ] = 0;
+        lang->maxBelow[ f ] = 0;
+
+        /* set this font index temporarily */
+        mx_languageFontIndex = f;
+
+        for( i = 0;
+             i < mx_numTranslationKeys;
+             i   ++ ) {
+
+            int  start  =  lang->stringStartBytes[ i ];
+
+            if( start != -1 ) {
+
+                int  above;
+                int  below;
+
+                maxigin_measureLangTextStringVertical(
+                    &( mx_translationStringBytes[ start ] ),
+                    &above,
+                    &below );
+
+                if( above + below
+                    >
+                    lang->maxAbove[ f ] + lang->maxBelow[ f ] ) {
+
+                    lang->maxAbove[ f ] = above;
+                    lang->maxBelow[ f ] = below;
+                    }
+                }
+            }
+        }
+
+    /* retore current settings */
+    mx_currentLanguage = oldCurrent;
+    mx_languageFontIndex = oldFontIndex;
+
+            
     }
 
 
@@ -23960,8 +24038,6 @@ void maxigin_measureLangTextStringVertical( const char  *inString,
         spriteHandle = mx_fontSpriteLookup( f,
                                             (unsigned long)codePoint );
 
-        /* fixme */
-
         upper = mx_sprites[ spriteHandle ].upperVisibleRadius;
         lower = mx_sprites[ spriteHandle ].lowerVisibleRadius;
 
@@ -23998,6 +24074,33 @@ void maxigin_measureLangTextVertical( int   inPhraseKey,
     maxigin_measureLangTextStringVertical( langString,
                                            outAboveH,
                                            outBelowH );
+    }
+
+
+
+void maxigin_getMaxLangTextVertical( int  *outAboveH,
+                                     int  *outBelowH ) {
+    MaxiginLanguage  *lang;
+    
+    if( mx_currentLanguage >= mx_numLanguages ) {
+
+        if( ! mx_drawLangFailureShown ) {
+            mingin_log( "maxigin_drawLangText called when no "
+                        "languages loaded\n" );
+            mx_drawLangFailureShown = 1;
+            }
+
+        *outAboveH = 0;
+        *outBelowH = 0;
+        
+        return;
+        }
+
+    
+    lang = &( mx_languages[ mx_currentLanguage ] );
+
+    *outAboveH = lang->maxAbove[ mx_languageFontIndex ];
+    *outBelowH = lang->maxBelow[ mx_languageFontIndex ];
     }
 
 

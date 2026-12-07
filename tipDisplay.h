@@ -274,9 +274,8 @@ static int tdGetLineSpace( void ) {
         return 10;
         }
     
-    maxigin_measureLangTextStringVertical( tdLines[ 0 ],
-                                           &aboveH,
-                                           &belowH );
+    maxigin_getMaxLangTextVertical( &aboveH,
+                                    &belowH );
     
     return aboveH + belowH + 5;
     }

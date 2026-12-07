@@ -140,6 +140,14 @@ drawsTipB        "Redraw ## left"
 drawsTipBs       "Redraws ## left"
 drawsBonusTipB   "Bonus ## Redraw ## left"
 
+readyTipA        "Draw deck ## contains"
+readyTipB        "Piece"
+readyTipBs       "Pieces"
+
+spentTipA        "Discard pile ## contains"
+spentTipB        "Piece"
+spentTipBs       "Pieces"
+
 
 quest0 "Base game selected"
 quest1 "Second quest selected"

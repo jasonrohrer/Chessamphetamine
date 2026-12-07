@@ -75,6 +75,9 @@ static  int   spinButtonX              =  MAXIGIN_GAME_NATIVE_W - 46;
 static  int   spinButtonY              =  MAXIGIN_GAME_NATIVE_H - 15;
 static  char  spinButtonHover          =    0;
 static  int   readyCountScreenSprite   =   -1;
+static  int   spentWindowOffsetY       =   58;
+static  int   readyWindowOffsetY       =   25;
+
 static  int   pieceInfoScreenSprite    =   -1;
 static  int   levelScreenSprite        =   -1;
 static  int   moneyWindowSprite        =   -1;
@@ -149,6 +152,13 @@ static  int            lang_drawsTipA;
 static  int            lang_drawsTipB;
 static  int            lang_drawsTipBs;
 static  int            lang_drawsBonusTipB;
+static  int            lang_readyTipA;
+static  int            lang_readyTipB;
+static  int            lang_readyTipBs;
+static  int            lang_spentTipA;
+static  int            lang_spentTipB;
+static  int            lang_spentTipBs;
+
 
 static  int            lang_readyCount;
 static  int            lang_discardCount;
@@ -617,11 +627,11 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
     maxigin_drawSprite( readyCountScreenSprite,
                         deckButtonPosX,
-                        deckButtonPosY - 25 );
+                        deckButtonPosY - readyWindowOffsetY );
 
     maxigin_drawSprite( readyCountScreenSprite,
                         deckButtonPosX,
-                        deckButtonPosY - 58 );
+                        deckButtonPosY - spentWindowOffsetY );
 
     if( ! gameOver ) {
 
@@ -3665,6 +3675,58 @@ void maxiginGame_step( char  inFinalStep  ) {
             
             }
         }
+    else if( ! gameOver
+             &&
+             maxigin_isPointerInsideSprite( readyCountScreenSprite,
+                                            deckButtonPosX,
+                                            deckButtonPosY -
+                                            readyWindowOffsetY ) ) {
+
+        int  readyCount  =  playerDeckGetReadyCount();
+        
+        if( readyCount == 1 ) {
+            tipDisplaySet( lang_readyTipA,
+                           readyCount,
+                           lang_readyTipB,
+                           1,
+                           0,
+                           0 );
+            }
+        else {
+            tipDisplaySet( lang_readyTipA,
+                           readyCount,
+                           lang_readyTipBs,
+                           1,
+                           0,
+                           0 );
+            }
+        }
+    else if( ! gameOver
+             &&
+             maxigin_isPointerInsideSprite( readyCountScreenSprite,
+                                            deckButtonPosX,
+                                            deckButtonPosY -
+                                            spentWindowOffsetY ) ) {
+        
+        int  spentCount  =  playerDeckGetDiscardCount();
+        
+        if( spentCount == 1 ) {
+            tipDisplaySet( lang_spentTipA,
+                           spentCount,
+                           lang_spentTipB,
+                           1,
+                           0,
+                           0 );
+            }
+        else {
+            tipDisplaySet( lang_spentTipA,
+                           spentCount,
+                           lang_spentTipBs,
+                           1,
+                           0,
+                           0 );
+            }
+        }
     
     
     if( ! spinning
@@ -4709,6 +4771,13 @@ void maxiginGame_init( void ) {
     lang_drawsTipB  = maxigin_initTranslationKey( "drawsTipB" );
     lang_drawsTipBs = maxigin_initTranslationKey( "drawsTipBs" );
     lang_drawsBonusTipB = maxigin_initTranslationKey( "drawsBonusTipB" );
+    lang_readyTipA  = maxigin_initTranslationKey( "readyTipA" );
+    lang_readyTipB  = maxigin_initTranslationKey( "readyTipB" );
+    lang_readyTipBs = maxigin_initTranslationKey( "readyTipBs" );
+    lang_spentTipA  = maxigin_initTranslationKey( "spentTipA" );
+    lang_spentTipB  = maxigin_initTranslationKey( "spentTipB" );
+    lang_spentTipBs = maxigin_initTranslationKey( "spentTipBs" );
+    
     
     lang_unlockView       = maxigin_initTranslationKey( "unlockView" );
     lang_shopLock         = maxigin_initTranslationKey( "shopLock" );

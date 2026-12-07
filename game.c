@@ -2844,18 +2844,7 @@ void maxiginGame_step( char  inFinalStep  ) {
             curInfoPickedWithController = 0;
 
             infoPanelPiece = noPiece;
-
-            /* disable mousing over pieces on board
-               mouse over squares only */
-            if( 0 ) {
-                infoPanelPiece  =  getPointerOverPiece( &boardState,
-                                                        boardCenterX,
-                                                        boardCenterY,
-                                                        &panRow,
-                                                        &panCol );
-                }
             
-
             if( infoPanelPiece == noPiece ) {
                 /* try again and see if we're over a square
                    with a piece on it */
@@ -2906,6 +2895,16 @@ void maxiginGame_step( char  inFinalStep  ) {
                             }
                         }
                     }
+                }
+
+            /* mouse over squares FIRST, and only consider pointer
+               over piece if no squares containing pieces get hit */
+            if( infoPanelPiece == noPiece ) {
+                infoPanelPiece  =  getPointerOverPiece( &boardState,
+                                                        boardCenterX,
+                                                        boardCenterY,
+                                                        &panRow,
+                                                        &panCol );
                 }
 
             if( oldPiece != infoPanelPiece ) {

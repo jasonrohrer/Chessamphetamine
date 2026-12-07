@@ -3889,6 +3889,39 @@ int maxigin_getElapsedMilliseconds( MaxiginTimer  inTimer );
 
 
 
+/*
+  Inserts a live value.
+
+  Live values return their current value when this function is called,
+  and Maxigin provides a user interface for live-adjusting the value,
+  even when playback is paused.
+
+  These can be inserted in your code and used to live-tweak a value (for
+  example, the position of a sprite on the screen, the speed at which
+  something happens, etc.)
+
+  The UI provided by Maxigin allows paging through values with the TAB key
+  and adjusting the currently selected value with the UP and DOWN ARROW keys.
+
+  Parameters:
+
+      inValueName    a const string that uniquely identifies the live value
+                     if maxigin_liveValue is called in multiple places with
+                     the same valueName, the same live value will be inserted
+                     in multiple places (and they will all adjust together).
+
+      inDefaultValue   the default, starting value for the live value.
+      
+  Returns:
+
+      The current value of the live value.
+  
+  [jumpMaxiginGeneral]
+*/
+int maxigin_liveValue( const char  *inValueName,
+                       int          inDefaultValue );
+
+
 
 
 /*
@@ -4166,6 +4199,9 @@ typedef enum MaxiginUserAction {
     MAXIGIN_HIDE_GUI,
     MAXIGIN_ADD_LOOP_POINT,
     MAXIGIN_CLEAR_LOOP_POINTS,
+    MAXIGIN_LIVE_VALUE_UP,
+    MAXIGIN_LIVE_VALUE_DOWN,
+    MAXIGIN_LIVE_VALUE_SWITCH,
     LAST_MAXIGIN_USER_ACTION
     } MaxiginUserAction;
 
@@ -4331,7 +4367,16 @@ void maxigin_drawInternalGUI( void ) {
         }
     mx_internalGUIDrawn = 1;
     }
-    
+
+
+
+static void mx_liveValueStep( int  inUpActionHandle,
+                              int  inDownActionHandle,
+                              int  inNextActionHandle  );
+
+static void mx_liveValueDraw( int  inPosX,
+                              int  inPosY );
+
 
 
 void minginGame_getScreenPixels( int             inWide,
@@ -4364,6 +4409,9 @@ void minginGame_getScreenPixels( int             inWide,
         /* game didn't draw it, so we draw it on top */
         maxigin_drawInternalGUI();
         }
+
+    mx_liveValueDraw( MAXIGIN_GAME_NATIVE_W / 2,
+                      20 );
     
     
     mx_areWeInMaxiginGameDrawFunction = 0;
@@ -13573,6 +13621,10 @@ void minginGame_step( char  inFinalStep ) {
     
     mx_processDoneSoundEffects();
 
+    mx_liveValueStep( MAXIGIN_LIVE_VALUE_UP,
+                      MAXIGIN_LIVE_VALUE_DOWN,
+                      MAXIGIN_LIVE_VALUE_SWITCH );
+
     if( ! mx_menuShowing
         &&
         ! mx_playbackSpeedStep() ) {
@@ -13773,6 +13825,17 @@ static  MinginStick  mx_sliderStickMapping[] = { MGN_STICK_LEFT_X,
                                                  MGN_MAP_END };
 
 
+static  MinginButton  mx_liveUpMapping[]      = { MGN_KEY_UP,
+                                                  MGN_MAP_END };
+
+static  MinginButton  mx_liveDownMapping[]    = { MGN_KEY_DOWN,
+                                                  MGN_MAP_END };
+
+static  MinginButton  mx_liveSwitchMapping[]  = { MGN_KEY_TAB,
+                                                  MGN_MAP_END };
+
+
+
 static void mx_clearTranslationKeys( void );
 
 static  void mx_initLanguages( void );
@@ -13907,6 +13970,15 @@ static void mx_gameInit( void ) {
 
     mingin_registerStickAxis( MAXIGIN_STICK_SLIDER,
                               mx_sliderStickMapping );
+
+    mingin_registerButtonMapping( MAXIGIN_LIVE_VALUE_UP,
+                                  mx_liveUpMapping );
+    
+    mingin_registerButtonMapping( MAXIGIN_LIVE_VALUE_DOWN,
+                                  mx_liveDownMapping );
+    
+    mingin_registerButtonMapping( MAXIGIN_LIVE_VALUE_SWITCH,
+                                  mx_liveSwitchMapping );
 
     /* all translation keys start empty */
     mx_clearTranslationKeys();
@@ -25704,6 +25776,159 @@ static void mx_loadLoopPoints( void ) {
     }
 
 
+
+#define MAXIGIN_MAX_NUM_LIVE_VALUES  6
+
+static  int          mx_liveIndex       =  -1;
+static  char         mx_isLive        [ MAXIGIN_MAX_NUM_LIVE_VALUES ]  =
+                                          {  0,  0,  0,  0,  0,  0 };
+static  int          mx_liveValueMap  [ MAXIGIN_MAX_NUM_LIVE_VALUES ];
+static  const char  *mx_liveValueNames[ MAXIGIN_MAX_NUM_LIVE_VALUES ]  =
+                                          { "", "", "", "", "", "" };
+static  char         mx_liveButtonHeld  =  0;
+
+
+int maxigin_liveValue( const char  *inValueName,
+                       int          inDefaultValue ) {
+    int   index  =  -1;
+    char  empty  =   0;
+    int   i;
+
+    for( i = 0;
+         i < MAXIGIN_MAX_NUM_LIVE_VALUES;
+         i   ++ ) {
+        if( mx_isLive[ i ]
+            &&
+            maxigin_stringsEqual( mx_liveValueNames[ i ],
+                                  inValueName ) ) {
+            index = i;
+            empty = 0;
+            break;
+            }
+        else if( index == -1
+                 &&
+                 ! mx_isLive[ i ] ) {
+            /* first empty live value */
+            index = i;
+            empty = 1;
+            }
+        }
+
+    if( index == -1 ) {
+        /* never found a match or an empty spot */
+        return inDefaultValue;
+        }
+
+    if( empty ) {
+        /* fill it */
+        mx_liveValueNames[ index ] = inValueName;
+        mx_isLive        [ index ] = 1;
+        mx_liveValueMap  [ index ] = inDefaultValue;
+
+        if( mx_liveIndex == -1 ) {
+            mx_liveIndex = index;
+            }
+        return inDefaultValue;
+        }
+    else {
+        /* already full, return current value */
+        return mx_liveValueMap[ index ];
+        }
+    }
+
+
+static void mx_liveValueStep( int  inUpActionHandle,
+                              int  inDownActionHandle,
+                              int  inNextActionHandle  ) {
+
+    if( mx_liveIndex == -1 ) {
+        return;
+        }
+    
+    if( mx_liveButtonHeld
+        &&
+        ! mingin_isButtonDown( inUpActionHandle )
+        &&
+        ! mingin_isButtonDown( inDownActionHandle )
+        &&
+        ! mingin_isButtonDown( inNextActionHandle ) ) {
+        
+        mx_liveButtonHeld = 0;
+        }
+
+    if( mx_liveButtonHeld ) {
+        return;
+        }
+
+    if( mingin_isButtonDown( inUpActionHandle ) ) {
+        mx_liveButtonHeld = 1;
+        mx_liveValueMap[ mx_liveIndex ] ++;
+        }
+    else if( mingin_isButtonDown( inDownActionHandle ) ) {
+        mx_liveButtonHeld = 1;
+        mx_liveValueMap[ mx_liveIndex ] --;
+        }
+    else if( mingin_isButtonDown( inNextActionHandle ) ) {
+        mx_liveButtonHeld = 1;
+
+        mx_liveIndex ++;
+        if( mx_liveIndex >= MAXIGIN_MAX_NUM_LIVE_VALUES ) {
+            mx_liveIndex = 0;
+            }
+        while( ! mx_isLive[ mx_liveIndex ] ) {
+            mx_liveIndex ++;
+            if( mx_liveIndex >= MAXIGIN_MAX_NUM_LIVE_VALUES ) {
+                mx_liveIndex = 0;
+                }
+            }
+        }
+    }
+
+
+static void mx_liveValueDraw( int  inPosX,
+                              int  inPosY ) {
+    int  i;
+
+    int  font  =  mx_getButtonHintFont();
+
+    if( mx_liveIndex == -1 ) {
+        return;
+        }
+    
+    if( font == -1 ) {
+        return;
+        }
+
+    
+
+    for( i = 0;
+         i < MAXIGIN_MAX_NUM_LIVE_VALUES;
+         i   ++ ) {
+        if( mx_isLive[ i ] ) {
+
+            maxigin_drawResetColor();
+
+            if( i == mx_liveIndex ) {
+                maxigin_drawSetColor( 255,
+                                      255,
+                                      0,
+                                      255 );
+                }
+
+            maxigin_drawText( font,
+                              mx_liveValueNames[ i ],
+                              inPosX - 10,
+                              inPosY + 15 * i,
+                              MAXIGIN_RIGHT );
+
+            maxigin_drawText( font,
+                              maxigin_intToString( mx_liveValueMap[ i ] ),
+                              inPosX,
+                              inPosY + 15 * i,
+                              MAXIGIN_LEFT );
+            }
+        }
+    }
 
 
 /* end #ifdef MAXIGIN_IMPLEMENTATION */

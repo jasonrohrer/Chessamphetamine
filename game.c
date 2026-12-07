@@ -37,10 +37,7 @@ enum GameUserAction {
     DECK_PREV,
     UNLOCK_VIEW,
     UNLOCK_CLEAR_A,
-    UNLOCK_CLEAR_B,
-    LIVE_VALUE_UP,
-    LIVE_VALUE_DOWN,
-    LIVE_VALUE_NEXT
+    UNLOCK_CLEAR_B 
     };
 
 
@@ -1829,8 +1826,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
     maxigin_drawAllAddedButtonHints();
 
-    liveValueDraw( boardCenterX,
-                   20 );
     
     pinchApply( inRGBBuffer );
     }
@@ -4104,19 +4099,12 @@ void maxiginGame_step( char  inFinalStep  ) {
         logoGlintXPos = newVal;
         }
 
-    liveValueStep( LIVE_VALUE_UP,
-                   LIVE_VALUE_DOWN,
-                   LIVE_VALUE_NEXT );
     }
 
 
 
 static MinginButton unlockClearA[] =  { MGN_KEY_1,     MGN_MAP_END };
 static MinginButton unlockClearB[] =  { MGN_KEY_6,     MGN_MAP_END };
-
-static MinginButton liveValueUp  []  =  { MGN_KEY_UP,   MGN_MAP_END };
-static MinginButton liveValueDown[]  =  { MGN_KEY_DOWN, MGN_MAP_END };
-static MinginButton liveValueNext[]  =  { MGN_KEY_TAB,  MGN_MAP_END };
 
 
 
@@ -4690,13 +4678,6 @@ void maxiginGame_init( void ) {
                                    unlockClearA );
     maxigin_registerButtonMapping( UNLOCK_CLEAR_B,
                                    unlockClearB );
-
-    maxigin_registerButtonMapping( LIVE_VALUE_UP,
-                                   liveValueUp );
-    maxigin_registerButtonMapping( LIVE_VALUE_DOWN,
-                                   liveValueDown );
-    maxigin_registerButtonMapping( LIVE_VALUE_NEXT,
-                                   liveValueNext );
     
     maxigin_registerButtonMapping( MOUSE_CLICK,
                                    mouseClickMapping );

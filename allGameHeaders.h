@@ -78,7 +78,7 @@
 
 #include "tipDisplay.h"
 
-#include "liveValueTest.h"
+#include "liveValue.h"
 
 #include "pickToKeep.h"
 

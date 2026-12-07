@@ -38,7 +38,7 @@ int speedLeverGetSlowDownFactor( void );
 #define SPEED_LEVER_IMPLEMENTATION_INCLUDED
 
 
-#include "liveValueTest.h"
+#include "liveValue.h"
 
 #include "memoryRegister.h"
 

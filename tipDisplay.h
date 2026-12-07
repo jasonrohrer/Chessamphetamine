@@ -63,7 +63,7 @@ void tipDisplayClear( void );
 
 #include "memoryRegister.h"
 #include "speed.h"
-#include "liveValueTest.h"
+#include "liveValue.h"
 
 
 #define  TD_MAX_NUM_LINES     5

@@ -23132,8 +23132,12 @@ int maxigin_initTranslationKey( const char  *inPhraseKeyString ) {
 
    closing quote is skipped in bulk resource.
 
-   returns 1 on success
-           0 on failure
+   returns  1  on success
+   
+            0  on failure
+   
+            2  if we failed to find the closing quote mark before we
+               ran out of space in the dest buffer
 */
 static char mx_readQuotedString( int    inBulkReadHandle,
                                  int    inMaxStringLength,
@@ -23185,12 +23189,18 @@ static char mx_readQuotedString( int    inBulkReadHandle,
                                    (unsigned char *)&( c ) );
         }
 
+
     /* any of the cases where we fall out of loop are okay
        either we consumed closing quote mark, or we reached the length limit,
        or we got to the end of the data resource
        In all cases, terminate whatever string we have and return */
 
     inDestBuffer[i] = '\0';
+
+    if( c != '"' ) {
+        /* failed to find closing quote */
+        return 2;
+        }
 
     return 1;
     }
@@ -23329,7 +23339,15 @@ static void mx_initLanguage( const char  *inLanguageBulkResourceName,
                                    MAXIGIN_LANGUAGE_NAME_MAX_LENGTH,
                                    lang->displayName );
 
-    if( ! success ) {
+    if( success == 2 ) {
+        maxigin_logString( "Display name too long in language "
+                           "bulk resource: ",
+                           lang->bulkResourceName );
+        
+        mingin_endReadBulkData( languageReadHandle );
+        return;
+        }
+    else if( success == 0 ) {
         maxigin_logString( "Failed to read display name from language "
                            "bulk resource: ",
                            lang->bulkResourceName );
@@ -23626,7 +23644,7 @@ static void mx_initLanguage( const char  *inLanguageBulkResourceName,
             skipResult = mx_skipQuotedString( languageReadHandle );
 
             if( ! skipResult ) {
-                maxigin_logString( "Failed to read translation string "
+                maxigin_logString( "Failed to skip quoted translation string "
                                    "when loading language: ",
                                    lang->bulkResourceName );
             
@@ -23662,7 +23680,16 @@ static void mx_initLanguage( const char  *inLanguageBulkResourceName,
             &( mx_translationStringBytes[
                    mx_numTranslationStringBytes ] ) );
 
-        if( ! success ) {
+        if( success == 2 ) {
+            maxigin_logString( "Ran out of room for more translation strings "
+                               "(or failed to find closing quote) "
+                               "when loading language: ",
+                               lang->bulkResourceName );
+            
+            mingin_endReadBulkData( languageReadHandle );
+            return;
+            }
+        else if( success == 0 ) {
             maxigin_logString( "Failed to read translation string "
                                "when loading language: ",
                                lang->bulkResourceName );

@@ -129,6 +129,24 @@ rerollTip       "Relancer ## la boutique"
 fourthRowTip    "Activer/ ## désactiver ## la quatrième rangée"
 speedTip        "Régler ## la vitesse ## du match"
 
+moneyTipA        "Vous avez"
+moneyTipB        "Rouble"
+moneyTipBs       "Roubles"
+
+drawsTipA        "Il vous ## reste"
+drawsTipB        "Retirage"
+drawsTipBs       "Retirages"
+drawsBonusTipB   "Retirage ## bonus"
+
+readyTipA        "La pioche ## contient"
+readyTipB        "Pièce"
+readyTipBs       "Pièces"
+
+spentTipA        "La défausse ## contient"
+spentTipB        "Pièce"
+spentTipBs       "Pièces"
+
+
 
 quest0  "Jeu de base sélectionné"
 quest1  "Deuxième quête sélectionnée"

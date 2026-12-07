@@ -126,6 +126,25 @@ rerollTip       "刷新商店"
 fourthRowTip    "切換 ## 第四排"
 speedTip        "調整 ## 棋局速度"
 
+moneyTipA        "你有"
+moneyTipB        "盧布"
+moneyTipBs       "盧布"
+
+drawsTipA        "你還有"
+drawsTipB        "次重抽機會"
+drawsTipBs       "次重抽機會"
+drawsBonusTipB   "次額外 ## 重抽機會"
+
+readyTipA        "抽牌堆 ## 內有"
+readyTipB        "枚棋子"
+readyTipBs       "枚棋子"
+
+spentTipA        "棄牌堆 ## 內有"
+spentTipB        "枚棋子"
+spentTipBs       "枚棋子"
+
+
+
 quest0  "已選擇基本遊戲"
 quest1  "已選擇第二任務"
 quest2  "已選擇第三任務"

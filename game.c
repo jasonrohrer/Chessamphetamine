@@ -879,7 +879,9 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         }
     else if( reportShowing
              &&
-             reportDone ) {
+             reportDone
+             &&
+             ! shopShowing ) {
         /* spin button used to close report */
         spinUnpressedDrawn = 1;
         }
@@ -3620,7 +3622,9 @@ void maxiginGame_step( char  inFinalStep  ) {
                            0 );
             }
         }
-    else if( maxigin_isPointerInsideSprite( drawsLeftWindowSprite,
+    else if( sideBoardShowing
+             &&
+             maxigin_isPointerInsideSprite( drawsLeftWindowSprite,
                                             drawButtonPosX +
                                                 drawsLeftWindowOffsetX,
                                             drawButtonPosY +
@@ -3986,7 +3990,9 @@ void maxiginGame_step( char  inFinalStep  ) {
 
     if( reportShowing
         &&
-        reportDone ) {
+        reportDone
+        &&
+        ! shopShowing ) {
 
         tipDisplaySet( lang_cashOutInstruct,
                        -1,
@@ -4005,8 +4011,6 @@ void maxiginGame_step( char  inFinalStep  ) {
                     moneyAdd( total );
                     }
 
-                reportDone = 1;
-                
                 showShop();
                 }
             spinSeenUnpressed = 0;

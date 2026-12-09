@@ -27,7 +27,9 @@ void tipDisplayInit( void );
 
    If a step goes by without message being set again, it will start to fade
 
-   A higher priority tip will block other tips from overriding it. */
+   A higher priority tip will block other tips from overriding it.
+
+   inVertPosToggle can be 2 to move even farther down */
 void tipDisplaySet( int   inMessageKeyA,
                     int   inNumber,
                     int   inMessageKeyB,
@@ -66,7 +68,7 @@ void tipDisplayClear( void );
 #include "liveValue.h"
 
 
-#define  TD_MAX_NUM_LINES     5
+#define  TD_MAX_NUM_LINES    15
 #define  TD_MAX_LINE_LENGTH  20
 
 
@@ -166,7 +168,7 @@ char tipDisplayIsShowing( void ) {
 
 
 
-#define  TD_BUFFER_LEN  128
+#define  TD_BUFFER_LEN  256
 
 static  char  tdBuffer[ TD_BUFFER_LEN ];
 
@@ -315,9 +317,7 @@ void tipDisplayDraw( int  inCenterX,
     
     if( tdFade > 0 ) {
 
-        if( tdVertPosToggle ) {
-            inCenterY += 30;
-            }
+        inCenterY += tdVertPosToggle * 29;
 
         colorsApply( COLOR_LCD_TEXT );
 

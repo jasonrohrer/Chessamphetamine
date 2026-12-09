@@ -54,12 +54,15 @@ press          "appuyez"
 
 defaults       "Par défaut"
 
-drawInstruct   "Composez ## votre armé"
 
-swapInstructA  "Choisissez deux pièces pour"
-swapInstructB  "intervertir leurs positions"
 
-nextPieceInstruct "La prochaine pièce ira ici"
+drawInstruct    "Déploie ## ton armée ## ## Paie pour ## déployer les ## pièces de ## réserve. ## Choisis les ## pièces, pas ## les cases."
+
+swapInstructA   "Choisis deux pièces à échanger."
+swapInstructB   "Ni case vide, ni roi."
+
+nextPieceInstruct "La prochaine pièce doit aller ici"
+
 
 
 unusedDraws    "Tirages:"

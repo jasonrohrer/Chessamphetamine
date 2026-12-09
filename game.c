@@ -1256,11 +1256,13 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
         if( draftingPieces
             &&
+            ! boardMarkersHidden
+            &&
             boardMarkersDownCount == 0 ) {
             formationDraw( boardCenterX,
                            boardLiveCenterY,
                            numPiecesPlaced,
-                           sideBoardDestSpotFade );
+                           255 );
             }
 
         if( ! spinning
@@ -1302,6 +1304,8 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
             ! chessGameOver
             &&
             ! boardMarkersHidden
+            &&
+            draftingPieces
             &&
             boardSlideUp == 0
             &&
@@ -1367,18 +1371,40 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
             if( mulitpleTypes ) {
 
+                int  above;
+                int  below;
+                int  sep     =   10;
+                int  startY  =  -10;
+                int  lineY;
+
                 maxigin_drawResetColor();
 
                 maxigin_setLanguageFontIndex( 1 );
 
+                maxigin_measureLangTextVertical( lang_swapInstructA,
+                                                 &above,
+                                                 &below );
+
+                maxigin_logInt2( "above = ",
+                                 above,
+                                 " below = ",
+                                 below,
+                                 "" );
+
+                if( above + below > 7 ) {
+                    sep = 14;
+                    startY = -12;
+                    }
+                lineY = boardCenterY - BOARD_SQUARE_SIZE / 2 + startY,
+                
                 maxigin_drawLangText( lang_swapInstructA,
                                       boardCenterX,
-                                      boardCenterY - BOARD_SQUARE_SIZE / 2 - 10,
+                                      lineY,
                                       MAXIGIN_CENTER );
                 
                 maxigin_drawLangText( lang_swapInstructB,
                                       boardCenterX,
-                                      boardCenterY - BOARD_SQUARE_SIZE / 2,
+                                      lineY + sep,
                                       MAXIGIN_CENTER );
 
                 maxigin_setLanguageFontIndex( 0 );
@@ -1432,11 +1458,17 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
             
             if( ! mulitpleTypes
                 &&
-                sideBoardDestSpotFade > 0
+                ( 1
+                  ||
+                  sideBoardDestSpotFade > 0 )
+                &&
+                boardMarkersDownCount == 0
                 &&
                 ! unlocksGetFourthRowToggleAvailable() ) {
 
                 /* draw instruct for next piece placement */
+
+                int  xStemTweak  =  0;
                 
                 formationSpotGet( numPiecesPlaced,
                                   &spotX,
@@ -1444,8 +1476,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                 
                 maxigin_drawResetColor();
 
-                maxigin_drawSetAlpha( sideBoardDestSpotFade );
-                
                 maxigin_setLanguageFontIndex( 1 );
 
                 maxigin_drawLangText( lang_nextPieceInstruct,
@@ -1455,9 +1485,13 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
                 maxigin_setLanguageFontIndex( 0 );
 
+                if( spotX >= BW / 2 ) {
+                    xStemTweak = -1;
+                    }
+
                 maxigin_drawSprite( swapLineStemSprite,
-                                    boardCenterX,
-                                    boardCenterY + 1 );
+                                    boardCenterX + xStemTweak,
+                                    boardCenterY + 1  );
 
                 if( spotX >= BW / 2 ) {
 
@@ -3741,7 +3775,7 @@ void maxiginGame_step( char  inFinalStep  ) {
                        -1,
                        -1,
                        0,
-                       0,
+                       2,
                        0 );
         }
     

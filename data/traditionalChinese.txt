@@ -51,12 +51,14 @@ press          "按下"
 defaults       "恢復預設"
 
 
-drawInstruct   "徵召你 ## 的軍隊"
+drawInstruct    "部署 ## 你的軍隊 ## ## 花錢部署 ## 備用棋子 ## ## 選擇棋子 ## 不選格子"
 
-swapInstructA   " "
-swapInstructB   "選取兩個棋子交換位置"
+swapInstructA   "選擇兩枚棋子交換位置。"
+swapInstructB   "不可選擇空格或國王。"
 
-nextPieceInstruct "下一枚棋子將放在這裡"
+
+nextPieceInstruct "下一枚棋子必須放在這裡"
+
 
 
 unusedDraws    "餘抽："

@@ -56,12 +56,12 @@ press          "press"
 defaults       "Defaults"
 
 
-drawInstruct   "Draft ## your army"
+drawInstruct   "Deploy ## your army ## ## Pay to ## deploy ## sideboard ## pieces. ## ## Choose the ## pieces, not ## the squares."
 
-swapInstructA   "You can pick two pieces"
-swapInstructB   "to swap their positions"
+swapInstructA   "Pick two pieces to swap."
+swapInstructB   "Can't pick empty squares or the king."
 
-nextPieceInstruct "Next piece will go here"
+nextPieceInstruct "Next piece must go here"
 
 
 unusedDraws    "Unused draws:"

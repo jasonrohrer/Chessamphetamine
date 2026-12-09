@@ -37,7 +37,7 @@ fullscreen     "Fullscreen"
 
 languages      "Languages"
 
-controls       "Controls"
+controls       "Remap Buttons"
 
 back           "Back"
 

@@ -33,7 +33,7 @@ fullscreen     "全螢幕"
 
 languages      "語言"
 
-controls       "控制"
+controls       "重新配置按鍵"
 
 back           "返回"
 

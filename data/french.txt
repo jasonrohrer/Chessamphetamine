@@ -36,7 +36,7 @@ fullscreen     "Plein écran"
 
 languages      "Langues"
 
-controls       "Commandes"
+controls       "Config. touches"
 
 back           "Retour"
 

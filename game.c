@@ -1384,13 +1384,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                 maxigin_measureLangTextVertical( lang_swapInstructA,
                                                  &above,
                                                  &below );
-
-                maxigin_logInt2( "above = ",
-                                 above,
-                                 " below = ",
-                                 below,
-                                 "" );
-
                 if( above + below > 7 ) {
                     sep = 14;
                     startY = -12;

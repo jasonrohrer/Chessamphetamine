@@ -3357,6 +3357,9 @@ void maxiginGame_step( char  inFinalStep  ) {
 
                 if( heartsIsDead() ) {
 
+                    /* clear out lost heart bonus from final heart */
+                    postMatchReportReset();
+
                     gameOver = 1;
 
                     runStatsLogString( "\ngameOver" );

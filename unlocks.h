@@ -90,6 +90,9 @@ int unlocksGetDifficulty( void );
 void unlockClearWin( void );
 
 
+char unlocksExplosionHappening( void );
+
+
 
 #endif
 
@@ -1585,6 +1588,17 @@ int unlocksGetDifficulty( void ) {
 
 void unlockClearWin( void ) {
     winHasHappened = 0;
+    }
+
+
+
+char unlocksExplosionHappening( void ) {
+
+    return ( ( nextQuestExploding != -1 )
+             ||
+             winExploding
+             ||
+             ( unlockExploding != -1 ) );
     }
 
 

@@ -3327,11 +3327,6 @@ void maxiginGame_step( char  inFinalStep  ) {
                 reportShowGo = 0;
                 reportSlideUp = boardSlideUpMax;
                 
-                if( heartsIsSettled() ) {
-                    reportShowGo = 1;
-                    maxigin_playSoundEffect( boardSlideSound,
-                                             256 );
-                    }
                 reportDone = 0;
                 }
             }
@@ -3340,18 +3335,16 @@ void maxiginGame_step( char  inFinalStep  ) {
              &&
              endMessageFade > 0 ) {
 
+        if( levelForUnlock != -1 ) {
+            unlocksBeatLevel( levelForUnlock );
+            levelForUnlock = -1;
+            }
+
         if( ! moneyIsSettled()
             ||
             endMessagePreFadeSteps < ( 10 * 60 ) / r ) {
             
             endMessagePreFadeSteps ++;
-            }
-        else if( levelForUnlock != -1 ) {
-            /* delay fade to give them time to see unlock */
-            endMessagePreFadeSteps = 0;
-            
-            unlocksBeatLevel( levelForUnlock );
-            levelForUnlock = -1;
             }
         else {
 
@@ -4071,7 +4064,12 @@ void maxiginGame_step( char  inFinalStep  ) {
         &&
         ! reportShowGo ) {
 
-        if( heartsIsSettled() ) {
+        if( heartsIsSettled()
+            &&
+            levelForUnlock == -1
+            &&
+            ! unlocksExplosionHappening() ) {
+            
             reportShowGo = 1;
             maxigin_playSoundEffect( boardSlideSound,
                                      256 );

@@ -301,6 +301,8 @@ void moneyDraw( int  inPosX,
 
     vfdDrawRuble( inPosX + 17,
                   inPosY - 5 );
+
+    vfdSetStyle( VFD_GREEN );
     
     vfdDigitDrawNumber( moneyVal,
                         MONEY_DIGITS,

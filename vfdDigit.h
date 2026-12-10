@@ -15,6 +15,11 @@
 #define VFD_DIGIT_H_INCLUDED
 
 
+typedef enum{ VFD_BLUE,
+              VFD_GREEN,
+              VFD_NUM_STYLES } VFDStyle;
+
+
 void vfdDigitInit( void );
 
 
@@ -37,6 +42,11 @@ void vfdDrawRuble( int  inCenterX,
                    int  inCenterY );
 
 
+/* defaults to VFD_BLUE */
+void vfdSetStyle( VFDStyle  inStyle );
+
+
+
 
 #endif
 
@@ -49,10 +59,18 @@ void vfdDrawRuble( int  inCenterX,
 
 
 #define  NUM_SEGMENTS  7
+#define  NUM_STYLES    2
 
-static  int  vfdSegmentSprites[ NUM_SEGMENTS ];
+static  int  vfdSegmentSprites[ NUM_STYLES ][ NUM_SEGMENTS ];
 static  int  vfdDimSprite;
 static  int  vfdRubleSprite;
+static  int  vfdCurrentStyle   =  0;
+
+
+
+static  const char  *vfdBankSuffix[ NUM_STYLES ]  =  { ".tga",
+                                                       "g.tga" };
+
 
 /* x, then y, from center */
 static  int  vfdSegmentOffsets[ NUM_SEGMENTS ][ 2 ] = { {  2, -7 },
@@ -99,27 +117,33 @@ static  char  vfdLetterMapping[ 127 ][ NUM_SEGMENTS ];
 void vfdDigitInit( void ) {
 
     int  i;
+    int  b;
     int  c;
     
 
     vfdDimSprite = maxigin_initSprite( "vfdDim.tga" );
-    
 
-    for( i = 0;
-         i < NUM_SEGMENTS;
-         i   ++ ) {
+    for( b = 0;
+         b < NUM_STYLES;
+         b   ++ ) {
 
-        const char  *fileName  =
-                         maxigin_stringConcat3( "vfdSegment",
-                                                maxigin_intToString( i + 1 ),
-                                                ".tga" );
+        for( i = 0;
+             i < NUM_SEGMENTS;
+             i   ++ ) {
 
-        vfdSegmentSprites[ i ] = maxigin_initSprite( fileName );
+            const char  *fileName  =
+                maxigin_stringConcat3( "vfdSegment",
+                                       maxigin_intToString( i + 1 ),
+                                       vfdBankSuffix[ b ] );
 
-        maxigin_initMakeGlowSprite( vfdSegmentSprites[ i ],
-                                    4,
-                                    2 );
+            vfdSegmentSprites[ b ][ i ] = maxigin_initSprite( fileName );
+
+            maxigin_initMakeGlowSprite( vfdSegmentSprites[ b ][ i ],
+                                        4,
+                                        2 );
+            }
         }
+    
 
     for( c = 0;
          c < 127;
@@ -172,7 +196,6 @@ void vfdDigitInit( void ) {
     maxigin_initMakeGlowSprite( vfdRubleSprite,
                                 4,
                                 2 );
-        
     }
 
 
@@ -180,7 +203,7 @@ static void vfdSegmentDraw( int  inSegmentNumber,
                             int  inCenterX,
                             int  inCenterY ) {
     
-    maxigin_drawSprite( vfdSegmentSprites            [ inSegmentNumber ],
+    maxigin_drawSprite( vfdSegmentSprites[ vfdCurrentStyle ][ inSegmentNumber ],
                         inCenterX + vfdSegmentOffsets[ inSegmentNumber ][ 0 ],
                         inCenterY + vfdSegmentOffsets[ inSegmentNumber ][ 1 ] );
     }
@@ -326,6 +349,11 @@ void vfdDrawRuble( int  inCenterX,
                         inCenterY );
     }
 
+
+
+void vfdSetStyle( VFDStyle  inStyle ) {
+    vfdCurrentStyle = inStyle;
+    }
 
 
 

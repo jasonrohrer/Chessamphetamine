@@ -422,7 +422,7 @@ void unlocksInit( int  inViewActionHandle,
                                      2 );
 
     nextQuestPosX = -2;
-    nextQuestPosY = unlockPosY[ 0 ] + 20;
+    nextQuestPosY = unlockPosY[ 0 ] + 18;
 
 
     unlockSound = maxigin_initSoundEffect( "unlock_sd_24.wav" );

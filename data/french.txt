@@ -77,6 +77,8 @@ nextAllowance  "Allocation du prochain match:"
 shopTitle      "Boutique!"
 shopInstructA  "Améliorez votre deck!"
 shopInstructB  "Choisissez une pièce pour l’acheter"
+shopInstructC  "Verrouillez les pièces pour plus tard"
+
 sale           "Promo!"
 permanent      "À vie"
 

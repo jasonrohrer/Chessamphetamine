@@ -77,6 +77,8 @@ nextAllowance  "Next match allowance:"
 shopTitle      "Shop!"
 shopInstructA  "Improve your deck!"
 shopInstructB  "Pick a piece to buy it"
+shopInstructC  "Use locks to save pieces for later"
+
 sale           "Sale!"
 permanent      "Perma"
 

@@ -73,6 +73,8 @@ nextAllowance  "下場對局津貼："
 shopTitle      "商店！"
 shopInstructA  "強化你的牌組！"
 shopInstructB  "選擇棋子購買"
+shopInstructC  "鎖定棋子，留待日後購買"
+
 sale           "折"
 permanent      "永久"
 

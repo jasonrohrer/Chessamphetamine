@@ -133,6 +133,7 @@ static  int          lockSound                     =   -1;
 static  int          lang_shopTitle                =   -1;
 static  int          lang_shopInstructA            =   -1;
 static  int          lang_shopInstructB            =   -1;
+static  int          lang_shopInstructC            =   -1;
 static  int          lang_sale                     =   -1;
 static  int          lang_permanent                =   -1;
 static  int          lang_nextAllowance            =   -1;
@@ -366,6 +367,7 @@ void shopInit( int  inPointerActionHandle,
     lang_shopTitle          = maxigin_initTranslationKey( "shopTitle"     );
     lang_shopInstructA      = maxigin_initTranslationKey( "shopInstructA" );
     lang_shopInstructB      = maxigin_initTranslationKey( "shopInstructB" );
+    lang_shopInstructC      = maxigin_initTranslationKey( "shopInstructC" );
     lang_sale               = maxigin_initTranslationKey( "sale"          );
     lang_permanent          = maxigin_initTranslationKey( "permanent"     );
     lang_nextAllowance      = maxigin_initTranslationKey( "nextAllowance" );
@@ -415,7 +417,7 @@ void shopInit( int  inPointerActionHandle,
          i ++ ) {
 
         shopSlotPosX[ i ] =  curPos;
-        shopSlotPosY[ i ] =  -10;
+        shopSlotPosY[ i ] =  -30;
 
         curPos += hopSize;
         }
@@ -575,11 +577,17 @@ void shopDraw( int  inLiftAmount ) {
 
     maxigin_drawLangText( lang_shopInstructA,
                           shopCenterX,
-                          shopLiveY - 95,
+                          shopLiveY - 107,
                           MAXIGIN_CENTER );
+    
     maxigin_drawLangText( lang_shopInstructB,
                           shopCenterX,
-                          shopLiveY - 75,
+                          shopLiveY - 89,
+                          MAXIGIN_CENTER );
+
+    maxigin_drawLangText( lang_shopInstructC,
+                          shopCenterX,
+                          shopLiveY + 21,
                           MAXIGIN_CENTER );
 
     maxigin_drawLangText( lang_nextAllowance,

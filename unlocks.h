@@ -337,7 +337,7 @@ void unlocksInit( int  inViewActionHandle,
     int  i;
 
     int  offsetY  =  11;
-    int  curY     =  - ( ( NUM_UNLOCKS - 1 ) * offsetY ) / 2;
+    int  curY     =  42;
 
     unlockViewActionHandle = inViewActionHandle;
     unlockPointerActionHandle = inPointerActionHandle;
@@ -376,7 +376,7 @@ void unlocksInit( int  inViewActionHandle,
         
         unlockPosY[ i ] = curY;
 
-        curY += offsetY;
+        curY -= offsetY;
 
         unlockEnabled[ i ] = 0;
 
@@ -400,7 +400,7 @@ void unlocksInit( int  inViewActionHandle,
                                 4,
                                 2 );
     winPosX = -2;
-    winPosY = unlockPosY[ NUM_UNLOCKS - 1 ] + 15;
+    winPosY = unlockPosY[ NUM_UNLOCKS - 1 ] - 12;
 
 
     nextQuestFrameSprite = maxigin_initSprite( "nextQuestFrame.tga" );
@@ -422,7 +422,7 @@ void unlocksInit( int  inViewActionHandle,
                                      2 );
 
     nextQuestPosX = -2;
-    nextQuestPosY = unlockPosY[ NUM_UNLOCKS - 1 ] + 32;
+    nextQuestPosY = unlockPosY[ 0 ] + 20;
 
 
     unlockSound = maxigin_initSoundEffect( "unlock_sd_24.wav" );

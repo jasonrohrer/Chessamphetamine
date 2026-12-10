@@ -104,7 +104,7 @@ unlockLockedB  "ou supérieur ## pour ## débloquer"
 
 
 winReqA        "Faites ## échec et mat ## au niveau"
-winReqB        "ou supérieur ## pour gagner"
+winReqB        "ou supérieur ## pour gagner ## le jeu"
 
 win            "Vous ## avez ## gagné"
 
@@ -159,7 +159,7 @@ quest4  "Cinquième quête sélectionnée"
 quest5  "Sixième quête sélectionnée"
 quest6  "Quête finale sélectionnée"
 
-unlockQuest1  "Gagner ## pour ## débloquer"
+unlockQuest1 "Gagne ## le jeu ## pour ## débloquer"
 unlockQuest2  "Gagner la ## deuxième quête ## pour débloquer"
 unlockQuest3  "Gagner la ## troisième quête ## pour débloquer"
 unlockQuest4  "Gagner la ## quatrième quête ## pour débloquer"

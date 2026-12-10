@@ -100,7 +100,7 @@ unlockLockedA  "在關卡"
 unlockLockedB  "完成將死 ## 以解鎖"
 
 winReqA  "在關卡"
-winReqB  "或更高關 ## 卡完成將 ## 死以獲勝"
+winReqB  "關或以上 ## 將死即可 ## 通關"
 
 win      "你贏了"
 
@@ -155,7 +155,8 @@ quest4  "已選擇第五任務"
 quest5  "已選擇第六任務"
 quest6  "已選擇最終任務"
 
-unlockQuest1  "獲勝即 ## 可解鎖"
+
+unlockQuest1 "成功通關 ## 即可解鎖"
 unlockQuest2  "贏得 ## 第二任務 ## 即可解鎖"
 unlockQuest3  "贏得 ## 第三任務 ## 即可解鎖"
 unlockQuest4  "贏得 ## 第四任務 ## 即可解鎖"

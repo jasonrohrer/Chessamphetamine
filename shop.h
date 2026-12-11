@@ -829,6 +829,7 @@ ChessPiece shopStep( int  inPickFailedSound,
             /* fail */
             maxigin_playSoundEffect( inPickFailedSound,
                                      256 );
+            moneyFlashCannotAfford();
             }
         else {
             moneyAdd( - costGet( shopRerollCost ) );
@@ -1142,6 +1143,7 @@ ChessPiece shopStep( int  inPickFailedSound,
 
                 maxigin_playSoundEffect( inPickFailedSound,
                                          256 );
+                moneyFlashCannotAfford();
                 }
             }
         else if( shopLockOver != -1 ) {

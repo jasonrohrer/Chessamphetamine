@@ -130,7 +130,9 @@ nextTip         "Page ## suivante ## du deck"
 prevTip         "Page ## précédente ## du deck"
 deckTip         "Afficher/ ## Masquer ## le deck"
 drawTip         "Retirer ## la réserve"
-rerollTip       "Relancer ## la boutique"
+
+rerollTip       "Relancer ## la boutique ## ## Chaque ## relance ## coûte plus. ## Chaque niv. : ## tarif de base ## rétabli, en ## lente hausse."
+
 fourthRowTip    "Activer/ ## désactiver ## la quatrième rangée"
 speedTip        "Régler ## la vitesse ## du match"
 

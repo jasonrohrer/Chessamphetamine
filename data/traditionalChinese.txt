@@ -126,7 +126,10 @@ nextTip         "牌組 ## 下一頁"
 prevTip         "牌組 ## 上一頁"
 deckTip         "切換 ## 牌組檢視"
 drawTip         "重抽 ## 備用棋子"
-rerollTip       "刷新商店"
+
+rerollTip       "刷新商店 ## ## 刷新費用 ## 越刷越高 ## 每關重置 ## 初始費用 ## 逐關漸增"
+
+
 fourthRowTip    "切換 ## 第四排"
 speedTip        "調整 ## 棋局速度"
 

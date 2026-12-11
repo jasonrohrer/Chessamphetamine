@@ -129,7 +129,9 @@ nextTip         "Next ## Page ## of Deck"
 prevTip         "Previous ## Page ## of Deck"
 deckTip         "Toggle ## Deck View"
 drawTip         "Redraw ## Sideboard"
-rerollTip       "Reroll Shop"
+
+rerollTip       "Reroll Shop ## ## Reroll cost ## rises with ## each reroll ## and resets ## every level. ## Starting ## reroll cost ## rises slowly ## with level."
+
 fourthRowTip    "Toggle ## Fourth Row"
 speedTip        "Adjust ## Chess Match ## Speed"
 

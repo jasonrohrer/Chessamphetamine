@@ -78,6 +78,11 @@ void buttonGetPos( int   inButtonHandle,
                    int  *outY );
 
 
+/* same function as inVertPosToggle in tipDisplaySet */
+void buttonSetVertTipPos( int   inButtonHandle,
+                          char  inVertPosToggle );
+
+
 
 #endif
 
@@ -116,6 +121,8 @@ typedef struct Button {
         int   tipKey;
 
         char  hintInTopLayer;
+
+        char  vertTipPos;
         
     } Button;
 
@@ -176,6 +183,7 @@ int buttonInit( int   inBaseSprite,
     b->pressed      = 0;
     b->hover        = 0;
     b->sawUnpressed = 0;
+    b->vertTipPos   = 0;
 
     REGISTER_VAL_MEM( b->pressed );
     REGISTER_VAL_MEM( b->hover );
@@ -415,7 +423,7 @@ char buttonIsNewPressed( int  inButtonHandle ) {
                        -1,
                        -1,
                        1,
-                       0,
+                       b->vertTipPos,
                        0 );
         }
 
@@ -458,6 +466,23 @@ char buttonIsStuck( int  inButtonHandle ) {
         }
     return 0;
     }
+
+
+
+void buttonSetVertTipPos( int   inButtonHandle,
+                          char  inVertPosToggle ) {
+    Button  *b;
+
+    if( inButtonHandle == -1 ) {
+        return;
+        }
+
+    b = &( buttonRecords[ inButtonHandle ] );
+
+    b->vertTipPos = inVertPosToggle;
+    }
+
+    
 
 
 

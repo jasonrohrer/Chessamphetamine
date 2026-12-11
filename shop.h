@@ -452,6 +452,9 @@ void shopInit( int  inPointerActionHandle,
                                maxigin_initTranslationKey( "rerollTip" ),
                                0 );
 
+    buttonSetVertTipPos( rerollButton,
+                         2 );
+
 
     shopUnlockedSprite          = maxigin_initSprite( "unlocked.tga"          );
     shopUnlockedClickMaskSprite = maxigin_initSprite( "unlockedClickMask.tga" );

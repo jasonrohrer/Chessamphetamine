@@ -632,6 +632,8 @@ ChessPiece sideBoardStep( int             inPieceLiftSound,
                 
                     maxigin_playSoundEffect( inPickFailedSound,
                                              256 );
+
+                    moneyFlashCannotAfford();
                     }
                 else {
                     moneyAdd( - totalCost );

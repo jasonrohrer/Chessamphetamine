@@ -84,6 +84,9 @@ char moneyGetSubMessageShowing( void );
 void moneyPlayCoinSound( void );
 
 
+void moneyFlashCannotAfford( void );
+
+
 
 #endif
 
@@ -136,36 +139,40 @@ CHECK_CHESS_ARRAY( pieceCaptureMoney,
 
 
 
-static int   coinSprite;
-static int   coinFrameSprite;
-static int   coinFrameGlintSprite;
+static  int   coinSprite;
+static  int   coinFrameSprite;
+static  int   coinFrameGlintSprite;
 
-static int   coinSound;
-static int   unusedDrawSound;
-static int   spendSound;
+static  int   coinSound;
+static  int   unusedDrawSound;
+static  int   spendSound;
 
-static int   moneyVal;
-static int   moneyToAdd            =  0;
-static int   delayedMoneyToAdd     =  0;
+static  int   moneyVal;
+static  int   moneyToAdd             =    0;
+static  int   delayedMoneyToAdd      =    0;
 
-static int   unusedDraws           =  0;
-static char  unusedDrawsShowing    =  0;
+static  int   unusedDraws            =    0;
+static  char  unusedDrawsShowing     =    0;
 
-static int   unusedDrawPreSteps    =  0;
-static int   unusedDrawPostSteps   =  0;
+static  int   unusedDrawPreSteps     =    0;
+static  int   unusedDrawPostSteps    =    0;
 
-static int   moneyLabeledAdd       =  0;
-static char  moneyLabeledShowing   =  0;
-static int   moneyLabeledColor     =  0;
-static int   moneyLabeledLang      =  0;
+static  int   moneyLabeledAdd        =    0;
+static  char  moneyLabeledShowing    =    0;
+static  int   moneyLabeledColor      =    0;
+static  int   moneyLabeledLang       =    0;
 
-static int   moneyAddProgress;
-static int   moneyAddProgressMax   =  100;
-static char  moneyProgressMidPeak  =  0;
+static  int   moneyAddProgress;
+static  int   moneyAddProgressMax    =  100;
+static  char  moneyProgressMidPeak   =    0;
 
-static int   lang_unusedDraws;
-static int   lang_bailout;
-static int   lang_wages;
+static  char  moneyFlashRed          =    0;
+static  int   moneyFlashRedProgess   =    0;
+
+
+static  int   lang_unusedDraws;
+static  int   lang_bailout;
+static  int   lang_wages;
 
 
 void moneyInit( int  inStartVal,
@@ -209,6 +216,9 @@ void moneyInit( int  inStartVal,
     REGISTER_VAL_MEM( moneyLabeledShowing );
     REGISTER_VAL_MEM( moneyLabeledColor );
     REGISTER_VAL_MEM( moneyLabeledLang );
+
+    REGISTER_VAL_MEM( moneyFlashRed );
+    REGISTER_VAL_MEM( moneyFlashRedProgess );
     }
 
 
@@ -238,15 +248,34 @@ void moneyDrawCoin( int            inPosX,
 void moneyDraw( int  inPosX,
                 int  inPosY ) {
     
-    unsigned char  glowFade   =  0;
+    unsigned char  glowFade   =    0;
     int            glintFade  =  255;
-    
+    char           red        =    0;
     
     if( moneyAddProgress > 0 ) {
 
         glowFade = (unsigned char)parabola( moneyAddProgress,
                                             moneyAddProgressMax,
                                             255 );
+        }
+    else if( moneyFlashRedProgess > 0 ) {
+        /* double flash */
+        int  halfMax  =  moneyAddProgressMax / 2;
+
+        if( moneyFlashRedProgess > halfMax ) {
+            /* second flash */
+            glowFade = (unsigned char)parabola( moneyFlashRedProgess - halfMax,
+                                                halfMax,
+                                                255 );
+            }
+        else {
+            /* first flash */
+            glowFade = (unsigned char)parabola( moneyFlashRedProgess,
+                                                halfMax,
+                                                255 );
+            }
+        
+        red = 1;
         }
         
     
@@ -284,9 +313,13 @@ void moneyDraw( int  inPosX,
 
 
     if( glowFade > 0 ) {
+        if( red ) {
+            colorsApply( COLOR_CANNOT_AFFORD );
+            }
+        else {
+            colorsApplyMoneyColor();
+            }
         
-        colorsApplyMoneyColor();
-    
         maxigin_drawSetAlpha( glowFade );
 
         maxigin_drawSprite( coinSprite,
@@ -343,10 +376,28 @@ void moneyStep( void ) {
         &&
         unusedDraws == 0
         &&
+        ! moneyFlashRed
+        &&
+        moneyFlashRedProgess == 0
+        &&
         ! unusedDrawsShowing ) {
         return;
         }
 
+    
+    if( moneyFlashRed
+        ||
+        moneyFlashRedProgess != 0 ) {
+        
+        moneyFlashRedProgess += ( 3 * 60 ) / r;
+
+        if( moneyFlashRedProgess >= moneyAddProgressMax ) {
+            moneyFlashRedProgess = 0;
+            moneyFlashRed = 0;
+            }
+        }
+    
+        
     if( moneyToAdd != 0
         ||
         moneyAddProgress != 0 ) {
@@ -707,6 +758,11 @@ int moneyGetNextLevelAllowance( void ) {
 void moneyPlayCoinSound( void ) {
     maxigin_playSoundEffect( coinSound,
                              256 );
+    }
+
+
+void moneyFlashCannotAfford( void ) {
+    moneyFlashRed = 1;
     }
 
 

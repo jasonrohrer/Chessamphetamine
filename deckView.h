@@ -411,16 +411,13 @@ void deckViewDraw( void ) {
                            yPos );
 
                 if( deckViewSlots[i].spent ) {
+
+                    /* single shadow drawn over top give them
+                       a murky-looking effect */
                     
                     drawPieceShadowOnly( deckViewSlots[i].piece,
                                          xPos,
                                          yPos );
-
-                    /* this is place-holder anyway...
-                       another one lower down */
-                    drawPieceShadowOnly( deckViewSlots[i].piece,
-                                         xPos,
-                                         yPos + BOARD_SQUARE_SIZE / 2 );
                     }
 
                 if( deckViewHighlightFade[ i - skip ] > 0 ) {

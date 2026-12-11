@@ -35,6 +35,9 @@ enum{
     NUM_COLORS };
 
 
+#define  COLORS_NUM_PAGES  7
+
+
 void colorsInit( void );
 
 void colorsStep( void );
@@ -64,6 +67,11 @@ void colorsApplyMoneyColor     ( void );
 
 
 void colorsApplyDifficultyColor( int  inDifficulty );
+
+
+/* between 0 and COLORS_NUM_PAGES
+   defaults to 0 */
+void colorsSetPage( int  inPage );
 
 
 
@@ -188,11 +196,13 @@ typedef struct ColorsColor {
 
 
 
-static  ColorsColor  colorsList[ NUM_COLORS ];
+static  ColorsColor  colorsList[ COLORS_NUM_PAGES ][ NUM_COLORS ];
 
 static  MaxiginRand  colorsRand;
 
 static  int          colorMapSprite;
+
+static  int          colorsPage       =  0;
 
 
 
@@ -332,14 +342,16 @@ static void logColor( ColorsColor  *inColor ) {
 
 static void logColors( void ) {
 
+    int  p  =  colorsPage;
+
     mingin_log( "Black Player: " );
-    logColor( &( colorsList[ COLOR_BLACK_PIECE ] ) );
+    logColor( &( colorsList[ p ][ COLOR_BLACK_PIECE ] ) );
     mingin_log( "\n" );
     mingin_log( "White Player: " );
-    logColor( &( colorsList[ COLOR_WHITE_PIECE ] ) );
+    logColor( &( colorsList[ p ][ COLOR_WHITE_PIECE ] ) );
     mingin_log( "\n" );
     mingin_log( "Board: " );
-    logColor( &( colorsList[ COLOR_BOARD ] ) );
+    logColor( &( colorsList[ p ][ COLOR_BOARD ] ) );
     mingin_log( "\n\n" );
     }
 
@@ -348,18 +360,20 @@ static void logColors( void ) {
     
 
 void colorsSetClassic( void ) {
-
-    colorsSet( &( colorsList[ COLOR_BLACK_PIECE ] ),
+    
+    int  p  =  colorsPage;
+    
+    colorsSet( &( colorsList[ p ][ COLOR_BLACK_PIECE ] ),
                128,
                64,
                128 );
 
-    colorsSet( &( colorsList[ COLOR_WHITE_PIECE ] ),
+    colorsSet( &( colorsList[ p ][ COLOR_WHITE_PIECE ] ),
                192,
                128,
                0 );
 
-    colorsSet( &( colorsList[ COLOR_BOARD ] ),
+    colorsSet( &( colorsList[ p ][ COLOR_BOARD ] ),
                0,
                255,
                255  );
@@ -371,6 +385,7 @@ void colorsSetClassic( void ) {
 
 static void colorsMapSpriteColor( int           inSpriteHandle,
                                   int           inPosX,
+                                  int           inPosY,
                                   ColorsColor  *inDestColor ) {
 
     int           w;
@@ -381,7 +396,9 @@ static void colorsMapSpriteColor( int           inSpriteHandle,
                                  &w,
                                  &h );
 
-    if( w <= inPosX ) {
+    if( w <= inPosX
+        ||
+        h <= inPosY ) {
 
         c.comp.red   = 255;
         c.comp.green = 255;
@@ -393,7 +410,7 @@ static void colorsMapSpriteColor( int           inSpriteHandle,
 
     maxigin_getSpritePixel( inSpriteHandle,
                             inPosX,
-                            0,
+                            inPosY,
                             &c );
 
     colorsSetMaxigin( inDestColor,
@@ -405,20 +422,26 @@ static void colorsMapSpriteColor( int           inSpriteHandle,
 void colorsSetFromFileMap( void ) {
 
     int  i;
+    int  p;
     
     if( colorMapSprite == -1 ) {
         return;
         }
 
-    for( i = 0;
-         i < NUM_COLORS;
-         i   ++ ) {
-        
-        colorsMapSpriteColor( colorMapSprite,
-                              i,
-                              &( colorsList[ i ] ) );
+    for( p = 0;
+         p < COLORS_NUM_PAGES;
+         p   ++ ) {
+
+        for( i = 0;
+             i < NUM_COLORS;
+             i   ++ ) {
+
+            colorsMapSpriteColor( colorMapSprite,
+                                  i,
+                                  p,
+                                  &( colorsList[ p ][ i ] ) );
+            }
         }
-   
     }
 
 
@@ -426,9 +449,11 @@ void colorsSetFromFileMap( void ) {
 
 void colorsSetRandom( void ) {
 
-    colorsSetFromRandomIndex( &( colorsList[ COLOR_BLACK_PIECE ] ) );
-    colorsSetFromRandomIndex( &( colorsList[ COLOR_WHITE_PIECE ] ) );
-    colorsSetFromRandomIndex( &( colorsList[ COLOR_BOARD ] ) );
+    int  p  =  colorsPage;
+
+    colorsSetFromRandomIndex( &( colorsList[ p ][ COLOR_BLACK_PIECE ] ) );
+    colorsSetFromRandomIndex( &( colorsList[ p ][ COLOR_WHITE_PIECE ] ) );
+    colorsSetFromRandomIndex( &( colorsList[ p ][ COLOR_BOARD       ] ) );
 
     logColors();
     }
@@ -451,7 +476,7 @@ static void colorsApplyColor( ColorsColor  *inColor ) {
 
 
 void colorsApply( int  inColorHandle ) {
-    colorsApplyColor( &( colorsList[ inColorHandle ] ) );
+    colorsApplyColor( &( colorsList[ colorsPage ][ inColorHandle ] ) );
     }
 
 
@@ -518,21 +543,23 @@ static void colorsRotateColor( ColorsColor  *inColor ) {
 
 void colorsRotate( int  inColorPick ) {
 
+    int  p  =  colorsPage;
+
     if( inColorPick == -1 ) {
-        colorsRotateColor( &( colorsList[ COLOR_WHITE_PIECE ] ) );
-        colorsRotateColor( &( colorsList[ COLOR_BLACK_PIECE ] ) );
-        colorsRotateColor( &( colorsList[ COLOR_BOARD ] )       );
+        colorsRotateColor( &( colorsList[ p ][ COLOR_WHITE_PIECE ] ) );
+        colorsRotateColor( &( colorsList[ p ][ COLOR_BLACK_PIECE ] ) );
+        colorsRotateColor( &( colorsList[ p ][ COLOR_BOARD       ] ) );
         }
     else {
         switch( inColorPick ) {
             case 0:
-                colorsRotateColor( &( colorsList[ COLOR_WHITE_PIECE ] ) );
+                colorsRotateColor( &( colorsList[ p ][ COLOR_WHITE_PIECE ] ) );
                 break;
             case 1:
-                colorsRotateColor( &( colorsList[ COLOR_BLACK_PIECE ] ) );
+                colorsRotateColor( &( colorsList[ p ][ COLOR_BLACK_PIECE ] ) );
                 break;
             case 2:
-                colorsRotateColor( &( colorsList[ COLOR_BOARD ] )       );
+                colorsRotateColor( &( colorsList[ p ][ COLOR_BOARD       ] ) );
                 break;
             }
         }
@@ -546,6 +573,17 @@ void colorsRotate( int  inColorPick ) {
 void colorsPrint( void ) {
 
     logColors();
+    }
+
+
+
+void colorsSetPage( int  inPage ) {
+    if( inPage >= 0
+        &&
+        inPage < COLORS_NUM_PAGES ) {
+        
+        colorsPage = inPage;
+        }
     }
 
 

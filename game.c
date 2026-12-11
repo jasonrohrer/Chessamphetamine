@@ -519,6 +519,8 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
        so that changes to color map are noticed even during playback */
     colorsStep();
 
+    colorsSetPage( unlocksGetDifficulty() );
+
     maxigin_drawResetColor();
 
     maxigin_drawSprite( woodGrainSprite,

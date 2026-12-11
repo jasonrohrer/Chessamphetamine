@@ -140,13 +140,16 @@ drawsTipBs       "次重抽 ## 機會"
 drawsBonusTipB   "次額外 ## 重抽機會"
 
 readyTipA        "抽牌堆 ## 內有"
-readyTipB        "枚棋子"
-readyTipBs       "枚棋子"
+readyTipB        "枚棋子。## 抽空時重 ## 新洗牌"
+readyTipBs       "枚棋子。## 抽空時重 ## 新洗牌"
 
 spentTipA        "棄牌堆 ## 內有"
 spentTipB        "枚棋子"
 spentTipBs       "枚棋子"
 
+
+deckInstruct     "抽牌堆-抽空時重新洗牌"
+discardInstruct  "棄牌堆"
 
 
 quest0  "已選擇基本遊戲"

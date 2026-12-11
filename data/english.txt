@@ -143,13 +143,15 @@ drawsTipBs       "Redraws ## left"
 drawsBonusTipB   "Bonus ## Redraw ## left"
 
 readyTipA        "Draw deck ## contains"
-readyTipB        "Piece"
-readyTipBs       "Pieces"
+readyTipB        "Piece ## ## Reshuffles ## when empty"
+readyTipBs       "Pieces ## ## Reshuffles ## when empty"
 
 spentTipA        "Discard pile ## contains"
 spentTipB        "Piece"
 spentTipBs       "Pieces"
 
+deckInstruct     "Draw deck - reshuffles when empty"
+discardInstruct  "Discard pile"
 
 quest0 "Base game selected"
 quest1 "Second quest selected"

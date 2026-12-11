@@ -80,14 +80,17 @@ static  int            deckViewSlotPosX     [ DECK_VIEW_VIS_SLOTS ];
 static  int            deckViewSlotPosY     [ DECK_VIEW_VIS_SLOTS ];
 static  unsigned char  deckViewHighlightFade[ DECK_VIEW_VIS_SLOTS ];
 
-static  int            deckViewCellSizeX                =  BOARD_SQUARE_SIZE;
-static  int            deckViewCellSizeY                =  2 * BOARD_SQUARE_SIZE;
-static  int            deckViewPageNumber               =  0;
+static  int            deckViewCellSizeX      =  BOARD_SQUARE_SIZE;
+static  int            deckViewCellSizeY      =  2 * BOARD_SQUARE_SIZE;
+static  int            deckViewPageNumber     =   0;
 
-static  int            nextButton                       =  -1;
-static  int            prevButton                       =  -1;
+static  int            nextButton             =  -1;
+static  int            prevButton             =  -1;
 
-static  int            deckViewOverSlot                 =  -1;
+static  int            deckViewOverSlot       =  -1;
+
+static  int            lang_deckInstruct;
+static  int            lang_discardInstruct;
 
 
 
@@ -192,6 +195,8 @@ void deckViewInit(  int  inCenterX,
                              maxigin_initTranslationKey( "prevTip" ),
                              0 );
 
+    lang_deckInstruct = maxigin_initTranslationKey( "deckInstruct" );
+    lang_discardInstruct = maxigin_initTranslationKey( "discardInstruct" );
     
     REGISTER_ARRAY_MEM( deckViewSlots         );
     REGISTER_ARRAY_MEM( deckViewHighlightFade );
@@ -345,12 +350,15 @@ void deckViewSet( Deck  *inDrawDeckToShow,
 
 void deckViewDraw( void ) {
 
-    int  skip  =  deckViewPageNumber * DECK_VIEW_VIS_SLOTS;
+    int  skip          =  deckViewPageNumber * DECK_VIEW_VIS_SLOTS;
 
-    int  i     =  skip;
+    int  i             =  skip;
 
     int  y;
     int  x;
+
+    int  instructKey;
+    
 
     if( deckViewPageNumber > 0 ) {
         buttonDraw( prevButton );
@@ -358,6 +366,26 @@ void deckViewDraw( void ) {
     if( skip + DECK_VIEW_VIS_SLOTS < deckViewNumFullSlots ) {
         buttonDraw( nextButton );
         }
+
+    if( deckViewSlots[ i ].piece != noPiece
+        &&
+        deckViewSlots[ i ].spent ) {
+        
+        instructKey = lang_discardInstruct;
+        }
+    else {
+        instructKey = lang_deckInstruct;
+        }
+    
+    maxigin_drawResetColor();
+    maxigin_setLanguageFontIndex( 1 );
+
+    maxigin_drawLangText( instructKey,
+                          deckViewCenterX,
+                          deckViewCenterY - 112,
+                          MAXIGIN_CENTER );
+    
+    maxigin_setLanguageFontIndex( 0 );
     
 
     for( y = 0;

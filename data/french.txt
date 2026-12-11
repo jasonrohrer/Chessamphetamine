@@ -144,13 +144,16 @@ drawsTipBs       "Retirages"
 drawsBonusTipB   "Retirage ## bonus"
 
 readyTipA        "La pioche ## contient"
-readyTipB        "Pièce"
-readyTipBs       "Pièces"
+readyTipB        "Pièce ## ## Remélangée ## si vide"
+readyTipBs       "Pièces ## ## Remélangée ## si vide"
 
 spentTipA        "La défausse ## contient"
 spentTipB        "Pièce"
 spentTipBs       "Pièces"
 
+
+deckInstruct     "Pioche - remélangée si vide"
+discardInstruct  "Défausse"
 
 
 quest0  "Jeu de base sélectionné"

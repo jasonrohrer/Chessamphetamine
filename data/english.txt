@@ -151,7 +151,7 @@ spentTipB        "Piece"
 spentTipBs       "Pieces"
 
 deckInstruct     "Draw deck - reshuffles when empty"
-discardInstruct  "Discard pile"
+discardInstruct  "Discard pile - waiting for reshuffle"
 
 quest0 "Base game selected"
 quest1 "Second quest selected"
@@ -181,7 +181,7 @@ reportRedraws   "Unused redraws"
 reportBailout   "Lost Heart Bailout"
 reportTotal     "Total Earned"
 
-cashOutInstruct "Press ## Button ## To Cash Out"
+cashOutInstruct "Deployed ## pieces enter ## discard pile ## ## ## Press ## Button ## To Cash Out"
 
 
 pawn           "Pawn"

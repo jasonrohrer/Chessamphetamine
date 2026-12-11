@@ -153,7 +153,7 @@ spentTipBs       "Pièces"
 
 
 deckInstruct     "Pioche - remélangée si vide"
-discardInstruct  "Défausse"
+discardInstruct  "Défausse - en attente de mélange"
 
 
 quest0  "Jeu de base sélectionné"
@@ -183,7 +183,7 @@ reportRedraws   "Retirages restants"
 reportBailout   "Aide pour cœur perdu"
 reportTotal     "Total gagné"
 
-cashOutInstruct "Appuyez ## pour ## encaisser"
+cashOutInstruct "Les pièces ## déployées ## vont dans ## la défausse ## ## Appuyez ## pour ## encaisser"
 
 
 pawn           "Pion"

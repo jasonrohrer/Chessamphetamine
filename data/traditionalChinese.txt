@@ -149,7 +149,7 @@ spentTipBs       "枚棋子"
 
 
 deckInstruct     "抽牌堆-抽空時重新洗牌"
-discardInstruct  "棄牌堆"
+discardInstruct  "棄牌堆-等待重新洗牌"
 
 
 quest0  "已選擇基本遊戲"
@@ -181,8 +181,8 @@ reportRedraws   "次未用重抽"
 reportBailout   "失心補助"
 reportTotal     "總收入"
 
-cashOutInstruct "按下按鈕 ## 領取收入"
 
+cashOutInstruct "已部署的 ## 棋子進入 ## 棄牌堆 ## ## 按下按鈕 ## 領取報酬"
 
 
 pawn           "兵"

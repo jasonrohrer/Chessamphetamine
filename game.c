@@ -2686,7 +2686,10 @@ void maxiginGame_step( char  inFinalStep  ) {
         ( ( sideBoardShowing
             &&
             ! sideBoardIsMouseOver() )
-          || gameOver ) ) {
+          ||
+          gameOver
+          ||
+          reportShowing ) ) {
 
         int         mouseX;
         int         mouseY;

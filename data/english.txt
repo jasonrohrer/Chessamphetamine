@@ -63,6 +63,8 @@ swapInstructB   "Can't pick empty squares or the king."
 
 nextPieceInstruct "Next piece must go here"
 
+battleInstruct    "Please relax ## while the ## automatic ## battle is ## in progress."
+
 
 unusedDraws    "Unused draws:"
 

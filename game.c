@@ -144,7 +144,7 @@ static  int            lang_cashOutInstruct;
 static  int            lang_swapInstructA;
 static  int            lang_swapInstructB;
 static  int            lang_nextPieceInstruct;
-
+static  int            lang_battleInstruct;
 static  int            lang_moneyTipA;
 static  int            lang_moneyTipB;
 static  int            lang_moneyTipBs;
@@ -3769,6 +3769,14 @@ void maxiginGame_step( char  inFinalStep  ) {
                        2,
                        0 );
         }
+    else if( spinning ) {
+        tipDisplaySet( lang_battleInstruct,
+                       -1,
+                       -1,
+                       0,
+                       1,
+                       0 );
+        }
     
     if( isNewGameWaiting() ) {
 
@@ -4788,6 +4796,7 @@ void maxiginGame_init( void ) {
     lang_gameOverInstruct = maxigin_initTranslationKey( "gameOverInstruct" );
     lang_welcomeInstruct  = maxigin_initTranslationKey( "welcomeInstruct" );
     lang_cashOutInstruct  = maxigin_initTranslationKey( "cashOutInstruct" );
+    lang_battleInstruct   = maxigin_initTranslationKey( "battleInstruct" );
     
     lang_swapInstructA    = maxigin_initTranslationKey( "swapInstructA" );
     lang_swapInstructB    = maxigin_initTranslationKey( "swapInstructB" );

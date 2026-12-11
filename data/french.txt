@@ -63,6 +63,7 @@ swapInstructB   "Ni case vide, ni roi."
 
 nextPieceInstruct "La prochaine pièce doit aller ici"
 
+battleInstruct    "Veuillez vous ## détendre ## pendant ## le combat ## automatique."
 
 
 unusedDraws    "Tirages:"

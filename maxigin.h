@@ -1822,21 +1822,24 @@ typedef enum{ MAXIGIN_LEFT    =  -1,
 
   Parameters:
 
-      inRed      the red   component
+      inRed          the red   component
       
-      inGreen    the green component
+      inGreen        the green component
       
-      inBlue     the blue  component
+      inBlue         the blue  component
 
-      inAlpha    the alpha component
+      inAlpha        the alpha component
+
+      inGlowRepeat   the number of times to repeat the additive glow of
+                     the highlighted text (if glow is defined).
 
   [jumpMaxiginDraw]
 */
-      
 void maxigin_drawSetTextHighlighColor( unsigned char  inRed,
                                        unsigned char  inGreen,
                                        unsigned char  inBlue,
-                                       unsigned char  inAlpha );
+                                       unsigned char  inAlpha,
+                                       int            inGlowRepeat );
 
 
 
@@ -22433,17 +22436,21 @@ static  MaxiginColor  mx_textHighlighColor  =  { { 255,
                                                    255,
                                                    255,
                                                    255 } };
+static  int  mx_textHighlightGlowRepeat     =  0;
 
 
 
 void maxigin_drawSetTextHighlighColor( unsigned char  inRed,
                                        unsigned char  inGreen,
                                        unsigned char  inBlue,
-                                       unsigned char  inAlpha ) {
+                                       unsigned char  inAlpha,
+                                       int            inGlowRepeat ) {
     mx_textHighlighColor.comp.red   = inRed;
     mx_textHighlighColor.comp.green = inGreen;
     mx_textHighlighColor.comp.blue  = inBlue;
     mx_textHighlighColor.comp.alpha = inAlpha;
+
+    mx_textHighlightGlowRepeat = inGlowRepeat;
     }
 
 
@@ -22762,6 +22769,21 @@ int maxigin_drawText( int           inFontHandle,
             maxigin_drawSprite( spriteHandles[ s ],
                                 startX,
                                 inLocationY );
+
+            if( highlightOn
+                &&
+                mx_textHighlightGlowRepeat > 0 ) {
+                
+                int  r;
+                
+                for( r = 0;
+                     r < mx_textHighlightGlowRepeat;
+                     r   ++ ) {
+                    maxigin_drawSpriteGlowOnly( spriteHandles[ s ],
+                                                startX,
+                                                inLocationY );
+                    }
+                }
             }
                           
         }

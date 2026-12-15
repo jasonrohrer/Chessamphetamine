@@ -319,7 +319,7 @@ void tipDisplayDraw( int  inCenterX,
 
         inCenterY += tdVertPosToggle * 29;
 
-        colorsApply( COLOR_LCD_TEXT );
+        colorsApply( COLOR_GAS_PLASMA_TEXT );
 
         maxigin_drawSetAlpha( tdFade );
 

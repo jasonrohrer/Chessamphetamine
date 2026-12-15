@@ -731,7 +731,7 @@ void drawPieceInfoPanel( ChessPiece     inPiece,
             }
 
 
-        colorsApply( COLOR_LCD_TEXT );
+        colorsApply( COLOR_GAS_PLASMA_TEXT );
 
         maxigin_drawSetAlpha( inFade );
     
@@ -766,7 +766,7 @@ void drawDescriptionText( int            inLangTitle,
     const char  *desc;
 
 
-    colorsApply( COLOR_LCD_TEXT );
+    colorsApply( COLOR_GAS_PLASMA_TEXT );
 
     maxigin_drawSetAlpha( inFade );
     

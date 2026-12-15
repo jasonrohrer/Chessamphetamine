@@ -25,6 +25,7 @@ enum{
     COLOR_BAILOUT,
     COLOR_WAGES,
     COLOR_LCD_TEXT,
+    COLOR_GAS_PLASMA_TEXT,
     COLOR_DIFF_0,
     COLOR_DIFF_1,
     COLOR_DIFF_2,
@@ -72,6 +73,13 @@ void colorsApplyDifficultyColor( int  inDifficulty );
 /* between 0 and COLORS_NUM_PAGES
    defaults to 0 */
 void colorsSetPage( int  inPage );
+
+
+unsigned char colorsGetRed( int  inColorHandle );
+
+unsigned char colorsGetGreen( int  inColorHandle );
+
+unsigned char colorsGetBlue( int  inColorHandle );
 
 
 
@@ -584,6 +592,24 @@ void colorsSetPage( int  inPage ) {
         
         colorsPage = inPage;
         }
+    }
+
+
+
+unsigned char colorsGetRed( int  inColorHandle ) {
+    return colorsList[ colorsPage ][ inColorHandle ].c.comp.red;
+    }
+
+
+
+unsigned char colorsGetGreen( int  inColorHandle ) {
+    return colorsList[ colorsPage ][ inColorHandle ].c.comp.green;
+    }
+
+
+
+unsigned char colorsGetBlue( int  inColorHandle ) {
+    return colorsList[ colorsPage ][ inColorHandle ].c.comp.blue;
     }
 
 

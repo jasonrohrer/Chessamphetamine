@@ -5122,6 +5122,7 @@ void maxiginGame_init( void ) {
         deckViewShowing     = 0;
         chessGameOver       = 0;
         pickToKeepShowing   = 0;
+        successfulSwapCount = 1000;
         
         sideBoardForceFullLift();
         }

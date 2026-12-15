@@ -189,7 +189,7 @@ static void drawReportLine( int  inLangKey,
         colorsApply( COLOR_BAILOUT );
         }
     else if( inLangKey == lang_reportCheckmate ) {
-        colorsApply( COLOR_LCD_TEXT );
+        colorsApply( COLOR_CHECKMATE_REPORT );
         }
         
     maxigin_drawLangText( inLangKey,

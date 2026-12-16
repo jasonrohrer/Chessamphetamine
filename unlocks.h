@@ -93,6 +93,11 @@ void unlockClearWin( void );
 char unlocksExplosionHappening( void );
 
 
+/* returns 0 if base game not beaten yet, or 1 if base game only beaten.
+   returns 7 if all next-quests have been beaten */
+int unlocksGetNumTierWins( void );
+
+
 
 #endif
 
@@ -151,6 +156,8 @@ static  int            nextQuestPosY;
 static  int            nextQuestUnlockLevel             =    0;
 static  int            nextQuestPickedLevel             =    0;
 static  char           nextQuestOver                    =    0;
+static  char           finalQuestBeaten                 =    0;
+
 
 static  int            unlockSound                      =   -1;
 static  int            unlockLastOver                   =   -1;
@@ -211,7 +218,7 @@ static const char *getUnlockStringHash(  const char  *inUnlockString ) {
 
 static void unlocksWrite( void ) {
 
-    static  char  s[ NUM_UNLOCKS + 3 ];
+    static  char  s[ NUM_UNLOCKS + 4 ];
 
     int          i;
     const char  *hexHash;
@@ -231,8 +238,16 @@ static void unlocksWrite( void ) {
 
     /* one digit for up to 6 unlocks */
     s[ NUM_UNLOCKS     ] = (char)( '0' + nextQuestUnlockLevel );
-    s[ NUM_UNLOCKS + 1 ] = ' ';
-    s[ NUM_UNLOCKS + 2 ] = '\0';
+
+    if( finalQuestBeaten ) {
+        s[ NUM_UNLOCKS + 1 ] = '1';
+        }
+    else {
+        s[ NUM_UNLOCKS + 1 ] = '0';
+        }
+    
+    s[ NUM_UNLOCKS + 2 ] = ' ';
+    s[ NUM_UNLOCKS + 3 ] = '\0';
 
     hexHash = getUnlockStringHash( s );
 
@@ -241,8 +256,7 @@ static void unlocksWrite( void ) {
     if( file != -1 ) {
 
         char  success  =  mingin_writePersistData( file,
-                                                   /* include space */
-                                                   NUM_UNLOCKS + 2,
+                                                   maxigin_stringLength( s ),
                                                    (unsigned char *)s );
         if( success ) {
             int  hexLen  =  maxigin_stringLength( hexHash );
@@ -258,7 +272,7 @@ static void unlocksWrite( void ) {
 
 static void unlocksRead( void ) {
 
-    static  char  s       [ NUM_UNLOCKS + 3 ];
+    static  char  s       [ NUM_UNLOCKS + 4 ];
     static  char  readHash[ 16 + 1 ];
     
     int          i;
@@ -280,7 +294,7 @@ static void unlocksRead( void ) {
         }
     
     numRead = mingin_readPersistData( file,
-                                      NUM_UNLOCKS + 2,
+                                      NUM_UNLOCKS + 3,
                                       (unsigned char*)s );
 
     if( numRead != NUM_UNLOCKS + 2 ) {
@@ -327,6 +341,13 @@ static void unlocksRead( void ) {
         }
 
     nextQuestUnlockLevel = s[ NUM_UNLOCKS ] - '0';
+
+    if( s[ NUM_UNLOCKS ] == '1' ) {
+        finalQuestBeaten = 1;
+        }
+    else {
+        finalQuestBeaten = 0;
+        }
     }
 
 
@@ -484,6 +505,8 @@ void unlocksInit( int  inViewActionHandle,
 
     REGISTER_VAL_MEM( nextQuestUnlockLevel );
     REGISTER_VAL_MEM( nextQuestPickedLevel );
+    
+    REGISTER_VAL_MEM( finalQuestBeaten );
 
     REGISTER_VAL_MEM( nextQuestOver );
 
@@ -1386,6 +1409,11 @@ void unlocksBeatLevel( int  inLevel ) {
                 unlocksWrite();
                 }
             }
+        else if( nextQuestPickedLevel == NUM_NEXT_QUEST_LEVELS ) {
+            finalQuestBeaten = 1;
+            
+            unlocksWrite();
+            }
         }
     
     }
@@ -1601,6 +1629,12 @@ char unlocksExplosionHappening( void ) {
              ( unlockExploding != -1 ) );
     }
 
+
+int unlocksGetNumTierWins( void ) {
+    return nextQuestUnlockLevel + finalQuestBeaten;
+    }
+
+    
 
 
 #endif

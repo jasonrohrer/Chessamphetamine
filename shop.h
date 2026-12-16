@@ -538,6 +538,17 @@ void shopReset( void ) {
 
     int  i;
 
+    
+    /* clear locks before reroll, so locked items aren't preserved */
+    
+    for( i = 0;
+         i < NUM_SHOP_SLOTS;
+         i   ++ ) {
+        
+        shopSlotLocked[ i ] = 0;
+        }
+
+    
     shopInternalReroll();
 
     shopSelectedSlot = -1;
@@ -548,12 +559,7 @@ void shopReset( void ) {
 
     costFullReset( shopRerollCost );
 
-    for( i = 0;
-         i < NUM_SHOP_SLOTS;
-         i ++ ) {
-        
-        shopSlotLocked[ i ] = 0;
-        }
+
      
     shopAllLocked = 0;
     }

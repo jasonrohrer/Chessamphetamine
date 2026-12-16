@@ -25,6 +25,11 @@ enum{
     uncommon,
     rare,
     legendary,
+    anomalous,
+    outlandish,
+    ludicrous,
+    preposterous,
+    unthinkable,
     impossible,
     NUM_RARITIES };
 
@@ -104,12 +109,19 @@ static  RollInfo     rarityRolls             [ NUM_RARITIES ];
 
 static  int          rarityPools             [ NUM_RARITIES ];
 
-static  const char  *rarityNames             [ NUM_RARITIES ] = { "contraband",
-                                                                  "common",
-                                                                  "uncommon",
-                                                                  "rare",
-                                                                  "legendary",
-                                                                  "impossible" };
+
+
+static  const char  *rarityNames[ NUM_RARITIES ] = { "contraband",
+                                                     "common",
+                                                     "uncommon",
+                                                     "rare",
+                                                     "legendary",
+                                                     "anomalous",
+                                                     "outlandish",
+                                                     "ludicrous",
+                                                     "preposterous",
+                                                     "unthinkable",
+                                                     "impossible" };
 
 static  char         rarityDescriptionBuffers[ NUM_RARITIES ][ 32 ];
 

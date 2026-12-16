@@ -121,7 +121,13 @@ common         "Common"
 uncommon       "Uncommon"
 rare           "Rare"
 legendary      "Legendary"
+anomalous      "Anomalous"
+outlandish     "Outlandish"
+ludicrous      "Ludicrous"
+preposterous   "Preposterous"
+unthinkable    "Unthinkable"
 impossible     "Impossible"
+
 
 
 deployCost     "Deploy Cost:"

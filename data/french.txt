@@ -116,13 +116,18 @@ readyCount     "Dispo"
 discardCount   "Joués"
 
 
-
 contraband     " "
-common         "Commun"
-uncommon       "Peu commun"
+common         "Commune"
+uncommon       "Peu commune"
 rare           "Rare"
 legendary      "Légendaire"
+anomalous      "Anormale"
+outlandish     "Saugrenue"
+ludicrous      "Ridicule"
+preposterous   "Insensée"
+unthinkable    "Impensable"
 impossible     "Impossible"
+
 
 
 deployCost     "Déploiement:"

@@ -25,6 +25,7 @@ enum{
     uncommon,
     rare,
     legendary,
+    unorthodox,
     anomalous,
     outlandish,
     ludicrous,
@@ -35,6 +36,11 @@ enum{
 
 #define  FIRST_RARITY           contraband
 #define  FIRST_ROLLABLE_RARITY  common
+
+/* max rarity level before first win */
+#define  BASE_MAX_RARITY        legendary
+
+/* max rarity level available after all quests are beaten */
 #define  MOST_RARE_RARITY       impossible
 
 
@@ -116,6 +122,7 @@ static  const char  *rarityNames[ NUM_RARITIES ] = { "contraband",
                                                      "uncommon",
                                                      "rare",
                                                      "legendary",
+                                                     "unorthodox",
                                                      "anomalous",
                                                      "outlandish",
                                                      "ludicrous",
@@ -183,12 +190,20 @@ void rarityInit( void ) {
         rarityLangKeys[ i ]  =  maxigin_initTranslationKey( rarityNames[ i ] );
         }
 
-    rarityOneInCount[ contraband ] =   -1;
-    rarityOneInCount[ common     ] =    1;
-    rarityOneInCount[ uncommon   ] =    4;
-    rarityOneInCount[ rare       ] =   15;
-    rarityOneInCount[ legendary  ] =   75;
-    rarityOneInCount[ impossible ] = 1000;
+    
+    rarityOneInCount[ contraband   ] =   -1;
+    rarityOneInCount[ common       ] =    1;
+    rarityOneInCount[ uncommon     ] =    4;
+    rarityOneInCount[ rare         ] =   15;
+    rarityOneInCount[ legendary    ] =   75;
+    rarityOneInCount[ unorthodox   ] =   75 ;
+    rarityOneInCount[ anomalous    ] =   75 * 2;
+    rarityOneInCount[ outlandish   ] =   75 * 3;
+    rarityOneInCount[ ludicrous    ] =   75 * 4;
+    rarityOneInCount[ preposterous ] =   75 * 5;
+    rarityOneInCount[ unthinkable  ] =   75 * 6;
+    rarityOneInCount[ impossible   ] =   75 * 7;
+    
 
     for( i = FIRST_ROLLABLE_RARITY;
          i < NUM_RARITIES;

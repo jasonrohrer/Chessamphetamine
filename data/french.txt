@@ -109,7 +109,7 @@ unlockLockedB  "ou supérieur ## pour ## débloquer"
 winReqA        "Faites ## échec et mat ## au niveau"
 winReqB        "ou supérieur ## pour gagner ## le jeu"
 
-win            "Vous ## avez ## gagné"
+win            "Vous avez ## gagné ## ## ##"
 
 
 readyCount     "Dispo"
@@ -128,6 +128,14 @@ ludicrous      "Ridicule"
 preposterous   "Insensée"
 unthinkable    "Impensable"
 impossible     "Impossible"
+
+tier1     "Rareté ## ^Atypique^ ## débloquée"
+tier2     "Rareté ## ^Anormale^ ## débloquée"
+tier3     "Rareté ## ^Saugrenue^ ## débloquée"
+tier4     "Rareté ## ^Ridicule^ ## débloquée"
+tier5     "Rareté ## ^Insensée^ ## débloquée"
+tier6     "Rareté ## ^Impensable^ ## débloquée"
+tier7     "Rareté ## ^Impossible^ ## débloquée"
 
 
 

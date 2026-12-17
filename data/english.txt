@@ -109,7 +109,7 @@ unlockLockedB  "or higher ## to unlock"
 winReqA  "Checkmate ## level"
 winReqB  "or higher ## to win ## the game"
 
-win      "You won"
+win      "You won ## ## ##"
 
 
 readyCount     "Ready"
@@ -129,6 +129,14 @@ preposterous   "Preposterous"
 unthinkable    "Unthinkable"
 impossible     "Impossible"
 
+
+tier1     "^Unorthodox^ ## Rarity Tier ## unlocked"
+tier2     "^Anomalous^ ## Rarity Tier ## unlocked"
+tier3     "^Outlandish^ ## Rarity Tier ## unlocked"
+tier4     "^Ludicrous^ ## Rarity Tier ## unlocked"
+tier5     "^Preposterous^ ## Rarity Tier ## unlocked"
+tier6     "^Unthinkable^ ## Rarity Tier ## unlocked"
+tier7     "^Impossible^ ## Rarity Tier ## unlocked"
 
 
 deployCost     "Deploy Cost:"

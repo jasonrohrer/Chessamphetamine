@@ -106,7 +106,7 @@ unlockLockedB  "完成將死 ## 以解鎖"
 winReqA  "在關卡"
 winReqB  "關或以上 ## 將死即可 ## 通關"
 
-win      "你贏了"
+win      "你贏了 ## ## ##"
 
 
 readyCount     "可抽"
@@ -125,6 +125,15 @@ ludicrous      "可笑"
 preposterous   "荒謬"
 unthinkable    "難想像"
 impossible     "不可能"
+
+
+tier1     "^非典型^ ## 稀有度 ## 已解鎖"
+tier2     "^異常^ ## 稀有度 ## 已解鎖"
+tier3     "^離奇^ ## 稀有度 ## 已解鎖"
+tier4     "^可笑^ ## 稀有度 ## 已解鎖"
+tier5     "^荒謬^ ## 稀有度 ## 已解鎖"
+tier6     "^難想像^ ## 稀有度 ## 已解鎖"
+tier7     "^不可能^ ## 稀有度 ## 已解鎖"
 
 
 

@@ -137,9 +137,11 @@ static  int            winShineSprite;
 static  char           winOver;
 static  unsigned char  winExtraGlowFade;
 
+static  int            tierJustWon                      =   -1;
+
 static  int            winPosX;
 static  int            winPosY;
-static  int            winAtLevel                       =   64;
+static  int            winAtLevel                       =   1;
 
 static  char           winHasHappened                   =    0;
 static  int            winSound                         =   -1;
@@ -157,7 +159,6 @@ static  int            nextQuestUnlockLevel             =    0;
 static  int            nextQuestPickedLevel             =    0;
 static  char           nextQuestOver                    =    0;
 static  char           finalQuestBeaten                 =    0;
-
 
 static  int            unlockSound                      =   -1;
 static  int            unlockLastOver                   =   -1;
@@ -190,6 +191,7 @@ static  int            lang_unlockDes;
 static  int            lang_unlocks[ NUM_UNLOCKS ];
 static  int            lang_lockedA;
 static  int            lang_lockedB;
+static  int            lang_winTiers[ NUM_NEXT_QUEST_LEVELS + 1 ];
 
 static  int            lang_winA;
 static  int            lang_winB;
@@ -464,6 +466,14 @@ void unlocksInit( int  inViewActionHandle,
     lang_lockedA      = maxigin_initTranslationKey( "unlockLockedA" );
     lang_lockedB      = maxigin_initTranslationKey( "unlockLockedB" );
 
+    lang_winTiers[ 0 ] = maxigin_initTranslationKey( "tier1" );
+    lang_winTiers[ 1 ] = maxigin_initTranslationKey( "tier2" );
+    lang_winTiers[ 2 ] = maxigin_initTranslationKey( "tier3" );
+    lang_winTiers[ 3 ] = maxigin_initTranslationKey( "tier4" );
+    lang_winTiers[ 4 ] = maxigin_initTranslationKey( "tier5" );
+    lang_winTiers[ 5 ] = maxigin_initTranslationKey( "tier6" );
+    lang_winTiers[ 6 ] = maxigin_initTranslationKey( "tier7" );
+    
     lang_winA = maxigin_initTranslationKey( "winReqA" );
     lang_winB = maxigin_initTranslationKey( "winReqB" );
     lang_win  = maxigin_initTranslationKey( "win" );
@@ -502,6 +512,8 @@ void unlocksInit( int  inViewActionHandle,
 
     REGISTER_VAL_MEM( winExploding );
     REGISTER_VAL_MEM( winExplodingProgress );
+
+    REGISTER_VAL_MEM( tierJustWon );
 
     REGISTER_VAL_MEM( nextQuestUnlockLevel );
     REGISTER_VAL_MEM( nextQuestPickedLevel );
@@ -1295,13 +1307,18 @@ void unlocksStep( int  inPosX,
 
         if( winHasHappened ) {
 
+            int  tierKey  =  -1;
+
+            if( tierJustWon != -1 ) {
+                tierKey = lang_winTiers[ tierJustWon ];
+                }
+            
             tipDisplaySet( lang_win,
                            -1,
-                           -1,
+                           tierKey,
                            1,
                            0,
                            0 );
-
             }
         else {
 
@@ -1400,7 +1417,10 @@ void unlocksBeatLevel( int  inLevel ) {
         /* unlock next quest, if needed */
 
         if( nextQuestUnlockLevel < NUM_NEXT_QUEST_LEVELS ) {
+            
             if( nextQuestPickedLevel == nextQuestUnlockLevel ) {
+                tierJustWon = nextQuestUnlockLevel;
+                
                 nextQuestUnlockLevel ++;
                 
                 nextQuestExploding = nextQuestUnlockLevel;
@@ -1410,6 +1430,10 @@ void unlocksBeatLevel( int  inLevel ) {
                 }
             }
         else if( nextQuestPickedLevel == NUM_NEXT_QUEST_LEVELS ) {
+            if( ! finalQuestBeaten ) {
+                tierJustWon = NUM_NEXT_QUEST_LEVELS;
+                }
+            
             finalQuestBeaten = 1;
             
             unlocksWrite();
@@ -1616,6 +1640,7 @@ int unlocksGetDifficulty( void ) {
 
 void unlockClearWin( void ) {
     winHasHappened = 0;
+    tierJustWon = -1;
     }
 
 

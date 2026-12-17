@@ -90,6 +90,7 @@ int rarityGetOneInCount( int  inRarity );
 
 #include "memoryRegister.h"
 #include "roll.h"
+#include "unlocks.h"
 
 
 static  int  rarityColorMapSprite  =  -1;
@@ -312,7 +313,12 @@ ChessPiece rarityRollPiece( void ) {
 
     int  i;
 
-    int  pickedRarity = FIRST_ROLLABLE_RARITY;
+    int  pickedRarity  =  FIRST_ROLLABLE_RARITY;
+
+    /* as they've won additional difficulty tiers, starting with base
+       game, unlock more and more rarity tiers */
+    
+    int  maxRarity     =  BASE_MAX_RARITY + unlocksGetNumTierWins();
 
     /* start with most rare, see if that hits
        if not, fall through to next, less-rare tier
@@ -320,7 +326,7 @@ ChessPiece rarityRollPiece( void ) {
        if we hit nothing, we leave pickedRarity set at FIRST_ROLLABLE_RARITY
        which is the default
     */
-    for( i = MOST_RARE_RARITY;
+    for( i = maxRarity;
          i > FIRST_ROLLABLE_RARITY;
          i -- ) {
 

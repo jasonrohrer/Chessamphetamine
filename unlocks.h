@@ -288,7 +288,7 @@ static void unlocksRead( void ) {
         return;
         }
     
-    if( numBytes != NUM_UNLOCKS + 2 + 16 ) {
+    if( numBytes != NUM_UNLOCKS + 3 + 16 ) {
         mingin_endReadPersistData( file );
         return;
         }
@@ -297,16 +297,16 @@ static void unlocksRead( void ) {
                                       NUM_UNLOCKS + 3,
                                       (unsigned char*)s );
 
-    if( numRead != NUM_UNLOCKS + 2 ) {
+    if( numRead != NUM_UNLOCKS + 3 ) {
         mingin_endReadPersistData( file );
         return;
         }
 
-    if( s[ NUM_UNLOCKS + 1 ] != ' ' ) {
+    if( s[ NUM_UNLOCKS + 2 ] != ' ' ) {
         mingin_endReadPersistData( file );
         return;
         }
-    s[ NUM_UNLOCKS + 2 ] = '\0';
+    s[ NUM_UNLOCKS + 3 ] = '\0';
 
     correctHexHash = getUnlockStringHash( s );
 
@@ -342,7 +342,7 @@ static void unlocksRead( void ) {
 
     nextQuestUnlockLevel = s[ NUM_UNLOCKS ] - '0';
 
-    if( s[ NUM_UNLOCKS ] == '1' ) {
+    if( s[ NUM_UNLOCKS + 1 ] == '1' ) {
         finalQuestBeaten = 1;
         }
     else {
@@ -1628,6 +1628,7 @@ char unlocksExplosionHappening( void ) {
              ||
              ( unlockExploding != -1 ) );
     }
+
 
 
 int unlocksGetNumTierWins( void ) {

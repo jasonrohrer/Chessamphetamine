@@ -790,8 +790,15 @@ void unlocksDraw( int  inPosX,
             }
         }
 
-    
-    if( nextQuestUnlockLevel < 3 ) {
+
+    /* stop showing glint after 3rd unlock, but keep showing
+       it if 3rd unlock is waiting to explode */
+    if( nextQuestUnlockLevel < 3
+        ||
+        ( nextQuestExploding == 3
+          &&
+          nextQuestExplodingProgress == 0 ) ) {
+        
         x = nqTempX + 7;
         y = nqTempY - 7;
         

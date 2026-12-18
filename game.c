@@ -602,7 +602,8 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         maxigin_drawSprite( levelScreenSprite,
                             deckButtonPosX + 9,
                             screenY );
-
+        
+        maxigin_drawSetAlpha( 64 );
         maxigin_drawSpriteGlowOnly( levelScreenLightedSprite,
                                     deckButtonPosX + 9,
                                     screenY );

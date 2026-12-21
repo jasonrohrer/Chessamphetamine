@@ -42,87 +42,85 @@ enum GameUserAction {
 
 
 
-static  char  saveCorrupted                  =    0;
-static  int   autoQuitFrameCount             =    0;
+static  char  saveCorrupted              =    0;
+static  int   autoQuitFrameCount         =    0;
 static  int   autoQuitStepsPerSecond;
 
-static  char  actionHeldDown                 =    0;
+static  char  actionHeldDown             =    0;
 
-static  int   woodGrainSprite                =   -1;
-static  int   difficultyTagSprite            =   -1;
-static  int   shopWipeLineSprite             =   -1;
-static  int   draftLimitLineSprite           =   -1;
+static  int   woodGrainSprite            =   -1;
+static  int   difficultyTagSprite        =   -1;
+static  int   shopWipeLineSprite         =   -1;
+static  int   draftLimitLineSprite       =   -1;
 
-static  int   buttonHintStrip                =   -1;
+static  int   buttonHintStrip            =   -1;
 
-static  int   plunkSound                     =   -1;
-static  int   thunkSound                     =   -1;
-static  int   examinePieceSound              =   -1;
-static  int   pickFailedSound                =   -1;
-static  int   deckAllSameSound               =   -1;
-static  int   redrawSound                    =   -1;
+static  int   plunkSound                 =   -1;
+static  int   thunkSound                 =   -1;
+static  int   examinePieceSound          =   -1;
+static  int   pickFailedSound            =   -1;
+static  int   deckAllSameSound           =   -1;
+static  int   redrawSound                =   -1;
 
-static  int   checkmateGood                  =   -1;
-static  int   checkmateBad                   =   -1;
-static  int   overrunSound                   =   -1;
+static  int   checkmateGood              =   -1;
+static  int   checkmateBad               =   -1;
+static  int   overrunSound               =   -1;
 
-static  int   boardSlideSound                =   -1;
+static  int   boardSlideSound            =   -1;
 
-static  int   spinFrameSprite                =   -1;
-static  int   spinUnpressedSprite            =   -1;
-static  int   spinPressedSprite              =   -1;
-static  int   spinButtonX                    =  MAXIGIN_GAME_NATIVE_W - 46;
-static  int   spinButtonY                    =  MAXIGIN_GAME_NATIVE_H - 15;
-static  char  spinButtonHover                =    0;
-static  int   readyCountScreenSprite         =   -1;
-static  int   readyCountScreenLightedSprite  =   -1;
-static  int   spentWindowOffsetY             =   58;
-static  int   readyWindowOffsetY             =   25;
+static  int   spinFrameSprite            =   -1;
+static  int   spinUnpressedSprite        =   -1;
+static  int   spinPressedSprite          =   -1;
+static  int   spinButtonX                =  MAXIGIN_GAME_NATIVE_W - 46;
+static  int   spinButtonY                =  MAXIGIN_GAME_NATIVE_H - 15;
+static  char  spinButtonHover            =    0;
+static  int   readyCountScreenSprite     =   -1;
+static  int   spentWindowOffsetY         =   58;
+static  int   readyWindowOffsetY         =   25;
 
-static  int   pieceInfoScreenSprite          =   -1;
-static  int   pieceInfoScreenGridSprite      =   -1;
-static  int   levelScreenSprite              =   -1;
-static  int   levelScreenLightedSprite       =   -1;
-static  int   moneyWindowSprite              =   -1;
-static  int   moneyWindowX                   =  MAXIGIN_GAME_NATIVE_W - 29;
-static  int   moneyWindowY                   =  MAXIGIN_GAME_NATIVE_H / 2 - 107;
+static  int   pieceInfoScreenSprite      =   -1;
+static  int   pieceInfoScreenGridSprite  =   -1;
+static  int   levelScreenSprite          =   -1;
+static  int   moneyWindowSprite          =   -1;
+static  int   moneyWindowX               =  MAXIGIN_GAME_NATIVE_W - 29;
+static  int   moneyWindowY               =  MAXIGIN_GAME_NATIVE_H / 2 - 107;
 
-static  int   drawsLeftWindowSprite          =   -1;
-static  int   drawsLeftGlintSprite           =   -1;
-static  int   drawsLeftWindowOffsetX         =   28;
-static  int   drawsLeftWindowOffsetY         =   -2;
+static  int   drawsLeftWindowSprite      =   -1;
+static  int   drawsLeftGlintSprite       =   -1;
+static  int   drawsLeftWindowOffsetX     =   28;
+static  int   drawsLeftWindowOffsetY     =   -2;
 
-static  int   drawsLeft                      =    0;
-static  int   baseNumDraws                   =    4;
-static  char  bonusDraw                      =    1;
+static  int   drawsLeft                  =    0;
+static  int   baseNumDraws               =    4;
+static  char  bonusDraw                  =    1;
 
-static  int   drawButton                     =   -1;
-static  int   drawButtonPosY                 =  MAXIGIN_GAME_NATIVE_H - 10;
-static  int   drawButtonPosX                 =   21;
+static  int   drawButton                 =   -1;
+static  int   drawButtonPosY             =  MAXIGIN_GAME_NATIVE_H - 10;
+static  int   drawButtonPosX             =   21;
 
-static  int   deckButton                     =   -1;
-static  int   deckButtonPosY                 =  MAXIGIN_GAME_NATIVE_H / 2 - 25;
-static  int   deckButtonPosX                 =   21;
+static  int   deckButton                 =   -1;
+static  int   deckButtonPosY             =  MAXIGIN_GAME_NATIVE_H / 2 - 25;
+static  int   deckButtonPosX             =   21;
 
-static  int   fourthRowButton                =   -1;
+static  int   fourthRowButton            =   -1;
 
-static  int   infoLightsX                    =   50;
-static  int   unlocksX                       =   51;
-static  int   unlocksY                       =   55;
+static  int   infoLightsX                =   50;
+static  int   unlocksX                   =   51;
+static  int   unlocksY                   =   55;
 
-static  char  redrawRemoveRunning            =    0;
-static  char  redrawAddRunning               =    0;
-static  int   redrawProgressMax              =  100;
+static  char  redrawRemoveRunning        =    0;
+static  char  redrawAddRunning           =    0;
+static  int   redrawProgressMax          =  100;
 
-static  int   logoSprite                     =   -1;
-static  int   logoSubSprite                  =   -1;
-static  int   microdoseSprite                =   -1;
-static  int   microdoseSpriteA               =   -1;
-static  int   microdoseSpriteB               =   -1;
-static  int   microdoseSpriteC               =   -1;
-static  int   jasonBylineSprite              =   -1;
-static  int   tomBylineSprite                =   -1;
-static  int   smallCapsFont                  =   -1;
+static  int   logoSprite                 =   -1;
+static  int   logoSubSprite              =   -1;
+static  int   microdoseSprite            =   -1;
+static  int   microdoseSpriteA           =   -1;
+static  int   microdoseSpriteB           =   -1;
+static  int   microdoseSpriteC           =   -1;
+static  int   jasonBylineSprite          =   -1;
+static  int   tomBylineSprite            =   -1;
+static  int   smallCapsFont              =   -1;
 
 
 static  int            lang_quit;
@@ -609,11 +607,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                             deckButtonPosX + 9,
                             screenY );
         
-        maxigin_drawSetAlpha( 64 );
-        maxigin_drawSpriteGlowOnly( levelScreenLightedSprite,
-                                    deckButtonPosX + 9,
-                                    screenY );
-        
         colorsApply( COLOR_LCD_TEXT );
         
         maxigin_setLanguageFontIndex( 1 );
@@ -636,14 +629,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                     screenY - 1,
                     1 );
         numbersToggleBorder( 1 );
-
-        /* now over-glow, above level text */
-        maxigin_drawResetColor();
-        maxigin_drawSetAlpha( 64 );
-        
-        maxigin_drawSpriteGlowOnly( levelScreenLightedSprite,
-                                    deckButtonPosX + 9,
-                                    screenY );
         }
 
 
@@ -658,28 +643,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                         deckButtonPosX,
                         deckButtonPosY - spentWindowOffsetY );
 
-    /* underlying glow of back-lit LCD panels */
-    maxigin_drawSetAlpha( 64 );
-    maxigin_drawSpriteGlowOnly( readyCountScreenLightedSprite,
-                                deckButtonPosX,
-                                deckButtonPosY - readyWindowOffsetY );
-
-    maxigin_drawSpriteGlowOnly( readyCountScreenLightedSprite,
-                                deckButtonPosX,
-                                deckButtonPosY - spentWindowOffsetY );
-
-    if( readyCountGlowFade > 0 ) {
-        /* extra glow intensity if ready count jumping up after
-           reshuffle */
-
-        maxigin_drawSetAlpha( readyCountGlowFade );
-
-        maxigin_drawSpriteGlowOnly( readyCountScreenLightedSprite,
-                                    deckButtonPosX,
-                                    deckButtonPosY - readyWindowOffsetY );
-        }
-    
-    
     if( ! gameOver ) {
 
         int  displayBounceR  =  0;
@@ -782,20 +745,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
             maxigin_drawToggleAdditive( 0 );
             }
         }
-
-    /* now that we've drawn any text on the two panels, draw
-       the over-glow */
-    maxigin_drawSetAlpha( 64 );
-    maxigin_drawSpriteGlowOnly( readyCountScreenLightedSprite,
-                                deckButtonPosX,
-                                deckButtonPosY - readyWindowOffsetY );
-
-    maxigin_drawSpriteGlowOnly( readyCountScreenLightedSprite,
-                                deckButtonPosX,
-                                deckButtonPosY - spentWindowOffsetY );
-
-
-    
 
     if( sideBoardShowing
         ||
@@ -4617,25 +4566,12 @@ void maxiginGame_init( void ) {
 
     readyCountScreenSprite = maxigin_initSprite( "readyCountScreen.tga" );
 
-    readyCountScreenLightedSprite =
-        maxigin_initSprite( "readyCountScreenLighted.tga" );
-
-    maxigin_initMakeGlowSprite( readyCountScreenLightedSprite,
-                                4,
-                                2 );
-
     pieceInfoScreenSprite = maxigin_initSprite( "pieceInfoScreen.tga" );
     
     pieceInfoScreenGridSprite = maxigin_initSprite( "pieceInfoScreenGrid.tga" );
 
     levelScreenSprite = maxigin_initSprite( "levelScreen.tga" );
 
-    levelScreenLightedSprite = maxigin_initSprite( "levelScreenLighted.tga" );
-
-    maxigin_initMakeGlowSprite( levelScreenLightedSprite,
-                                4,
-                                2 );
-    
     moneyWindowSprite = maxigin_initSprite( "moneyWindow.tga" );
 
     drawsLeftWindowSprite = maxigin_initSprite( "drawsLeftWindow.tga" );

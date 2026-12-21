@@ -141,7 +141,7 @@ static  int            tierJustWon                      =   -1;
 
 static  int            winPosX;
 static  int            winPosY;
-static  int            winAtLevel                       =   1;
+static  int            winAtLevel                       =   64;
 
 static  char           winHasHappened                   =    0;
 static  int            winSound                         =   -1;

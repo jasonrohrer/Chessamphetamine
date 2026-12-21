@@ -2024,6 +2024,7 @@ static void startDraftingPieces( void ) {
 
     int  sX;
     int  sY;
+    int  i;
 
     sideBoardDestSpotFade = 0;
 
@@ -2083,6 +2084,20 @@ static void startDraftingPieces( void ) {
     sideBoardForceFullLift();
 
     firstDraftingStarted = 1;
+
+    sideBoardHadController = 1;
+    sideBoardGrabController();
+
+    preSideBoardX = -1;
+    preSideBoardY = -1;
+
+    for( i = 0;
+         i < INFO_HIGHLIGHT_BUFFER_SIZE;
+         i   ++ ) {
+        infoRow[ i ] = -1;
+        infoCol[ i ] = -1;
+        }
+    curInfoIndex = 0;
     }
 
 
@@ -2786,7 +2801,8 @@ void maxiginGame_step( char  inFinalStep  ) {
                        and make that active */
 
                     /* only consider bottom 3 rows */
-                    /* and don't bother landing on our own king */
+                    /* and don't bother landing on our own king,
+                       UNLESSS it is our only piece placed so far */
                         
                     sideBoardHadController = 0;
                     infoPanelPieceFromSideboard = 0;
@@ -2823,9 +2839,11 @@ void maxiginGame_step( char  inFinalStep  ) {
                                  y    -- ) {
                                 if( boardState.grid[ y ][ x ] != noPiece
                                     &&
-                                    ( boardState.grid[ y ][ x ] &
-                                      CHESS_TYPE_MASK )
-                                    != king ) {
+                                    ( ( boardState.grid[ y ][ x ] &
+                                        CHESS_TYPE_MASK )
+                                      != king
+                                      ||
+                                      numPiecesPlaced == 1 ) ) {
 
                                     infoPanelPiece =
                                         boardState.grid[ y ][ x ];

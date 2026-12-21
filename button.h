@@ -418,7 +418,7 @@ char buttonIsNewPressed( int  inButtonHandle ) {
             }
         }
 
-    if( b->hover ) {
+    if( pointerInButton( b ) ) {
         tipDisplaySet( b->tipKey,
                        -1,
                        -1,

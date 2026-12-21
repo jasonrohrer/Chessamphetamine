@@ -187,6 +187,8 @@ static  int            nextQuestExplodingProgress       =    0;
 
 static  char           difficultyPickingOn              =    0;
 
+static  char           unlockPointerActive              =    0;
+
 static  int            lang_unlockDes;
 static  int            lang_unlocks[ NUM_UNLOCKS ];
 static  int            lang_lockedA;
@@ -529,6 +531,8 @@ void unlocksInit( int  inViewActionHandle,
 
     REGISTER_VAL_MEM( unlockDifficultyDown );
     REGISTER_VAL_MEM( unlockPointerDown );
+
+    REGISTER_VAL_MEM( unlockPointerActive );
     }
 
 
@@ -548,9 +552,12 @@ void unlocksDraw( int  inPosX,
 
     maxigin_drawResetColor();
 
-    maxigin_drawAddButtonHint( unlockViewActionHandle,
-                               inPosX + unlockPosX[ 0 ] - 10,
-                               inPosY + unlockPosY[ 0 ] );
+    if( ! unlockPointerActive ) {
+        maxigin_drawAddButtonHint( unlockViewActionHandle,
+                                   inPosX + unlockPosX[ 0 ] - 10,
+                                   inPosY + unlockPosY[ 0 ] );
+        }
+    
     
     for( i = 0;
          i < NUM_UNLOCKS;
@@ -1008,6 +1015,7 @@ void unlocksStep( int  inPosX,
 
     if( maxigin_getActivePointerLocation( &pointerX,
                                           &pointerY ) ) {
+        unlockPointerActive = 1;
         
         for( i = 0;
              i < NUM_UNLOCKS;
@@ -1142,6 +1150,7 @@ void unlocksStep( int  inPosX,
             }
         }
     else {
+        unlockPointerActive = 0;
         unlockPointerDown = 0;
 
         if( ! unlockViewDown

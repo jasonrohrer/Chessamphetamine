@@ -162,7 +162,9 @@ void speedLeverStep( int  inChangeSound ) {
                 }
             }
         }
-    else if( maxigin_isButtonDown( leverSpeedActionHandle ) ) {
+
+    
+    if( maxigin_isButtonDown( leverSpeedActionHandle ) ) {
 
         if( ! leverButtonDown ) {
 

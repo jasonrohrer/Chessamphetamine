@@ -461,7 +461,11 @@ static void drawDraftLimitLine( void ) {
         &&
         ! deckViewShowing
         &&
-        ! pickToKeepShowing ) {
+        ! pickToKeepShowing
+        &&
+        logoFade == 0
+        &&
+        boardSlideUp == 0 ) {
 
         int  yOffset  =  24;
         
@@ -469,6 +473,8 @@ static void drawDraftLimitLine( void ) {
         if( ! unlocksGetFourthRowToggleAvailable() ) {
             return;
             }
+
+        buttonDraw( fourthRowButton );
 
         if( fourthRowOn ) {
             yOffset -= BOARD_SQUARE_SIZE;
@@ -1236,12 +1242,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
         drawDraftLimitLine();
 
-        if( ! isNewGameWaiting()
-            &&
-            unlocksGetFourthRowToggleAvailable() ) {
-
-            buttonDraw( fourthRowButton );
-            }
 
         if( logoFade > 0 ) {
 

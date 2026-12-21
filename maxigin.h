@@ -24544,10 +24544,10 @@ static void mx_populateLangPanel( void ) {
         &&
         mx_menuShowing
         &&
-        mx_menuFade >= ( mx_menuFadeMax * 9 ) / 10 ) {
+        mx_menuFade >= ( mx_menuFadeMax * 98 ) / 100 ) {
 
         /* don't play hover sound while menu still
-           moving into place, wait till 90% there */
+           moving into place, wait till 98% there */
         
         if( mx_menuHoverSound != -1 ) {
             maxigin_playSoundEffect( mx_menuHoverSound,
@@ -24927,10 +24927,10 @@ static void mx_populateControlsPanel( void ) {
         &&
         mx_menuShowing
         &&
-        mx_menuFade >= ( mx_menuFadeMax * 9 ) / 10 ) {
+        mx_menuFade >= ( mx_menuFadeMax * 98 ) / 100 ) {
 
         /* don't play hover sound while menu still
-           moving into place, wait till 90% there */
+           moving into place, wait till 98% there */
         
         if( mx_menuHoverSound != -1 ) {
             maxigin_playSoundEffect( mx_menuHoverSound,
@@ -25342,10 +25342,10 @@ void mx_populateMenuPanel( void ) {
         &&
         mx_menuShowing
         &&
-        mx_menuFade >= ( mx_menuFadeMax * 9 ) / 10 ) {
+        mx_menuFade >= ( mx_menuFadeMax * 98 ) / 100 ) {
 
         /* don't play hover sound while menu still
-           moving into place, wait till 90% there */
+           moving into place, wait till 98% there */
         
         if( mx_menuHoverSound != -1 ) {
             maxigin_playSoundEffect( mx_menuHoverSound,

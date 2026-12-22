@@ -75,8 +75,8 @@ static  int   spinButtonX                =  MAXIGIN_GAME_NATIVE_W - 46;
 static  int   spinButtonY                =  MAXIGIN_GAME_NATIVE_H - 15;
 static  char  spinButtonHover            =    0;
 static  int   readyCountScreenSprite     =   -1;
-static  int   spentWindowOffsetY         =   58;
 static  int   readyWindowOffsetY         =   27;
+static  int   readyCountHitBoxSprite     =   -1;
 
 static  int   pieceInfoScreenSprite      =   -1;
 static  int   pieceInfoScreenGridSprite  =   -1;
@@ -3687,10 +3687,9 @@ void maxiginGame_step( char  inFinalStep  ) {
         }
     else if( ! gameOver
              &&
-             maxigin_isPointerInsideSprite( readyCountScreenSprite,
+             maxigin_isPointerInsideSprite( readyCountHitBoxSprite,
                                             deckButtonPosX,
-                                            deckButtonPosY -
-                                            readyWindowOffsetY ) ) {
+                                            deckButtonPosY - 23 ) ) {
 
         int  readyCount  =  playerDeckGetReadyCount();
         
@@ -3713,10 +3712,9 @@ void maxiginGame_step( char  inFinalStep  ) {
         }
     else if( ! gameOver
              &&
-             maxigin_isPointerInsideSprite( readyCountScreenSprite,
+             maxigin_isPointerInsideSprite( readyCountHitBoxSprite,
                                             deckButtonPosX,
-                                            deckButtonPosY -
-                                            spentWindowOffsetY ) ) {
+                                            deckButtonPosY - 51 ) ) {
         
         int  spentCount  =  playerDeckGetDiscardCount();
         
@@ -4523,6 +4521,7 @@ void maxiginGame_init( void ) {
                                 2 );
 
     readyCountScreenSprite = maxigin_initSprite( "readyCountScreen.tga" );
+    readyCountHitBoxSprite = maxigin_initSprite( "readyCountHitBox.tga" );
 
     pieceInfoScreenSprite = maxigin_initSprite( "pieceInfoScreen.tga" );
     

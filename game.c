@@ -76,7 +76,7 @@ static  int   spinButtonY                =  MAXIGIN_GAME_NATIVE_H - 15;
 static  char  spinButtonHover            =    0;
 static  int   readyCountScreenSprite     =   -1;
 static  int   spentWindowOffsetY         =   58;
-static  int   readyWindowOffsetY         =   25;
+static  int   readyWindowOffsetY         =   27;
 
 static  int   pieceInfoScreenSprite      =   -1;
 static  int   pieceInfoScreenGridSprite  =   -1;
@@ -99,8 +99,9 @@ static  int   drawButton                 =   -1;
 static  int   drawButtonPosY             =  MAXIGIN_GAME_NATIVE_H - 12;
 static  int   drawButtonPosX             =   21;
 
+static  int   deckButtonHoverSprite      =   -1;
 static  int   deckButton                 =   -1;
-static  int   deckButtonPosY             =  MAXIGIN_GAME_NATIVE_H / 2 - 25;
+static  int   deckButtonPosY             =  MAXIGIN_GAME_NATIVE_H / 2 - 27;
 static  int   deckButtonPosX             =   21;
 
 static  int   fourthRowButton            =   -1;
@@ -637,10 +638,10 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
     maxigin_drawResetColor();
 
     maxigin_drawSprite( readyCountScreenSprite,
-                        deckButtonPosX,
+                        deckButtonPosX - 1,
                         deckButtonPosY - readyWindowOffsetY );
 
-    maxigin_drawSprite( readyCountScreenSprite,
+    if(0)maxigin_drawSprite( readyCountScreenSprite,
                         deckButtonPosX,
                         deckButtonPosY - spentWindowOffsetY );
 
@@ -685,7 +686,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         /* first, ready count */
         numberDrawCenter( playerDeckGetReadyCount(),
                           deckButtonPosX,
-                          deckButtonPosY - 30 - displayBounceR,
+                          deckButtonPosY - 28 - displayBounceR,
                           1 );
         
         
@@ -693,7 +694,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
         maxigin_drawLangText( lang_readyCount,
                               deckButtonPosX,
-                              deckButtonPosY - 20 - displayBounceR,
+                              deckButtonPosY - 18 - displayBounceR,
                               MAXIGIN_CENTER );
 
         
@@ -702,13 +703,13 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         
         numberDrawCenter( playerDeckGetDiscardCount(),
                           deckButtonPosX,
-                          deckButtonPosY - 63 - displayBounceD,
+                          deckButtonPosY - 56 - displayBounceD,
                           1 );
         
 
         maxigin_drawLangText( lang_discardCount,
                               deckButtonPosX,
-                              deckButtonPosY - 53 - displayBounceD,
+                              deckButtonPosY - 46 - displayBounceD,
                               MAXIGIN_CENTER );
         
 
@@ -4624,8 +4625,15 @@ void maxiginGame_init( void ) {
                              maxigin_initTranslationKey( "drawTip" ),
                              1 );
 
+    
+    deckButtonHoverSprite = maxigin_initSprite( "deckButtonHover.tga" );
+
+    maxigin_initMakeGlowSprite( deckButtonHoverSprite,
+                                4,
+                                2 );
+
     deckButton = buttonInit( maxigin_initSprite( "deckButton.tga" ),
-                             -1,
+                             deckButtonHoverSprite,
                              maxigin_initSprite( "deckButtonPressed.tga" ),
                              deckButtonPosX,
                              deckButtonPosY,

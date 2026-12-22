@@ -209,7 +209,6 @@ static  int            winnerMessageSpreadScale     =   10;
 
 static  unsigned char  countGlowFadeMax             =  126;
 static  unsigned char  readyCountGlowFade           =    0;
-static  unsigned char  discardCountGlowFade         =    0;
 
 
 static char           spinning                    =  0;
@@ -644,7 +643,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
     if( ! gameOver ) {
 
         int  displayBounceR  =  0;
-        int  displayBounceD  =  0;
 
         if( readyCountGlowFade > 0 ) {
 
@@ -660,20 +658,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                                        5 );
             }
 
-        if( discardCountGlowFade > 0 ) {
-
-            int  bounceTime = countGlowFadeMax - discardCountGlowFade;
-
-            /* three bounces */
-            while( bounceTime > 42 ) {
-                bounceTime -= 42;
-                }
-
-            displayBounceD = parabola( bounceTime,
-                                       42,
-                                       4 );
-            }
-        
 
         colorsApply( COLOR_LCD_TEXT );
 
@@ -699,13 +683,13 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         
         numberDrawCenter( playerDeckGetDiscardCount(),
                           deckButtonPosX,
-                          deckButtonPosY - 56 - displayBounceD,
+                          deckButtonPosY - 56,
                           1 );
         
 
         maxigin_drawLangText( lang_discardCount,
                               deckButtonPosX,
-                              deckButtonPosY - 46 - displayBounceD,
+                              deckButtonPosY - 46,
                               MAXIGIN_CENTER );
         
 
@@ -4237,18 +4221,6 @@ void maxiginGame_step( char  inFinalStep  ) {
             }
         }
 
-    if( discardCountGlowFade > 0 ) {
-
-        int  newVal  =  discardCountGlowFade - ( 2 * 60 ) / r;
-
-        if( newVal > 0 ) {
-            discardCountGlowFade = (unsigned char)newVal;
-            }
-        else {
-            discardCountGlowFade = 0;
-            }
-        }
-
 
     if( !gameOver
         &&
@@ -5228,7 +5200,6 @@ void maxiginGame_init( void ) {
     REGISTER_VAL_MEM( heartsGainWaiting );
 
     REGISTER_VAL_MEM( readyCountGlowFade   );
-    REGISTER_VAL_MEM( discardCountGlowFade );
 
     REGISTER_VAL_MEM( preSideBoardX );
     REGISTER_VAL_MEM( preSideBoardY );

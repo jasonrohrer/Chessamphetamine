@@ -641,10 +641,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                         deckButtonPosX - 1,
                         deckButtonPosY - readyWindowOffsetY );
 
-    if(0)maxigin_drawSprite( readyCountScreenSprite,
-                        deckButtonPosX,
-                        deckButtonPosY - spentWindowOffsetY );
-
     if( ! gameOver ) {
 
         int  displayBounceR  =  0;
@@ -661,7 +657,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
             displayBounceR = parabola( bounceTime,
                                        42,
-                                       4 );
+                                       5 );
             }
 
         if( discardCountGlowFade > 0 ) {
@@ -716,36 +712,6 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         numbersToggleBorder( 1 );
         
         maxigin_setLanguageFontIndex( 0 );
-        
-        maxigin_drawResetColor();
-
-        if( readyCountGlowFade > 0 ) {
-
-            maxigin_drawToggleAdditive( 1 );
-
-            maxigin_drawSetAlpha( readyCountGlowFade );
-            
-            maxigin_drawSprite( readyCountScreenSprite,
-                                deckButtonPosX,
-                                deckButtonPosY - 26 );
-            maxigin_drawResetColor();
-
-            maxigin_drawToggleAdditive( 0 );
-            }
-
-        if( discardCountGlowFade > 0 ) {
-
-            maxigin_drawToggleAdditive( 1 );
-
-            maxigin_drawSetAlpha( discardCountGlowFade );
-            
-            maxigin_drawSprite( readyCountScreenSprite,
-                                deckButtonPosX,
-                                deckButtonPosY - 59 );
-            maxigin_drawResetColor();
-
-            maxigin_drawToggleAdditive( 0 );
-            }
         }
 
     if( sideBoardShowing

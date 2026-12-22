@@ -164,7 +164,6 @@ void deckViewInit(  int  inCenterX,
     nextButton = buttonInit( spriteA,
                              -1,
                              -1,
-                             0,
                              inCenterX
                              + ( DECK_VIEW_COLS - 1 ) * deckViewCellSizeX / 2
                              + 31,
@@ -185,7 +184,6 @@ void deckViewInit(  int  inCenterX,
     prevButton = buttonInit( spriteA,
                              -1,
                              -1,
-                             0,
                              inCenterX
                              - ( DECK_VIEW_COLS - 1 ) * deckViewCellSizeX / 2
                              - 31,

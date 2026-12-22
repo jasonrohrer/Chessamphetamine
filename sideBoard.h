@@ -692,7 +692,7 @@ void sideBoardDraw( char  inBlank ) {
 
     maxigin_drawSprite( sbScreenSprite,
                         sbCenterX + 1,
-                        sbSlotPosY[ 0 ] - 45 );
+                        sbSlotPosY[ 0 ] - 35 );
 
     if( inBlank ) {
         return;

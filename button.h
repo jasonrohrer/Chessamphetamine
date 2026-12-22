@@ -23,6 +23,8 @@ void buttonGlobalInit( int  inButtonHoveSound );
 /* base sprite required
    hover and pressed sprite can be -1
 
+   inDrawBaseUnderHover means hover sprite will be drawn on top of base sprite
+
    both action handles are maxigin-registered handles
    
    inPointerActionHandle  is a registered action that should trigger the button
@@ -41,6 +43,7 @@ void buttonGlobalInit( int  inButtonHoveSound );
 int buttonInit( int   inBaseSprite,
                 int   inHoverSprite,
                 int   inPressedSprite,
+                char  inDrawBaseUnderHover,
                 int   inCenterX,
                 int   inCenterY,
                 char  inSticky,
@@ -105,6 +108,9 @@ typedef struct Button {
         int   baseSprite;
         int   hoverSprite;
         int   pressedSprite;
+
+        char  baseUnderHover;
+        
         int   centerX;
         int   centerY;
         char  sticky;
@@ -146,6 +152,7 @@ void buttonGlobalInit( int  inButtonHoveSound ) {
 int buttonInit( int   inBaseSprite,
                 int   inHoverSprite,
                 int   inPressedSprite,
+                char  inDrawBaseUnderHover,
                 int   inCenterX,
                 int   inCenterY,
                 char  inSticky,
@@ -171,6 +178,7 @@ int buttonInit( int   inBaseSprite,
     b->baseSprite          = inBaseSprite;
     b->hoverSprite         = inHoverSprite;
     b->pressedSprite       = inPressedSprite;
+    b->baseUnderHover      = inDrawBaseUnderHover;
     b->centerX             = inCenterX;
     b->centerY             = inCenterY;
     b->sticky              = inSticky;
@@ -247,6 +255,17 @@ void buttonDraw( int  inButtonHandle ) {
     if( s != -1 ) {
 
         maxigin_drawResetColor();
+
+        
+        if( s == b->hoverSprite
+            &&
+            b->baseUnderHover ) {
+            
+            maxigin_drawSprite( b->baseSprite,
+                                b->centerX,
+                                b->centerY );
+            }
+        
         
         maxigin_drawSprite( s,
                             b->centerX,

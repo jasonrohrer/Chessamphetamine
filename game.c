@@ -87,15 +87,16 @@ static  int   moneyWindowY               =  MAXIGIN_GAME_NATIVE_H / 2 - 107;
 
 static  int   drawsLeftWindowSprite      =   -1;
 static  int   drawsLeftGlintSprite       =   -1;
-static  int   drawsLeftWindowOffsetX     =   28;
-static  int   drawsLeftWindowOffsetY     =   -2;
+static  int   drawsLeftWindowOffsetX     =   29;
+static  int   drawsLeftWindowOffsetY     =    0;
 
 static  int   drawsLeft                  =    0;
 static  int   baseNumDraws               =    4;
 static  char  bonusDraw                  =    1;
 
+static  int   drawButtonHoverSprite      =   -1;
 static  int   drawButton                 =   -1;
-static  int   drawButtonPosY             =  MAXIGIN_GAME_NATIVE_H - 10;
+static  int   drawButtonPosY             =  MAXIGIN_GAME_NATIVE_H - 12;
 static  int   drawButtonPosX             =   21;
 
 static  int   deckButton                 =   -1;
@@ -767,8 +768,8 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
     
     if( sideBoardShowing ) {
 
-        int  digitPosX  =  drawButtonPosX + 29;
-        int  digitPosY  =  drawButtonPosY - 4;
+        int  digitPosX  =  drawButtonPosX + 27;
+        int  digitPosY  =  drawButtonPosY - 2;
 
         vfdSetStyle( VFD_BLUE );
 
@@ -796,12 +797,12 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         }
     else {
         vfdDigitDrawLetter( ' ',
-                            drawButtonPosX + 29,
-                            drawButtonPosY - 4  );
+                            drawButtonPosX + 27,
+                            drawButtonPosY - 2  );
         
         maxigin_drawSprite( drawsLeftGlintSprite,
-                            drawButtonPosX + 36,
-                            drawButtonPosY - 12 );
+                            drawButtonPosX + 34,
+                            drawButtonPosY - 10 );
 
         /* force it to draw blank */
         sideBoardDraw( 1 );
@@ -4604,10 +4605,17 @@ void maxiginGame_init( void ) {
     
     buttonGlobalInit( examinePieceSound );
 
+    
+    drawButtonHoverSprite = maxigin_initSprite( "drawButtonHover.tga" );
+
+    maxigin_initMakeGlowSprite( drawButtonHoverSprite,
+                                4,
+                                2 );
 
     drawButton = buttonInit( maxigin_initSprite( "drawButton.tga" ),
-                             -1,
+                             drawButtonHoverSprite,
                              maxigin_initSprite( "drawButtonPressed.tga" ),
+                             1,
                              drawButtonPosX,
                              drawButtonPosY,
                              1,
@@ -4620,6 +4628,7 @@ void maxiginGame_init( void ) {
     deckButton = buttonInit( maxigin_initSprite( "deckButton.tga" ),
                              -1,
                              maxigin_initSprite( "deckButtonPressed.tga" ),
+                             0,
                              deckButtonPosX,
                              deckButtonPosY,
                              0,
@@ -4652,6 +4661,7 @@ void maxiginGame_init( void ) {
     fourthRowButton = buttonInit( spriteA,
                                   -1,
                                   spriteB,
+                                  0,
                                   boardCenterX - 90,
                                   boardCenterY - 13,
                                   0,
@@ -5090,7 +5100,7 @@ void maxiginGame_init( void ) {
 
     sideBoardInit( MOUSE_CLICK,
                    ACTION,
-                   drawButtonPosX - 1,
+                   drawButtonPosX - 2,
                    MAXIGIN_GAME_NATIVE_H - 30 );
 
     deckViewInit( boardCenterX,

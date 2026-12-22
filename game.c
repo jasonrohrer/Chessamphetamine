@@ -101,7 +101,7 @@ static  int   drawButtonPosX             =   21;
 
 static  int   deckButtonHoverSprite      =   -1;
 static  int   deckButton                 =   -1;
-static  int   deckButtonPosY             =  MAXIGIN_GAME_NATIVE_H / 2 - 27;
+static  int   deckButtonPosY             =  MAXIGIN_GAME_NATIVE_H / 2 - 28;
 static  int   deckButtonPosX             =   21;
 
 static  int   fourthRowButton            =   -1;
@@ -597,7 +597,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         /* level display overlaps with move log display */
 
         int  numPos   =  infoLightsX + 5;
-        int  screenY  =  deckButtonPosY - 84;
+        int  screenY  =  deckButtonPosY - 81;
         int  aboveH;
         int  belowH;
         

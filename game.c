@@ -71,6 +71,8 @@ static  int   boardSlideSound            =   -1;
 static  int   spinFrameSprite            =   -1;
 static  int   spinUnpressedSprite        =   -1;
 static  int   spinPressedSprite          =   -1;
+static  int   spinHoverSprite            =   -1;
+
 static  int   spinButtonX                =  MAXIGIN_GAME_NATIVE_W - 46;
 static  int   spinButtonY                =  MAXIGIN_GAME_NATIVE_H - 15;
 static  char  spinButtonHover            =    0;
@@ -902,9 +904,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                             spinButtonX,
                             spinButtonY );
 
-        maxigin_drawSprite( spinUnpressedSprite,
-                            spinButtonX,
-                            spinButtonY );
+        
 
 
 
@@ -912,19 +912,18 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                                    spinButtonX - 25,
                                    spinButtonY + 5 );      
         if( spinButtonHover ) {
-            /* draw brighter */
-            maxigin_drawToggleAdditive( 1 );
+            /* draw glowing version */
 
-            maxigin_drawSetAlpha( 92 );
+            maxigin_drawSprite( spinHoverSprite,
+                                spinButtonX,
+                                spinButtonY );
+            }
+        else {
             maxigin_drawSprite( spinUnpressedSprite,
                                 spinButtonX,
                                 spinButtonY );
-
-
-            maxigin_drawResetColor();
-
-            maxigin_drawToggleAdditive( 0 );
             }
+        
         }
     
         
@@ -4514,9 +4513,13 @@ void maxiginGame_init( void ) {
     spinFrameSprite = maxigin_initSprite( "spinButtonFrame.tga" );
     spinUnpressedSprite = maxigin_initSprite( "spinButtonUnpressed.tga" );
     spinPressedSprite = maxigin_initSprite( "spinButtonPressed.tga" );
+    spinHoverSprite = maxigin_initSprite( "spinButtonHover.tga" );
     
-
     maxigin_initMakeGlowSprite( spinPressedSprite,
+                                8,
+                                2 );
+
+    maxigin_initMakeGlowSprite( spinHoverSprite,
                                 8,
                                 2 );
 

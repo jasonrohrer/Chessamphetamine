@@ -254,7 +254,7 @@ void sideBoardInit( int  inPointerActionHandle,
         sideBoard      [ i ] = noPiece;
         sbLift         [ i ] = 0;
         sbSmoothLift   [ i ] = 0;
-        sbSlotPosX     [ i ] = inCenterX;
+        sbSlotPosX     [ i ] = inCenterX + 1;
         sbSlotPosY     [ i ] = yPos;
         sbHighlightFade[ i ] = 0;
 
@@ -698,8 +698,8 @@ void sideBoardDraw( char  inBlank ) {
         return;
         }
 
-    maxigin_drawPushClipRectangle( sbCenterX - 14,
-                                   sbCenterX + 15,
+    maxigin_drawPushClipRectangle( sbCenterX - 13,
+                                   sbCenterX + 16,
                                    sbSlotPosY[0] - 97,
                                    sbSlotPosY[0] + 8 );
     

@@ -71,6 +71,7 @@ static  int   boardSlideSound            =   -1;
 static  int   spinFrameSprite            =   -1;
 static  int   spinUnpressedSprite        =   -1;
 static  int   spinPressedSprite          =   -1;
+static  int   spinPressedDimSprite       =   -1;
 static  int   spinHoverSprite            =   -1;
 
 static  int   spinButtonX                =  MAXIGIN_GAME_NATIVE_W - 46;
@@ -893,7 +894,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                             spinButtonX,
                             spinButtonY );
         
-        maxigin_drawBaseSprite( spinPressedSprite,
+        maxigin_drawBaseSprite( spinPressedDimSprite,
                                 spinButtonX,
                                 spinButtonY );
         }
@@ -4513,6 +4514,7 @@ void maxiginGame_init( void ) {
     spinFrameSprite = maxigin_initSprite( "spinButtonFrame.tga" );
     spinUnpressedSprite = maxigin_initSprite( "spinButtonUnpressed.tga" );
     spinPressedSprite = maxigin_initSprite( "spinButtonPressed.tga" );
+    spinPressedDimSprite = maxigin_initSprite( "spinButtonPressedDim.tga" );
     spinHoverSprite = maxigin_initSprite( "spinButtonHover.tga" );
     
     maxigin_initMakeGlowSprite( spinPressedSprite,

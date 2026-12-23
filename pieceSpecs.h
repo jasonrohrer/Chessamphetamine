@@ -263,23 +263,23 @@
 
 
 #define PIECE_EXTRA_OFFSET_Y_LIST( C, V ) \
-    V( C,   0,  noPiece,        ARRAY_PAIR(  0,   0 )    ) \
-    V( C,   1,  pawn,           ARRAY_PAIR(  0,   0 )    ) \
-    V( C,   2,  bishop,         ARRAY_PAIR(  0,   0 )    ) \
-    V( C,   3,  knight,         ARRAY_PAIR(  0,   0 )    ) \
-    V( C,   4,  rook,           ARRAY_PAIR(  0,   0 )    ) \
-    V( C,   5,  queen,          ARRAY_PAIR(  0,   0 )    ) \
-    V( C,   6,  king,           ARRAY_PAIR(  0,   0 )    ) \
-    V( C,   7,  laserRook,      ARRAY_PAIR(  2,   2 )    ) \
-    V( C,   8,  laserPawn,      ARRAY_PAIR( -1,   0 )    ) \
-    V( C,   9,  doublingPawn,   ARRAY_PAIR(  0,   0 )    ) \
-    V( C,  10,  addingRook,     ARRAY_PAIR(  0,   0 )    ) \
-    V( C,  11,  rocket,         ARRAY_PAIR(  0,   0 )    ) \
-    V( C,  12,  laserBishop,    ARRAY_PAIR(  0,   0 )    ) \
-    V( C,  13,  laserQueen,     ARRAY_PAIR(  6,   6 )    ) \
-    V( C,  14,  doublingQueen,  ARRAY_PAIR(  0,   0 )    ) \
-    V( C,  15,  rublePawn,      ARRAY_PAIR(  0,   0 )    ) \
-    V( C,  16,  rubleQueen,     ARRAY_PAIR( -12, -12 )   ) \
+    V( C,   0,  noPiece,        ARRAY_PAIR(  0,   0 )   ) \
+    V( C,   1,  pawn,           ARRAY_PAIR(  0,   0 )   ) \
+    V( C,   2,  bishop,         ARRAY_PAIR(  0,   0 )   ) \
+    V( C,   3,  knight,         ARRAY_PAIR(  0,   0 )   ) \
+    V( C,   4,  rook,           ARRAY_PAIR(  0,   0 )   ) \
+    V( C,   5,  queen,          ARRAY_PAIR(  0,   0 )   ) \
+    V( C,   6,  king,           ARRAY_PAIR(  0,   0 )   ) \
+    V( C,   7,  laserRook,      ARRAY_PAIR(  2,   2 )   ) \
+    V( C,   8,  laserPawn,      ARRAY_PAIR( -1,   0 )   ) \
+    V( C,   9,  doublingPawn,   ARRAY_PAIR(  0,   0 )   ) \
+    V( C,  10,  addingRook,     ARRAY_PAIR(  0,   0 )   ) \
+    V( C,  11,  rocket,         ARRAY_PAIR(  0,   0 )   ) \
+    V( C,  12,  laserBishop,    ARRAY_PAIR(  0,   0 )   ) \
+    V( C,  13,  laserQueen,     ARRAY_PAIR(  6,   6 )   ) \
+    V( C,  14,  doublingQueen,  ARRAY_PAIR(  0,   0 )   ) \
+    V( C,  15,  rublePawn,      ARRAY_PAIR(  0,   0 )   ) \
+    V( C,  16,  rubleQueen,     ARRAY_PAIR( -12, -12 )  ) \
 
 
 #define PIECE_EXTRA_SPRITE_LIST( C, V ) \
@@ -420,6 +420,26 @@
     V( C,  14,  doublingQueen,  0                       ) \
     V( C,  15,  rublePawn,      0                       ) \
     V( C,  16,  rubleQueen,     0                       ) \
+
+
+#define DOUBLE_DIAGRAM_LIST( C, V ) \
+    V( C,   0,  noPiece,        0                       ) \
+    V( C,   1,  pawn,           1                       ) \
+    V( C,   2,  bishop,         0                       ) \
+    V( C,   3,  knight,         0                       ) \
+    V( C,   4,  rook,           0                       ) \
+    V( C,   5,  queen,          0                       ) \
+    V( C,   6,  king,           0                       ) \
+    V( C,   7,  laserRook,      1                       ) \
+    V( C,   8,  laserPawn,      1                       ) \
+    V( C,   9,  doublingPawn,   1                       ) \
+    V( C,  10,  addingRook,     1                       ) \
+    V( C,  11,  rocket,         1                       ) \
+    V( C,  12,  laserBishop,    1                       ) \
+    V( C,  13,  laserQueen,     1                       ) \
+    V( C,  14,  doublingQueen,  1                       ) \
+    V( C,  15,  rublePawn,      1                       ) \
+    V( C,  16,  rubleQueen,     1                       ) \
 
 
 #endif

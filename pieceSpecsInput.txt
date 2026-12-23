@@ -22,6 +22,7 @@ price                    0
 deploymentCost           0
 postEffectsFunction      nullPostEffects
 inEnemyDeck              0
+doubleDiagram            0
 
 
 $pawn
@@ -46,6 +47,7 @@ price                    1
 deploymentCost           2
 postEffectsFunction      nullPostEffects
 inEnemyDeck              1
+doubleDiagram            1
 
 
 $bishop
@@ -70,6 +72,7 @@ price                    1
 deploymentCost           2
 postEffectsFunction      nullPostEffects
 inEnemyDeck              1
+doubleDiagram            0
 
 
 $knight
@@ -94,6 +97,7 @@ price                    3
 deploymentCost           1
 postEffectsFunction      nullPostEffects
 inEnemyDeck              1
+doubleDiagram            0
 
 
 $rook
@@ -118,6 +122,7 @@ price                    6
 deploymentCost           6
 postEffectsFunction      nullPostEffects
 inEnemyDeck              1
+doubleDiagram            0
 
 
 $queen
@@ -142,6 +147,7 @@ price                    0
 deploymentCost           8
 postEffectsFunction      nullPostEffects
 inEnemyDeck              0
+doubleDiagram            0
 
 
 $king
@@ -166,6 +172,7 @@ price                    0
 deploymentCost           0
 postEffectsFunction      nullPostEffects
 inEnemyDeck              0
+doubleDiagram            0
 
 
 $laserRook
@@ -190,6 +197,7 @@ price                    30
 deploymentCost           10
 postEffectsFunction      nullPostEffects
 inEnemyDeck              2
+doubleDiagram            1
 
 
 $laserPawn
@@ -214,6 +222,7 @@ price                    8
 deploymentCost           3
 postEffectsFunction      nullPostEffects
 inEnemyDeck              2
+doubleDiagram            1
 
 
 $doublingPawn
@@ -238,6 +247,7 @@ price                    8
 deploymentCost           2
 postEffectsFunction      nullPostEffects
 inEnemyDeck              2
+doubleDiagram            1
 
 
 $addingRook
@@ -262,6 +272,7 @@ price                    14
 deploymentCost           8
 postEffectsFunction      nullPostEffects
 inEnemyDeck              2
+doubleDiagram            1
 
 
 $rocket
@@ -286,6 +297,7 @@ price                    8
 deploymentCost           3
 postEffectsFunction      nullPostEffects
 inEnemyDeck              2
+doubleDiagram            1
 
 
 $laserBishop
@@ -310,6 +322,7 @@ price                    20
 deploymentCost           6
 postEffectsFunction      nullPostEffects
 inEnemyDeck              2
+doubleDiagram            1
 
 
 $laserQueen
@@ -334,6 +347,7 @@ price                    0
 deploymentCost           12
 postEffectsFunction      nullPostEffects
 inEnemyDeck              0
+doubleDiagram            1
 
 
 $doublingQueen
@@ -358,6 +372,7 @@ price                    0
 deploymentCost           9
 postEffectsFunction      nullPostEffects
 inEnemyDeck              0
+doubleDiagram            1
 
 
 $rublePawn
@@ -382,6 +397,7 @@ price                    8
 deploymentCost           4
 postEffectsFunction      oneRubleEffects
 inEnemyDeck              0
+doubleDiagram            1
 
 
 $rubleQueen
@@ -406,3 +422,4 @@ price                    0
 deploymentCost           9
 postEffectsFunction      oneRubleEffects
 inEnemyDeck              0
+doubleDiagram            1

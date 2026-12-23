@@ -67,3 +67,9 @@
 # from level.h
 
 @inEnemyDeck            ENEMY_DECK_FLAG_LIST               1
+
+
+
+# from moveDiagramWindow.h
+
+@doubleDiagram          DOUBLE_DIAGRAM_LIST                0

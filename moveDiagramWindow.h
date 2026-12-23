@@ -41,29 +41,39 @@ void moveDiagramWindowDraw( void );
 
 #include "speed.h"
 
+#include "pieceSpecs.h"
+
+static char doubleDiagrams[] = {
+    MAKE_CHESS_ARRAY( DOUBLE_DIAGRAM_LIST )
+    };
+
+CHECK_CHESS_ARRAY( doubleDiagrams,
+                   DOUBLE_DIAGRAM_LIST );
+
 
 
 #define                MOVE_DIAGRAM_WINDOW_PROGRESS_MAX     100
 #define                MOVE_DIAGRAM_DIM_MIN                 32
-static  int            mdCenterX;
-static  int            mdCenterY;
-static  int            mdWindowSprite              =  -1;
-static  int            mdShadowSprite              =  -1;
-static  int            mdGlintSprite               =  -1;
-static  int            mdPaddleSprite              =  -1;
+#define                MD_NUM_PADDLES                       4
 
-static  int            diagramBoardStrip           =  -1;
-static  int            diagramPieceStrip           =  -1;
+static  int         mdCenterX;
+static  int         mdCenterY;
+static  int         mdWindowSprite        =  -1;
+static  int         mdShadowSprite        =  -1;
+static  int         mdGlintSprite         =  -1;
+static  int         mdPaddleSprite        =  -1;
+static  int         mdPaddleDoubleSprite  =  -1;
 
+static  int         diagramBoardStrip     =  -1;
+static  int         diagramPieceStrip     =  -1;
 
-#define                MD_NUM_PADDLES                   4
-static  int            mdLivePaddleIndex           =   -1;
-static  int            mdNextPaddleIndex           =    0;
+static  int         mdLivePaddleIndex     =  -1;
+static  int         mdNextPaddleIndex     =   0;
 
-static  ChessPiece     mdPaddlePieces   [ MD_NUM_PADDLES ];
-static  int            mdPaddleProgress [ MD_NUM_PADDLES ];
-static  int            mdPaddleDropDelay[ MD_NUM_PADDLES ];
-
+static  ChessPiece  mdPaddlePieces   [ MD_NUM_PADDLES ];
+static  int         mdPaddleProgress [ MD_NUM_PADDLES ];
+static  int         mdPaddleDropDelay[ MD_NUM_PADDLES ];
+static  int         mdPaddleXStagger [ MD_NUM_PADDLES ];
 
 
 void moveDiagramWindowInit( int  inCenterX,
@@ -79,6 +89,8 @@ void moveDiagramWindowInit( int  inCenterX,
     mdShadowSprite     = maxigin_initSprite( "moveDiagramWindowShadow.tga" );
     mdGlintSprite      = maxigin_initSprite( "moveDiagramWindowGlint.tga" );
     mdPaddleSprite     = maxigin_initSprite( "moveDiagramWindowPaddle.tga" );
+    mdPaddleDoubleSprite
+        = maxigin_initSprite( "moveDiagramWindowDoublePaddle.tga" );
 
     diagramBoardStrip = maxigin_initSpriteStrip( "moveDiagrams_boards.tga",
                                                  27 );
@@ -107,6 +119,11 @@ void moveDiagramWindowInit( int  inCenterX,
         mdPaddleProgress[ i ] = 0;
         mdPaddlePieces  [ i ] = noPiece;
         }
+
+    mdPaddleXStagger[ 0 ] = 0;
+    mdPaddleXStagger[ 1 ] = 8;
+    mdPaddleXStagger[ 2 ] = 0;
+    mdPaddleXStagger[ 3 ] = -8;
     
     REGISTER_ARRAY_MEM( mdPaddleProgress );
     REGISTER_ARRAY_MEM( mdPaddlePieces );
@@ -286,13 +303,30 @@ void moveDiagramWindowDraw( void ) {
             int  yRollOffset  =
                 mdPaddleProgress[ i ] * 35 / MOVE_DIAGRAM_WINDOW_PROGRESS_MAX;
 
-            int  paddleYPos   =  mdCenterY - yRollOffset + 32;
+            int  paddleYPos  =  mdCenterY - yRollOffset + 32;
+            int  xStagger    =  0;
             
             maxigin_drawResetColor();
 
-            maxigin_drawSprite( mdPaddleSprite,
-                                mdCenterX + 1,
-                                paddleYPos );
+            if( doubleDiagrams[ mdPaddlePieces[ i ] ] ) {
+
+                /* double paddle, centered */
+                maxigin_drawSprite( mdPaddleDoubleSprite,
+                                    mdCenterX + 1,
+                                    paddleYPos );
+
+                xStagger = 0;
+                }
+            else {
+
+                /* single paddle, stagger left and right a bit */
+
+                xStagger = mdPaddleXStagger[ i ];
+                
+                maxigin_drawSprite( mdPaddleSprite,
+                                    mdCenterX + 1 + xStagger,
+                                    paddleYPos );
+                }
 
 
             if( maxigin_getNumSpritesInStrip( diagramBoardStrip ) >
@@ -303,7 +337,7 @@ void moveDiagramWindowDraw( void ) {
                 maxigin_drawSprite( maxigin_getSpriteFromStrip(
                                         diagramBoardStrip,
                                         mdPaddlePieces[ i ] ),
-                                    mdCenterX,
+                                    mdCenterX + xStagger,
                                     paddleYPos );
                 }
 
@@ -318,7 +352,7 @@ void moveDiagramWindowDraw( void ) {
                 maxigin_drawSprite( maxigin_getSpriteFromStrip(
                                         diagramPieceStrip,
                                         mdPaddlePieces[ i ] ),
-                                    mdCenterX,
+                                    mdCenterX + xStagger,
                                     paddleYPos );
                 }
             }

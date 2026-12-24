@@ -59,7 +59,7 @@ static  int   plunkSound                 =   -1;
 static  int   thunkSound                 =   -1;
 static  int   examinePieceSound          =   -1;
 static  int   pickFailedSound            =   -1;
-static  int   deckAllSameSound           =   -1;
+static  int   cannotAffordSound          =   -1;
 static  int   redrawSound                =   -1;
 
 static  int   checkmateGood              =   -1;
@@ -3817,7 +3817,7 @@ void maxiginGame_step( char  inFinalStep  ) {
                                             &sY );
 
         newInfoPiece   =  sideBoardStep( examinePieceSound,
-                                         pickFailedSound,
+                                         cannotAffordSound,
                                          blockPurchase,
                                          &pickedPiece,
                                          &sideBoardDestSpotFade );
@@ -3906,41 +3906,30 @@ void maxiginGame_step( char  inFinalStep  ) {
                to prevent them from shooting themselves in the foot before,
                but now it's fine if they waste their last redraws
                cycling through the same stuff */
-            
-            if( 1
-                ||
-                sideBoardIsRedrawHelpful() ) {
-                
-                if( drawsLeft <= 0
+
+            if( drawsLeft <= 0
+                &&
+                ! ( unlocksGetLastChanceBonusRedraw()
                     &&
-                    ! ( unlocksGetLastChanceBonusRedraw()
-                        &&
-                        bonusDraw ) ) {
-                    /* fail */
-                    maxigin_playSoundEffect( pickFailedSound,
-                                             256 );
-                    sideBoardRedrawBlocked = 1;
-                    }
-                else {
-                    maxigin_playSoundEffect( redrawSound,
-                                             256 );
-
-                    if( drawsLeft > 0 ) {
-                        drawsLeft --;
-                        }
-                    else {
-                        bonusDraw = 0;
-                        }
-
-                    sideBoardLift();
-                    sideBoardRedrawBlocked = 0;
-                    }
+                    bonusDraw ) ) {
+                /* fail */
+                maxigin_playSoundEffect( pickFailedSound,
+                                         256 );
+                sideBoardRedrawBlocked = 1;
                 }
             else {
-                maxigin_playSoundEffect( deckAllSameSound,
-                                         384 );
-                sideBoardRedrawBlocked = 1;
-                readyCountGlowFade = countGlowFadeMax;
+                maxigin_playSoundEffect( redrawSound,
+                                         256 );
+
+                if( drawsLeft > 0 ) {
+                    drawsLeft --;
+                    }
+                else {
+                    bonusDraw = 0;
+                    }
+
+                sideBoardLift();
+                sideBoardRedrawBlocked = 0;
                 }
             }
         else if( ! sideBoardRedrawBlocked
@@ -4112,7 +4101,7 @@ void maxiginGame_step( char  inFinalStep  ) {
 
         if( ! shopDone ) {
             
-            ChessPiece  newInfoPiece  =  shopStep( pickFailedSound,
+            ChessPiece  newInfoPiece  =  shopStep( cannotAffordSound,
                                                    examinePieceSound ); 
 
             if( newInfoPiece != infoPanelPiece ) {
@@ -4542,7 +4531,7 @@ void maxiginGame_init( void ) {
 
     examinePieceSound = maxigin_initSoundEffect( "examinePiece_misc_10.wav" );
 
-    deckAllSameSound  = maxigin_initSoundEffect( "deckAllSame_sd_31.wav" );
+    cannotAffordSound  = maxigin_initSoundEffect( "cannotAfford_sd_31.wav" );
 
     redrawSound       = maxigin_initSoundEffect( "redraw_sd_10.wav" );
     

@@ -297,7 +297,7 @@ price                    8
 deploymentCost           3
 postEffectsFunction      nullPostEffects
 inEnemyDeck              2
-doubleDiagram            1
+doubleDiagram            0
 
 
 $laserBishop

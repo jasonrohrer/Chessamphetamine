@@ -434,7 +434,7 @@
     V( C,   8,  laserPawn,      1                       ) \
     V( C,   9,  doublingPawn,   1                       ) \
     V( C,  10,  addingRook,     1                       ) \
-    V( C,  11,  rocket,         1                       ) \
+    V( C,  11,  rocket,         0                       ) \
     V( C,  12,  laserBishop,    1                       ) \
     V( C,  13,  laserQueen,     1                       ) \
     V( C,  14,  doublingQueen,  1                       ) \

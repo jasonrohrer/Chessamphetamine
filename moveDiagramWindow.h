@@ -331,9 +331,9 @@ void moveDiagramWindowDraw( void ) {
 
             if( maxigin_getNumSpritesInStrip( diagramBoardStrip ) >
                 mdPaddlePieces[ i ] ) {
-        
-                colorsApplyBoardColor();
 
+                maxigin_drawResetColor();
+                
                 maxigin_drawSprite( maxigin_getSpriteFromStrip(
                                         diagramBoardStrip,
                                         mdPaddlePieces[ i ] ),

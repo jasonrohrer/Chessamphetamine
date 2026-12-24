@@ -102,8 +102,8 @@ CHECK_CHESS_ARRAY( shopPrices,
    and two paid decks with more and more rarity */
 #define                NUM_SHOP_SLOTS  6
 
-static  int            shopBaseVisibleSlots                       =  5;
-static  int            shopNumVisibleSlots                        =  5;
+static  int            shopBaseVisibleSlots          =    5;
+static  int            shopNumVisibleSlots           =    5;
 
 static  char           shopIsPermaSale       [ NUM_SHOP_SLOTS ];
 static  char           shopIsOnSale          [ NUM_SHOP_SLOTS ];
@@ -111,59 +111,62 @@ static  int            shopDiscountPercent   [ NUM_SHOP_SLOTS ];
 static  int            shopSlotPrices        [ NUM_SHOP_SLOTS ];
 static  ChessPiece     shopItems             [ NUM_SHOP_SLOTS ];
 static  char           shopSlotLocked        [ NUM_SHOP_SLOTS ];
-static  int            shopLockOver                               =  -1;
-static  char           shopAllLocked                              =   0;
+static  int            shopLockOver                  =   -1;
+static  char           shopAllLocked                 =    0;
 
 static  int            shopSlotPosX          [ NUM_SHOP_SLOTS ];
 static  int            shopSlotPosY          [ NUM_SHOP_SLOTS ];
 static  int            shopSlotLift          [ NUM_SHOP_SLOTS ];
 static  int            shopSlotSmoothLift    [ NUM_SHOP_SLOTS ];
-static  char           shopSlotsLifting                           =  0;
-static  char           shopSlotsDropping                          =  0;
+static  char           shopSlotsLifting              =    0;
+static  char           shopSlotsDropping             =    0;
 
-static  int            shopSelectedSlot                           =  -1;
+static  int            shopPriceShakeProgress [ NUM_SHOP_SLOTS ];
+static  int            shopRerollShakeProgress       =   -1;
+static  int            shopShakeProgressMax          =  100;
+
+static  int            shopSelectedSlot              =   -1;
 
 static  unsigned char  shopSlotHighlightFade [ NUM_SHOP_SLOTS ];
-static  char           shopActionDown                             =   0;
+static  char           shopActionDown                =    0;
 
+static  int            purchaseSound                 =   -1;
+static  int            lockSound                     =   -1;
 
-static  int          purchaseSound                 =   -1;
-static  int          lockSound                     =   -1;
+static  int            lang_shopTitle                =   -1;
+static  int            lang_shopInstructA            =   -1;
+static  int            lang_shopInstructB            =   -1;
+static  int            lang_shopInstructC            =   -1;
+static  int            lang_sale                     =   -1;
+static  int            lang_permanent                =   -1;
+static  int            lang_nextAllowance            =   -1;
 
-static  int          lang_shopTitle                =   -1;
-static  int          lang_shopInstructA            =   -1;
-static  int          lang_shopInstructB            =   -1;
-static  int          lang_shopInstructC            =   -1;
-static  int          lang_sale                     =   -1;
-static  int          lang_permanent                =   -1;
-static  int          lang_nextAllowance            =   -1;
+static  int            rerollButton                  =   -1;
 
-static  int          rerollButton                  =   -1;
+static  int            shopPointerActionHandle       =   -1;
+static  int            shopActionHandle              =   -1;
+static  int            shopLockActionHandle          =   -1;
 
-static  int          shopPointerActionHandle       =   -1;
-static  int          shopActionHandle              =   -1;
-static  int          shopLockActionHandle          =   -1;
+static  int            shopCenterX;
+static  int            shopCenterY;
 
-static  int          shopCenterX;
-static  int          shopCenterY;
+static  MaxiginRand    shopRand;
+static  int            shopOnSaleOneIn               =   10;
+static  RollInfo       shopOnSaleRoll;
 
-static  MaxiginRand  shopRand;
-static  int          shopOnSaleOneIn               =   10;
-static  RollInfo     shopOnSaleRoll;
+static  int            shopRerollCost;
 
-static  int          shopRerollCost;
-
-static  char         shopSlotPickedWithController  =    0;
+static  char           shopSlotPickedWithController  =    0;
 
 /* show things that are at most double what the player currently has to spend */
-static  int          shopMaxBudgetPercentToShow    =  200;
+static  int            shopMaxBudgetPercentToShow    =  200;
 
-static  int          shopUnlockedSprite            =   -1;
-static  int          shopUnlockedClickMaskSprite   =   -1;
-static  int          shopLockedSprite              =   -1;
-static  int          shopUnlockedYOffset           =   35;
+static  int            shopUnlockedSprite            =   -1;
+static  int            shopUnlockedClickMaskSprite   =   -1;
+static  int            shopLockedSprite              =   -1;
+static  int            shopUnlockedYOffset           =   35;
 
-static  int          shopNextArrowSprite           =   -1;
+static  int            shopNextArrowSprite           =   -1;
 
 
 
@@ -420,6 +423,8 @@ void shopInit( int  inPointerActionHandle,
         shopSlotPosY[ i ] =  -30;
 
         curPos += hopSize;
+
+        shopPriceShakeProgress[ i ] = -1;
         }
     
 
@@ -656,18 +661,37 @@ void shopDraw( int  inLiftAmount ) {
 
             if( pieceYLifted >= pieceYBase - lockLimit ) {
 
+                int  shakeX = 0;
+                
                 moneyDrawCoin( pieceXBase,
                                pieceYBase + 12 + 8,
                                64 );
-                
-                colorsApplyMoneyColor();
+
+                if( shopSlotHighlightFade[ i ] == 255
+                    &&
+                    shopSlotPrices[ i ] > moneyGetTotal() ) {
+
+                    colorsApply( COLOR_CANNOT_AFFORD );
+                    }
+                else {
+                    colorsApplyMoneyColor();
+                    }
+
+                if( shopPriceShakeProgress[ i ] != -1 ) {
+
+                    shakeX = paraShake( shopPriceShakeProgress[ i ],
+                                        shopShakeProgressMax,
+                                        4 );
+                    }
             
                 numberDrawCenter( shopSlotPrices[ i ],
-                                  pieceXBase,
+                                  pieceXBase + shakeX,
                                   pieceYBase + 12,
                                   1 );
 
                 if( shopIsOnSale[ i ] ) {
+
+                    colorsApplyMoneyColor();
 
                     numberDrawCenter( shopPrices[p],
                                       pieceXBase,
@@ -765,6 +789,8 @@ void shopDraw( int  inLiftAmount ) {
 
         int  buttonX;
         int  buttonY;
+        int  rerollCost  =  costGet( shopRerollCost );
+        int  shakeX      =  0;
 
         buttonGetPos( rerollButton,
                       &buttonX,
@@ -781,10 +807,25 @@ void shopDraw( int  inLiftAmount ) {
                        buttonY + 11 + 8,
                        64 );
 
-        colorsApplyMoneyColor();
 
-        numberDrawCenter( costGet( shopRerollCost ),
-                          shopCenterX,
+        if( buttonIsHover( rerollButton )
+            &&
+            rerollCost > moneyGetTotal() ) {
+            
+            colorsApply( COLOR_CANNOT_AFFORD );
+            }
+        else {
+            colorsApplyMoneyColor();
+            }
+
+        if( shopRerollShakeProgress != -1 ) {
+            shakeX = paraShake( shopRerollShakeProgress,
+                                shopShakeProgressMax,
+                                4 );
+            }
+
+        numberDrawCenter( rerollCost,
+                          shopCenterX + shakeX,
                           buttonY + 11,
                           1 );
         }
@@ -822,10 +863,11 @@ ChessPiece shopStep( int  inPickFailedSound,
     int   pointerX;
     int   pointerY;
     int   i;
-    int   r                    =  speedGetStepsPerSecond();
-    int   deltaFade            =  ( 20 * 60 ) / r;
-    int   liftPhaseDone        =  0;
-    char  slotChanged  =  0;
+    int   r              =  speedGetStepsPerSecond();
+    int   deltaFade      =  ( 20 * 60 ) / r;
+    int   deltaShake     =  ( 8 * 60 ) / r;
+    int   liftPhaseDone  =  0;
+    char  slotChanged    =  0;
     
 
     if( ! shopAllLocked
@@ -837,7 +879,10 @@ ChessPiece shopStep( int  inPickFailedSound,
         if( moneyGetTotal() < costGet( shopRerollCost ) ) {
             /* fail */
             maxigin_playSoundEffect( inPickFailedSound,
-                                     256 );
+                                     512 );
+            /* start shake */
+            shopRerollShakeProgress = 0;
+            
             moneyFlashCannotAfford();
             }
         else {
@@ -883,6 +928,26 @@ ChessPiece shopStep( int  inPickFailedSound,
         shopSelectedSlot = -1;
         }
     
+    for( i = 0;
+         i < NUM_SHOP_SLOTS;
+         i   ++ ) {
+
+        if( shopPriceShakeProgress[ i ] != -1 ) {
+
+            shopPriceShakeProgress[ i ] += deltaShake;
+
+            if( shopPriceShakeProgress[ i ] > shopShakeProgressMax ) {
+                shopPriceShakeProgress[ i ] = -1;
+                }
+            }
+        }
+    if( shopRerollShakeProgress != -1 ) {
+        shopRerollShakeProgress += deltaShake;
+
+        if( shopRerollShakeProgress > shopShakeProgressMax ) {
+            shopRerollShakeProgress = -1;
+            }
+        }
     
     if( maxigin_getActivePointerLocation( &pointerX,
                                           &pointerY ) ) {
@@ -1151,7 +1216,9 @@ ChessPiece shopStep( int  inPickFailedSound,
                 /* can't afford */
 
                 maxigin_playSoundEffect( inPickFailedSound,
-                                         256 );
+                                         512 );
+
+                shopPriceShakeProgress[ shopSelectedSlot ] = 0;
                 moneyFlashCannotAfford();
                 }
             }

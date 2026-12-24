@@ -22,6 +22,14 @@ int parabola( int  inT,
               int  inPeak );
 
 
+/* a parabolic s-curve that varies over inT in [0..inTMax] that peaks at
+   inPeak and -inPeak */
+int paraShake( int  inT,
+               int  inTMax,
+               int  inPeak );
+
+
+
 /* tweens current value to target value with step size, returns new value */
 unsigned char tweenToByte( unsigned char  inCurrentVal,
                            unsigned char  inTargetVal,
@@ -59,6 +67,29 @@ int parabola( int  inT,
     long  y      =  4 * inPeak * ( t * (inTMax - t ) );
 
     return (int)( y / tMax2 );
+    }
+
+
+int paraShake( int  inT,
+               int  inTMax,
+               int  inPeak ) {
+
+    int  halfMax  =  inTMax / 2;
+
+    if( inT < halfMax ) {
+        /* first half, peak positive */
+
+        return parabola( inT,
+                         halfMax,
+                         inPeak );
+        }
+    else {
+        /* second half, dip negative */
+
+        return parabola( inT - halfMax,
+                         halfMax,
+                         - inPeak );
+        }
     }
 
 

@@ -124,12 +124,14 @@ int sideBoardGetExtraDeploymentCost( ChessPiece  inPiece );
 #include "speed.h"
 
 
-static  ChessPiece     sideBoard      [ SIDE_BOARD_MAX_SLOTS ];
-static  int            sbLift         [ SIDE_BOARD_MAX_SLOTS ];
-static  int            sbSmoothLift   [ SIDE_BOARD_MAX_SLOTS ];
-static  unsigned char  sbHighlightFade[ SIDE_BOARD_MAX_SLOTS ];
-static  int            sbSlotPosX     [ SIDE_BOARD_MAX_SLOTS ];
-static  int            sbSlotPosY     [ SIDE_BOARD_MAX_SLOTS ];
+static  ChessPiece     sideBoard           [ SIDE_BOARD_MAX_SLOTS ];
+static  int            sbLift              [ SIDE_BOARD_MAX_SLOTS ];
+static  int            sbSmoothLift        [ SIDE_BOARD_MAX_SLOTS ];
+static  unsigned char  sbHighlightFade     [ SIDE_BOARD_MAX_SLOTS ];
+static  int            sbSlotPosX          [ SIDE_BOARD_MAX_SLOTS ];
+static  int            sbSlotPosY          [ SIDE_BOARD_MAX_SLOTS ];
+static  int            sbPriceShakeProgress[ SIDE_BOARD_MAX_SLOTS ];
+static  int            sbShakeProgressMax     =  100;
 
 static  int            sbCenterX;
 static  int            sbBaseNumSlots         =    2;
@@ -258,6 +260,8 @@ void sideBoardInit( int  inPointerActionHandle,
         sbSlotPosY     [ i ] = yPos;
         sbHighlightFade[ i ] = 0;
 
+        sbPriceShakeProgress[ i ] = -1;
+
         yPos -= ySep;
         }
 
@@ -288,6 +292,8 @@ void sideBoardInit( int  inPointerActionHandle,
     REGISTER_VAL_MEM( sbPurchaseBlocked );
 
     REGISTER_VAL_MEM( sbNumPlaced );
+
+    REGISTER_ARRAY_MEM( sbPriceShakeProgress );
     }
 
 
@@ -448,9 +454,24 @@ ChessPiece sideBoardStep( int             inPieceLiftSound,
     int            i;
     int            r              =  speedGetStepsPerSecond();
     int            deltaFade      =  ( 20 * 60 ) / r;
+    int            deltaShake     =  ( 8 * 60 ) / r;
     char           liftPhaseDone  =  0;
     char           slotChanged    =  0;
     unsigned char  maxFade        =  0;
+
+    for( i = 0;
+         i < SIDE_BOARD_MAX_SLOTS;
+         i   ++ ) {
+
+        if( sbPriceShakeProgress[ i ] != -1 ) {
+
+            sbPriceShakeProgress[ i ] += deltaShake;
+
+            if( sbPriceShakeProgress[ i ] > sbShakeProgressMax ) {
+                sbPriceShakeProgress[ i ] = -1;
+                }
+            }
+        }
 
     sbPurchaseBlocked = inBlockPurchase;
 
@@ -629,9 +650,14 @@ ChessPiece sideBoardStep( int             inPieceLiftSound,
 
                 if( moneyGetTotal() < totalCost ) {
                     /* can't afford */
-                
-                    maxigin_playSoundEffect( inPickFailedSound,
-                                             256 );
+
+                    if( sbPriceShakeProgress[ sbOverSlot ] == -1 ) {
+                        /* start new sound and price shake */
+                        maxigin_playSoundEffect( inPickFailedSound,
+                                                 512 );
+
+                        sbPriceShakeProgress[ sbOverSlot ] = 0;
+                        }
 
                     moneyFlashCannotAfford();
                     }
@@ -736,7 +762,10 @@ void sideBoardDraw( char  inBlank ) {
                     ! sbPurchaseBlocked ) {
 
                     int  deployCost =
-                        sideBoardGetExtraDeploymentCost( sideBoard[i] );
+                        sideBoardGetExtraDeploymentCost( sideBoard[ i ] );
+                    
+                    int  shakeX  =  0;
+                    
 
                     moneyDrawCoin( sbSlotPosX[i] + 8,
                                    sbSlotPosY[i] - 4,
@@ -750,13 +779,23 @@ void sideBoardDraw( char  inBlank ) {
                     maxigin_drawSprite( sbPriceSprite,
                                         sbSlotPosX[i] + 7,
                                         sbSlotPosY[ i ] + 4 );
-                    
-                    colorsApplyMoneyColor();
-                    
+
+                    if( deployCost > moneyGetTotal() ) {
+                        colorsApply( COLOR_CANNOT_AFFORD );
+                        }
+                    else {
+                        colorsApplyMoneyColor();
+                        }
+
+                    if( sbPriceShakeProgress[ i ] != -1 ) {
+                        shakeX = paraShake( sbPriceShakeProgress[ i ],
+                                            sbShakeProgressMax,
+                                            4 );
+                        }
                     maxigin_drawSetAlpha( sbHighlightFade[i] );
 
                     numberDrawCenter( deployCost,
-                                      sbSlotPosX[i] + 9,
+                                      sbSlotPosX[i] + 9 + shakeX,
                                       sbSlotPosY[i] + 4,
                                       0 );
                     }

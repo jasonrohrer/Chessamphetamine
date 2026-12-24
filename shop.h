@@ -513,6 +513,9 @@ void shopInit( int  inPointerActionHandle,
     
     REGISTER_VAL_MEM( shopLockOver );
     REGISTER_VAL_MEM( shopAllLocked );
+
+    REGISTER_ARRAY_MEM( shopPriceShakeProgress );
+    REGISTER_VAL_MEM( shopRerollShakeProgress );
     }
 
 
@@ -878,10 +881,14 @@ ChessPiece shopStep( int  inPickFailedSound,
 
         if( moneyGetTotal() < costGet( shopRerollCost ) ) {
             /* fail */
-            maxigin_playSoundEffect( inPickFailedSound,
-                                     512 );
-            /* start shake */
-            shopRerollShakeProgress = 0;
+
+            if( shopRerollShakeProgress == -1 ) {
+                /* start new sound and shake */
+                maxigin_playSoundEffect( inPickFailedSound,
+                                         512 );
+                /* start shake */
+                shopRerollShakeProgress = 0;
+                }
             
             moneyFlashCannotAfford();
             }
@@ -1215,10 +1222,14 @@ ChessPiece shopStep( int  inPickFailedSound,
             else {
                 /* can't afford */
 
-                maxigin_playSoundEffect( inPickFailedSound,
-                                         512 );
+                if( shopPriceShakeProgress[ shopSelectedSlot ] == -1 ) {
+                    /* start new sound and shake */
+                    maxigin_playSoundEffect( inPickFailedSound,
+                                             512 );
 
-                shopPriceShakeProgress[ shopSelectedSlot ] = 0;
+                    shopPriceShakeProgress[ shopSelectedSlot ] = 0;
+                    }
+                
                 moneyFlashCannotAfford();
                 }
             }

@@ -68,6 +68,8 @@ static  int  reportPerCapture       =   2;
 static  int  reportPerRedraw        =   1;
 static  int  reportPerCheckmate     =   6;
 
+static  int  reportTotalSound       =  -1;
+
 static  int  lang_reportCheckmate;
 static  int  lang_reportCapture;
 static  int  lang_reportCaptures;
@@ -112,6 +114,8 @@ void postMatchReportInit( void ) {
     maxigin_initMakeGlowSprite( reportCursorSprite,
                                 4,
                                 2 );
+
+    reportTotalSound = maxigin_initSoundEffect( "reportTotal_sd_29.wav" );
 
     lang_reportCheckmate = maxigin_initTranslationKey( "reportCheckmate" );
     lang_reportCapture   = maxigin_initTranslationKey( "reportCapture" );
@@ -452,7 +456,8 @@ char postMatchReportStep( int  inMoneyMissSound,
                 break;
             case 4:
                 if( reportTotal > 0 ) {
-                    moneyPlayCoinSound();
+                    maxigin_playSoundEffect( reportTotalSound,
+                                             512 );
                     }
                 else {
                     maxigin_playSoundEffect( inMoneyMissSound,

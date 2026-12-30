@@ -144,7 +144,8 @@ static void drawReportLine( int  inLangKey,
                             int  inStartY,
                             int  inProgress,
                             int  inCountValue,
-                            int  inMoneyValue ) {
+                            int  inMoneyValue,
+                            int  inNumCols ) {
 
     int  textStartX   =  inStartX + 5;
     int  dotsEndX     =  inStartX + 135;
@@ -209,12 +210,17 @@ static void drawReportLine( int  inLangKey,
         }
 
     colorsApplyMoneyColor();
-    
-    numberDrawRublesRight( inMoneyValue,
-                           inStartX + 156,
-                           inStartY,
-                           1 );
 
+    numberDrawTextDollarsLeft( "",
+                               inStartX + 152 - 7 * inNumCols,
+                               inStartY,
+                               1 );
+
+    numberDraw( inMoneyValue,
+                inStartX + 156,
+                inStartY,
+                1 );
+    
     numbersToggleBorder( 1 );
 
     maxigin_drawPopClipRectangle();
@@ -251,10 +257,25 @@ static int getPhaseProg( int  inPhaseLevel ) {
 void postMatchReportDraw( int  inCenterX,
                           int  inCenterY ) {
 
-    int  xStart  =  inCenterX - 73;
-    int  yStart  =  inCenterY - 24;
+    int  xStart   =  inCenterX - 73;
+    int  yStart   =  inCenterY - 24;
     int  prog;
-    int  ySep    =  14;
+    int  ySep     =  14;
+    int  numCols  =   1;
+
+    if( reportCheckmate >= 10
+        ||
+        reportCaptured >= 10
+        ||
+        reportRedraws >= 10
+        ||
+        reportBailout >= 10
+        ||
+        reportTotal >= 10 ) {
+        
+        numCols = 2;
+        }
+    
     
     maxigin_drawResetColor();
 
@@ -272,7 +293,8 @@ void postMatchReportDraw( int  inCenterX,
                         yStart,
                         prog,
                         -1,
-                        reportCheckmate );
+                        reportCheckmate,
+                        numCols );
 
         yStart += ySep;
         }
@@ -293,7 +315,8 @@ void postMatchReportDraw( int  inCenterX,
                         yStart,
                         prog,
                         reportNumCaptured,
-                        reportCaptured );
+                        reportCaptured,
+                        numCols );
         yStart += ySep;
         }
     
@@ -312,7 +335,8 @@ void postMatchReportDraw( int  inCenterX,
                         yStart,
                         prog,
                         reportNumRedraws,
-                        reportRedraws );
+                        reportRedraws,
+                        numCols );
         yStart += ySep;
         }
 
@@ -327,7 +351,8 @@ void postMatchReportDraw( int  inCenterX,
                             yStart,
                             prog,
                             -1,
-                            reportBailout );
+                            reportBailout,
+                            numCols );
             yStart += ySep;
             }
         }
@@ -341,7 +366,8 @@ void postMatchReportDraw( int  inCenterX,
                         yStart,
                         prog,
                         -1,
-                        reportTotal );
+                        reportTotal,
+                        numCols );
         }
     
 

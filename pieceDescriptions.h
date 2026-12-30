@@ -743,9 +743,9 @@ void drawPieceInfoPanel( ChessPiece     inPiece,
 
         numbersToggleBorder( 0 );
         
-        numberDrawRublesRight(
+        numberDrawDollarsLeft(
             sideBoardGetExtraDeploymentCost( t ),
-            inCenterX + 10,
+            inCenterX - 10,
             inCenterY + 70 - 28 + upperH + 2 + lowerH + 6 + extraY,
             1 );
 

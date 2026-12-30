@@ -47,6 +47,18 @@ void numberDrawRublesRight( int   inValue,
 
 
 void numberDrawTextRublesRight( const char  *inText,
+                                int          inPosX,
+                                int          inPosY,
+                                char         inFixedWidth );
+
+
+void numberDrawDollarsLeft( int   inValue,
+                            int   inPosX,
+                            int   inPosY,
+                            char  inFixedWidth );
+
+
+void numberDrawTextDollarsLeft( const char  *inText,
                                 int   inPosX,
                                 int   inPosY,
                                 char  inFixedWidth );
@@ -77,7 +89,8 @@ static  int          numbersFontNoBorder  =  -1;
 static  int          numbersCurrentFont   =  -1;
 
 
-static  const char  *rubleSymbol          =  "\xE2\x82\xBD";
+static  const char  *rubleSymbol   =  "\xE2\x82\xBD";
+static  const char  *dollarSymbol  =             "$";
 
 
 
@@ -216,6 +229,41 @@ void numberDrawRublesRight( int   inValue,
     
     
     numberDrawTextRublesRight( maxigin_intToString( inValue ),
+                               inPosX,
+                               inPosY,
+                               inFixedWidth );
+    }
+
+
+
+void numberDrawTextDollarsLeft( const char  *inText,
+                                int          inPosX,
+                                int          inPosY,
+                                char         inFixedWidth ) {
+
+    numberDrawText( dollarSymbol,
+                    inPosX,
+                    inPosY - 1,
+                    inFixedWidth,
+                    MAXIGIN_LEFT );
+
+    numberDrawText( inText,
+                    inPosX + 7,
+                    inPosY,
+                    inFixedWidth,
+                    MAXIGIN_LEFT );
+
+    }
+
+
+
+void numberDrawDollarsLeft( int   inValue,
+                            int   inPosX,
+                            int   inPosY,
+                            char  inFixedWidth ) {
+    
+    
+    numberDrawTextDollarsLeft( maxigin_intToString( inValue ),
                                inPosX,
                                inPosY,
                                inFixedWidth );

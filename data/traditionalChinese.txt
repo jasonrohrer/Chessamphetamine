@@ -51,7 +51,10 @@ press          "按下"
 defaults       "恢復預設"
 
 
-drawInstruct    "部署 ## 你的軍隊 ## ## 花錢部署 ## 備用棋子 ## ## 選擇棋子 ## 不選格子"
+drawInstructA   "部署你的 ## 軍隊。付 ## 費部署備 ## 用棋子。 ## 可以選擇 ## 棋子，不 ## 能選擇 ## 格子。"
+
+drawInstructB   "付費部署 ## 備用棋子 ## 可選棋子 ## 不可選格 ## ## 部署完畢 ## 按下按鈕"
+
 
 swapInstructA   "選擇兩枚棋子交換位置。"
 swapInstructB   "不可選擇空格或國王。"

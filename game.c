@@ -142,7 +142,9 @@ static  int            lang_unlockView;
 static  int            lang_shopLock;
 static  int            lang_speed;
 
-static  int            lang_drawInstruct;
+static  int            lang_drawInstructA;
+static  int            lang_drawInstructB;
+
 static  int            lang_level;
 static  int            lang_gameOverInstruct;
 static  int            lang_welcomeInstruct;
@@ -164,7 +166,6 @@ static  int            lang_readyTipBs;
 static  int            lang_spentTipA;
 static  int            lang_spentTipB;
 static  int            lang_spentTipBs;
-
 
 static  int            lang_readyCount;
 static  int            lang_discardCount;
@@ -3745,12 +3746,22 @@ void maxiginGame_step( char  inFinalStep  ) {
         &&
         ! deckViewShowing ) {
 
-        tipDisplaySet( lang_drawInstruct,
-                       -1,
-                       -1,
-                       0,
-                       2,
-                       0 );
+        if( draftingCanGo() ) {
+            tipDisplaySet( lang_drawInstructB,
+                           -1,
+                           -1,
+                           0,
+                           141,
+                           1 );
+            }
+        else {
+            tipDisplaySet( lang_drawInstructA,
+                           -1,
+                           -1,
+                           0,
+                           2,
+                           0 );
+            }
         }
     else if( spinning ) {
         tipDisplaySet( lang_battleInstruct,
@@ -4772,7 +4783,8 @@ void maxiginGame_init( void ) {
     lang_deck             = maxigin_initTranslationKey( "deckDesc" );
     lang_commit           = maxigin_initTranslationKey( "commitDesc" );
     lang_spin             = maxigin_initTranslationKey( "spinDesc" );
-    lang_drawInstruct     = maxigin_initTranslationKey( "drawInstruct" );
+    lang_drawInstructA    = maxigin_initTranslationKey( "drawInstructA" );
+    lang_drawInstructB    = maxigin_initTranslationKey( "drawInstructB" );
     lang_level            = maxigin_initTranslationKey( "level" );
     lang_gameOverInstruct = maxigin_initTranslationKey( "gameOverInstruct" );
     lang_welcomeInstruct  = maxigin_initTranslationKey( "welcomeInstruct" );

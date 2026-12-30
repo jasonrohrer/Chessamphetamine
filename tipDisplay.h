@@ -29,12 +29,15 @@ void tipDisplayInit( void );
 
    A higher priority tip will block other tips from overriding it.
 
-   inVertPosToggle can be 2 to move even farther down */
+   inVertPosToggle can be 2, or 3, etc. to move even farther down
+
+   if inVertPosToggle is > 100, then it allows extra precision, where
+   230 approximates 2.3, 162 approximates 1.62, etc. */
 void tipDisplaySet( int   inMessageKeyA,
                     int   inNumber,
                     int   inMessageKeyB,
                     char  inPriority,
-                    char  inVertPosToggle,
+                    int   inVertPosToggle,
                     char  inShowGoArrow );
 
 /* returns 1 if a message is set and higher than 0 priority.
@@ -82,7 +85,7 @@ static  int            tdStepsSinceSet  =    0;
 static  int            tdFadePoint      =  255;
 
 /* tips can be in two different vertical positions */
-static  char           tdVertPosToggle  =    0;
+static  int           tdVertPosToggle  =    0;
 static  char           tdShowGoArrow    =    0;
 
 static  int            tdNumLines;
@@ -118,8 +121,8 @@ void tipDisplaySet( int   inMessageKeyA,
                     int   inNumber,
                     int   inMessageKeyB,
                     char  inPriority,
-                    char  inVertPosToggle,
-                    char inShowGoArrow ) {
+                    int   inVertPosToggle,
+                    char  inShowGoArrow ) {
 
     if( tdFade >= 255
         &&
@@ -317,7 +320,13 @@ void tipDisplayDraw( int  inCenterX,
     
     if( tdFade > 0 ) {
 
-        inCenterY += tdVertPosToggle * 29;
+        int  yOffset  =  tdVertPosToggle * 29;
+
+        if( tdVertPosToggle > 100 ) {
+            yOffset /= 100;
+            }
+
+        inCenterY += yOffset;
 
         colorsApply( COLOR_GAS_PLASMA_TEXT );
 

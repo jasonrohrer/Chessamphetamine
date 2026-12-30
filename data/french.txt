@@ -56,7 +56,10 @@ defaults       "Par défaut"
 
 
 
-drawInstruct    "Déploie ## ton armée ## ## Paie pour ## déployer les ## pièces de ## réserve. ## Choisis les ## pièces, pas ## les cases."
+drawInstructA   "Déployez ## votre armée ## ## Payez pour ## déployer ## les pièces ## de réserve. ## Choisissez ## les pièces, ## pas les cases."
+
+drawInstructB   "Payez pour ## déployer la ## réserve. ## Choisissez ## les pièces, ## pas les cases. ## ## Prêt? Appuyez ## sur le bouton"
+
 
 swapInstructA   "Choisis deux pièces à échanger."
 swapInstructB   "Ni case vide, ni roi."

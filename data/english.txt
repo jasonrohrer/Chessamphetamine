@@ -112,8 +112,8 @@ winReqB  "or higher ## to win ## the game"
 win      "You won ## ## ##"
 
 
-readyCount     "Ready"
-discardCount   "Spent"
+readyCount     "Draw"
+discardCount   "Discrd"
 
 
 contraband     " "
@@ -145,7 +145,7 @@ deployCost     "Deploy Cost:"
 nextTip         "Next ## Page ## of Deck"
 prevTip         "Previous ## Page ## of Deck"
 deckTip         "Toggle ## Deck View"
-drawTip         "Redraw ## Sideboard"
+drawTip         "Redraw ## Sideboard ## From ## Draw Deck"
 
 rerollTip       "Reroll Shop ## ## Reroll cost ## rises with ## each reroll ## and resets ## every level. ## Starting ## reroll cost ## rises slowly ## with level."
 

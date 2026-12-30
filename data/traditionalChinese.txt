@@ -109,8 +109,9 @@ winReqB  "關或以上 ## 將死即可 ## 通關"
 win      "你贏了 ## ## ##"
 
 
-readyCount     "可抽"
-discardCount   "已用"
+readyCount     "抽牌"
+discardCount   "棄牌"
+
 
 
 contraband     " "
@@ -143,7 +144,8 @@ deployCost     "部署費："
 nextTip         "牌組 ## 下一頁"
 prevTip         "牌組 ## 上一頁"
 deckTip         "切換 ## 牌組檢視"
-drawTip         "重抽 ## 備用棋子"
+drawTip         "從抽牌堆 ## 重抽 ## 備用棋子"
+
 
 rerollTip       "刷新商店 ## ## 刷新費用 ## 越刷越高 ## 每關重置 ## 初始費用 ## 逐關漸增"
 

@@ -41,6 +41,8 @@ void vfdDigitDrawNumber( int  inNumber,
 void vfdDrawRuble( int  inCenterX,
                    int  inCenterY );
 
+void vfdDrawDollar( int  inCenterX,
+                    int  inCenterY );
 
 /* defaults to VFD_BLUE */
 void vfdSetStyle( VFDStyle  inStyle );
@@ -64,6 +66,7 @@ void vfdSetStyle( VFDStyle  inStyle );
 static  int  vfdSegmentSprites[ NUM_STYLES ][ NUM_SEGMENTS ];
 static  int  vfdDimSprite;
 static  int  vfdRubleSprite;
+static  int  vfdDollarSprite;
 static  int  vfdCurrentStyle   =  0;
 
 
@@ -193,7 +196,12 @@ void vfdDigitInit( void ) {
 
     vfdRubleSprite = maxigin_initSprite( "vfdRuble.tga" );
 
+    vfdDollarSprite = maxigin_initSprite( "vfdDollar.tga" );
+
     maxigin_initMakeGlowSprite( vfdRubleSprite,
+                                4,
+                                2 );
+    maxigin_initMakeGlowSprite( vfdDollarSprite,
                                 4,
                                 2 );
     }
@@ -345,6 +353,16 @@ void vfdDrawRuble( int  inCenterX,
     maxigin_drawResetColor();
 
     maxigin_drawSprite( vfdRubleSprite,
+                        inCenterX,
+                        inCenterY );
+    }
+
+
+void vfdDrawDollar( int  inCenterX,
+                    int  inCenterY ) {
+    maxigin_drawResetColor();
+
+    maxigin_drawSprite( vfdDollarSprite,
                         inCenterX,
                         inCenterY );
     }

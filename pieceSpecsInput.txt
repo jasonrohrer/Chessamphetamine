@@ -375,35 +375,35 @@ inEnemyDeck              0
 doubleDiagram            1
 
 
-$rublePawn
+$moneyPawn
 value                    1000
-char                     "rp"
-name                     "rublePawn"
-moveFunction             rublePawnMove
+char                     "mp"
+name                     "moneyPawn"
+moveFunction             moneyPawnMove
 repickMoveAtEnd          0
 effectsFunction          nullEffects
 captureMoney             NON_PAWN_CAPTURE_VALUE
 initFunction             moneyPieceInit
 stepFunction             multiPhaseStep
 drawFunction             multiPhaseDraw
-nameKey                  "rublePawn"
-descriptionKey           "rublePawnDesc"
-sprite                   "rublePawn.tga"
+nameKey                  "moneyPawn"
+descriptionKey           "moneyPawnDesc"
+sprite                   "moneyPawn.tga"
 extraOffsetY             ARRAY_PAIR(  0,   0 )
 extraSprite              ARRAY_PAIR( "", "" )
 specialReturnFunction    noSpecialReturn
 rarity                   uncommon
 price                    8
 deploymentCost           4
-postEffectsFunction      oneRubleEffects
+postEffectsFunction      oneMoneyEffects
 inEnemyDeck              0
 doubleDiagram            1
 
 
-$rubleQueen
+$moneyQueen
 value                    10000
-char                     "rq"
-name                     "rubleQueen"
+char                     "mq"
+name                     "moneyQueen"
 moveFunction             queenMove
 repickMoveAtEnd          0
 effectsFunction          nullEffects
@@ -411,8 +411,8 @@ captureMoney             NON_PAWN_CAPTURE_VALUE
 initFunction             moneyPieceInit
 stepFunction             multiPhaseStep
 drawFunction             multiPhaseDraw
-nameKey                  "rubleQueen"
-descriptionKey           "rubleQueenDesc"
+nameKey                  "moneyQueen"
+descriptionKey           "moneyQueenDesc"
 sprite                   "queen.tga"
 extraOffsetY             ARRAY_PAIR( -12, -12 )
 extraSprite              ARRAY_PAIR( "queenGem.tga", "queenGem.tga" )
@@ -420,6 +420,6 @@ specialReturnFunction    noSpecialReturn
 rarity                   contraband
 price                    0
 deploymentCost           9
-postEffectsFunction      oneRubleEffects
+postEffectsFunction      oneMoneyEffects
 inEnemyDeck              0
 doubleDiagram            1

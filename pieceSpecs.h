@@ -18,8 +18,8 @@
     V( C,  12,  laserBishop,    4000                    ) \
     V( C,  13,  laserQueen,     11000                   ) \
     V( C,  14,  doublingQueen,  10000                   ) \
-    V( C,  15,  rublePawn,      1000                    ) \
-    V( C,  16,  rubleQueen,     10000                   ) \
+    V( C,  15,  moneyPawn,      1000                    ) \
+    V( C,  16,  moneyQueen,     10000                   ) \
 
 
 #define PIECE_SYMB_LIST( C, V ) \
@@ -38,8 +38,8 @@
     V( C,  12,  laserBishop,    "lb"                    ) \
     V( C,  13,  laserQueen,     "lq"                    ) \
     V( C,  14,  doublingQueen,  "dq"                    ) \
-    V( C,  15,  rublePawn,      "rp"                    ) \
-    V( C,  16,  rubleQueen,     "rq"                    ) \
+    V( C,  15,  moneyPawn,      "mp"                    ) \
+    V( C,  16,  moneyQueen,     "mq"                    ) \
 
 
 #define PIECE_NAME_LIST( C, V ) \
@@ -58,8 +58,8 @@
     V( C,  12,  laserBishop,    "laserBishop"           ) \
     V( C,  13,  laserQueen,     "laserQueen"            ) \
     V( C,  14,  doublingQueen,  "doublingQueen"         ) \
-    V( C,  15,  rublePawn,      "rublePawn"             ) \
-    V( C,  16,  rubleQueen,     "rubleQueen"            ) \
+    V( C,  15,  moneyPawn,      "moneyPawn"             ) \
+    V( C,  16,  moneyQueen,     "moneyQueen"            ) \
 
 
 #define MOVE_FUNCTION_LIST( C, V ) \
@@ -78,8 +78,8 @@
     V( C,  12,  laserBishop,    laserBishopMove         ) \
     V( C,  13,  laserQueen,     laserQueenMove          ) \
     V( C,  14,  doublingQueen,  queenMove               ) \
-    V( C,  15,  rublePawn,      rublePawnMove           ) \
-    V( C,  16,  rubleQueen,     queenMove               ) \
+    V( C,  15,  moneyPawn,      moneyPawnMove           ) \
+    V( C,  16,  moneyQueen,     queenMove               ) \
 
 
 #define REPICK_MOVE_AT_END_LIST( C, V ) \
@@ -98,8 +98,8 @@
     V( C,  12,  laserBishop,    0                       ) \
     V( C,  13,  laserQueen,     0                       ) \
     V( C,  14,  doublingQueen,  0                       ) \
-    V( C,  15,  rublePawn,      0                       ) \
-    V( C,  16,  rubleQueen,     0                       ) \
+    V( C,  15,  moneyPawn,      0                       ) \
+    V( C,  16,  moneyQueen,     0                       ) \
 
 
 #define EFFECTS_FUNCTION_LIST( C, V ) \
@@ -118,8 +118,8 @@
     V( C,  12,  laserBishop,    nullEffects             ) \
     V( C,  13,  laserQueen,     nullEffects             ) \
     V( C,  14,  doublingQueen,  doublingQueenEffects    ) \
-    V( C,  15,  rublePawn,      nullEffects             ) \
-    V( C,  16,  rubleQueen,     nullEffects             ) \
+    V( C,  15,  moneyPawn,      nullEffects             ) \
+    V( C,  16,  moneyQueen,     nullEffects             ) \
 
 
 #define PIECE_CAPTURE_MONEY_LIST( C, V ) \
@@ -138,8 +138,8 @@
     V( C,  12,  laserBishop,    NON_PAWN_CAPTURE_VALUE  ) \
     V( C,  13,  laserQueen,     NON_PAWN_CAPTURE_VALUE  ) \
     V( C,  14,  doublingQueen,  NON_PAWN_CAPTURE_VALUE  ) \
-    V( C,  15,  rublePawn,      NON_PAWN_CAPTURE_VALUE  ) \
-    V( C,  16,  rubleQueen,     NON_PAWN_CAPTURE_VALUE  ) \
+    V( C,  15,  moneyPawn,      NON_PAWN_CAPTURE_VALUE  ) \
+    V( C,  16,  moneyQueen,     NON_PAWN_CAPTURE_VALUE  ) \
 
 
 #define INIT_FUNCTION_LIST( C, V ) \
@@ -158,8 +158,8 @@
     V( C,  12,  laserBishop,    laserPieceInit          ) \
     V( C,  13,  laserQueen,     laserPieceInit          ) \
     V( C,  14,  doublingQueen,  defaultPieceInit        ) \
-    V( C,  15,  rublePawn,      moneyPieceInit          ) \
-    V( C,  16,  rubleQueen,     moneyPieceInit          ) \
+    V( C,  15,  moneyPawn,      moneyPieceInit          ) \
+    V( C,  16,  moneyQueen,     moneyPieceInit          ) \
 
 
 #define STEP_FUNCTION_LIST( C, V ) \
@@ -178,8 +178,8 @@
     V( C,  12,  laserBishop,    multiPhaseStep          ) \
     V( C,  13,  laserQueen,     multiPhaseStep          ) \
     V( C,  14,  doublingQueen,  defaultPieceStep        ) \
-    V( C,  15,  rublePawn,      multiPhaseStep          ) \
-    V( C,  16,  rubleQueen,     multiPhaseStep          ) \
+    V( C,  15,  moneyPawn,      multiPhaseStep          ) \
+    V( C,  16,  moneyQueen,     multiPhaseStep          ) \
 
 
 #define DRAW_FUNCTION_LIST( C, V ) \
@@ -198,8 +198,8 @@
     V( C,  12,  laserBishop,    multiPhaseDraw          ) \
     V( C,  13,  laserQueen,     multiPhaseDraw          ) \
     V( C,  14,  doublingQueen,  defaultPieceDraw        ) \
-    V( C,  15,  rublePawn,      multiPhaseDraw          ) \
-    V( C,  16,  rubleQueen,     multiPhaseDraw          ) \
+    V( C,  15,  moneyPawn,      multiPhaseDraw          ) \
+    V( C,  16,  moneyQueen,     multiPhaseDraw          ) \
 
 
 #define PIECE_NAME_KEY_STRING_LIST( C, V ) \
@@ -218,8 +218,8 @@
     V( C,  12,  laserBishop,    "laserBishop"           ) \
     V( C,  13,  laserQueen,     "laserQueen"            ) \
     V( C,  14,  doublingQueen,  "doublingQueen"         ) \
-    V( C,  15,  rublePawn,      "rublePawn"             ) \
-    V( C,  16,  rubleQueen,     "rubleQueen"            ) \
+    V( C,  15,  moneyPawn,      "moneyPawn"             ) \
+    V( C,  16,  moneyQueen,     "moneyQueen"            ) \
 
 
 #define PIECE_DESCRIPTION_KEY_STRING_LIST( C, V ) \
@@ -238,8 +238,8 @@
     V( C,  12,  laserBishop,    "laserBishopDesc"       ) \
     V( C,  13,  laserQueen,     "laserQueenDesc"        ) \
     V( C,  14,  doublingQueen,  "doublingQueenDesc"     ) \
-    V( C,  15,  rublePawn,      "rublePawnDesc"         ) \
-    V( C,  16,  rubleQueen,     "rubleQueenDesc"        ) \
+    V( C,  15,  moneyPawn,      "moneyPawnDesc"         ) \
+    V( C,  16,  moneyQueen,     "moneyQueenDesc"        ) \
 
 
 #define PIECE_SPRITE_FILE_LIST( C, V ) \
@@ -258,8 +258,8 @@
     V( C,  12,  laserBishop,    "bishop.tga"            ) \
     V( C,  13,  laserQueen,     "queen.tga"             ) \
     V( C,  14,  doublingQueen,  "doublingQueen.tga"     ) \
-    V( C,  15,  rublePawn,      "rublePawn.tga"         ) \
-    V( C,  16,  rubleQueen,     "queen.tga"             ) \
+    V( C,  15,  moneyPawn,      "moneyPawn.tga"         ) \
+    V( C,  16,  moneyQueen,     "queen.tga"             ) \
 
 
 #define PIECE_EXTRA_OFFSET_Y_LIST( C, V ) \
@@ -278,8 +278,8 @@
     V( C,  12,  laserBishop,    ARRAY_PAIR(  0,   0 )   ) \
     V( C,  13,  laserQueen,     ARRAY_PAIR(  6,   6 )   ) \
     V( C,  14,  doublingQueen,  ARRAY_PAIR(  0,   0 )   ) \
-    V( C,  15,  rublePawn,      ARRAY_PAIR(  0,   0 )   ) \
-    V( C,  16,  rubleQueen,     ARRAY_PAIR( -12, -12 )  ) \
+    V( C,  15,  moneyPawn,      ARRAY_PAIR(  0,   0 )   ) \
+    V( C,  16,  moneyQueen,     ARRAY_PAIR( -12, -12 )  ) \
 
 
 #define PIECE_EXTRA_SPRITE_LIST( C, V ) \
@@ -298,8 +298,8 @@
     V( C,  12,  laserBishop,    ARRAY_PAIR( "bishopLasers.tga", "bishopLasers.tga" ) ) \
     V( C,  13,  laserQueen,     ARRAY_PAIR( "queenLasers.tga", "queenLasers.tga" ) ) \
     V( C,  14,  doublingQueen,  ARRAY_PAIR( "", "" )    ) \
-    V( C,  15,  rublePawn,      ARRAY_PAIR( "", "" )    ) \
-    V( C,  16,  rubleQueen,     ARRAY_PAIR( "queenGem.tga", "queenGem.tga" ) ) \
+    V( C,  15,  moneyPawn,      ARRAY_PAIR( "", "" )    ) \
+    V( C,  16,  moneyQueen,     ARRAY_PAIR( "queenGem.tga", "queenGem.tga" ) ) \
 
 
 #define SPECIAL_RETURN_FUNCTION_LIST( C, V ) \
@@ -318,8 +318,8 @@
     V( C,  12,  laserBishop,    noSpecialReturn         ) \
     V( C,  13,  laserQueen,     noSpecialReturn         ) \
     V( C,  14,  doublingQueen,  noSpecialReturn         ) \
-    V( C,  15,  rublePawn,      noSpecialReturn         ) \
-    V( C,  16,  rubleQueen,     noSpecialReturn         ) \
+    V( C,  15,  moneyPawn,      noSpecialReturn         ) \
+    V( C,  16,  moneyQueen,     noSpecialReturn         ) \
 
 
 #define PIECE_RARITY_LIST( C, V ) \
@@ -338,8 +338,8 @@
     V( C,  12,  laserBishop,    legendary               ) \
     V( C,  13,  laserQueen,     contraband              ) \
     V( C,  14,  doublingQueen,  contraband              ) \
-    V( C,  15,  rublePawn,      uncommon                ) \
-    V( C,  16,  rubleQueen,     contraband              ) \
+    V( C,  15,  moneyPawn,      uncommon                ) \
+    V( C,  16,  moneyQueen,     contraband              ) \
 
 
 #define SHOP_PRICE_LIST( C, V ) \
@@ -358,8 +358,8 @@
     V( C,  12,  laserBishop,    20                      ) \
     V( C,  13,  laserQueen,     0                       ) \
     V( C,  14,  doublingQueen,  0                       ) \
-    V( C,  15,  rublePawn,      8                       ) \
-    V( C,  16,  rubleQueen,     0                       ) \
+    V( C,  15,  moneyPawn,      8                       ) \
+    V( C,  16,  moneyQueen,     0                       ) \
 
 
 #define PIECE_DEPLOYMENT_COST_LIST( C, V ) \
@@ -378,8 +378,8 @@
     V( C,  12,  laserBishop,    6                       ) \
     V( C,  13,  laserQueen,     12                      ) \
     V( C,  14,  doublingQueen,  9                       ) \
-    V( C,  15,  rublePawn,      4                       ) \
-    V( C,  16,  rubleQueen,     9                       ) \
+    V( C,  15,  moneyPawn,      4                       ) \
+    V( C,  16,  moneyQueen,     9                       ) \
 
 
 #define POST_EFFECTS_FUNCTION_LIST( C, V ) \
@@ -398,8 +398,8 @@
     V( C,  12,  laserBishop,    nullPostEffects         ) \
     V( C,  13,  laserQueen,     nullPostEffects         ) \
     V( C,  14,  doublingQueen,  nullPostEffects         ) \
-    V( C,  15,  rublePawn,      oneRubleEffects         ) \
-    V( C,  16,  rubleQueen,     oneRubleEffects         ) \
+    V( C,  15,  moneyPawn,      oneMoneyEffects         ) \
+    V( C,  16,  moneyQueen,     oneMoneyEffects         ) \
 
 
 #define ENEMY_DECK_FLAG_LIST( C, V ) \
@@ -418,8 +418,8 @@
     V( C,  12,  laserBishop,    2                       ) \
     V( C,  13,  laserQueen,     0                       ) \
     V( C,  14,  doublingQueen,  0                       ) \
-    V( C,  15,  rublePawn,      0                       ) \
-    V( C,  16,  rubleQueen,     0                       ) \
+    V( C,  15,  moneyPawn,      0                       ) \
+    V( C,  16,  moneyQueen,     0                       ) \
 
 
 #define DOUBLE_DIAGRAM_LIST( C, V ) \
@@ -438,8 +438,8 @@
     V( C,  12,  laserBishop,    1                       ) \
     V( C,  13,  laserQueen,     1                       ) \
     V( C,  14,  doublingQueen,  1                       ) \
-    V( C,  15,  rublePawn,      1                       ) \
-    V( C,  16,  rubleQueen,     1                       ) \
+    V( C,  15,  moneyPawn,      1                       ) \
+    V( C,  16,  moneyQueen,     1                       ) \
 
 
 #endif

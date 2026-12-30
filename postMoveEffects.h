@@ -69,7 +69,7 @@ static void nullPostEffects( BoardState       *inState,
 
 
 
-static void oneRubleEffects( BoardState       *inState,
+static void oneMoneyEffects( BoardState       *inState,
                              Move             *inMove,
                              BoardState       *inNewState,
                              PostMoveEffects  *inEffects ) {

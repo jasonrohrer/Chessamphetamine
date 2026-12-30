@@ -156,9 +156,9 @@ rerollTip       "Relancer ## la boutique ## ## Chaque ## relance ## coûte plus.
 fourthRowTip    "Activer/ ## désactiver ## la quatrième rangée"
 speedTip        "Régler ## la vitesse ## du match"
 
-moneyTipA        "Vous avez"
-moneyTipB        "Rouble"
-moneyTipBs       "Roubles"
+
+moneyTip         "L'argent sert ## à déployer ## vos pièces ## en match et ## à acheter ## de nouvelles ## pièces pour ## votre deck ## entre deux ## matchs."
+
 
 drawsTipA        "Il vous ## reste"
 drawsTipB        "Retirage"
@@ -255,9 +255,9 @@ doublingQueen      "Dame doubleuse"
 doublingQueenDesc "^Spécial:^ Double les capacités ^spéciales^ sur les cases à portée en ligne droite ou diagonale"
 
 
-rublePawn      "Pion à roubles"
-rublePawnDesc  "^Spécial:^ Rapporte 1 rouble après s'être déplacé"
+moneyPawn      "Pion à dollars"
+moneyPawnDesc  "^Spécial:^ Rapporte 1 $ après s'être déplacé"
 
+moneyQueen      "Dame à dollars"
+moneyQueenDesc  "^Spécial:^ Rapporte 1 $ après s'être déplacée"
 
-rubleQueen      "Dame à roubles"
-rubleQueenDesc  "^Spécial:^ Rapporte 1 rouble après s'être déplacé"

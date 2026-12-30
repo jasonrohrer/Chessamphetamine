@@ -332,8 +332,8 @@ void moneyDraw( int  inPosX,
         }
 
 
-    vfdDrawRuble( inPosX + 17,
-                  inPosY - 5 );
+    vfdDrawDollar( inPosX + 16,
+                   inPosY - 5 );
 
     vfdSetStyle( VFD_GREEN );
     

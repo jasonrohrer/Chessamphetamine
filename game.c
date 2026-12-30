@@ -153,9 +153,7 @@ static  int            lang_swapInstructA;
 static  int            lang_swapInstructB;
 static  int            lang_nextPieceInstruct;
 static  int            lang_battleInstruct;
-static  int            lang_moneyTipA;
-static  int            lang_moneyTipB;
-static  int            lang_moneyTipBs;
+static  int            lang_moneyTip;
 static  int            lang_drawsTipA;
 static  int            lang_drawsTipB;
 static  int            lang_drawsTipBs;
@@ -3624,24 +3622,13 @@ void maxiginGame_step( char  inFinalStep  ) {
     if( maxigin_isPointerInsideSprite( moneyWindowSprite,
                                        moneyWindowX,
                                        moneyWindowY ) ) {
-        int  total  =  moneyGetTotal();
 
-        if( total == 1 ) {
-            tipDisplaySet( lang_moneyTipA,
-                           total,
-                           lang_moneyTipB,
-                           1,
-                           0,
-                           0 );
-            }
-        else {
-            tipDisplaySet( lang_moneyTipA,
-                           total,
-                           lang_moneyTipBs,
-                           1,
-                           0,
-                           0 );
-            }
+        tipDisplaySet( lang_moneyTip,
+                       -1,
+                       -1,
+                       1,
+                       2,
+                       0 );
         }
     else if( sideBoardShowing
              &&
@@ -4796,9 +4783,7 @@ void maxiginGame_init( void ) {
     lang_nextPieceInstruct
         = maxigin_initTranslationKey( "nextPieceInstruct" );
 
-    lang_moneyTipA  = maxigin_initTranslationKey( "moneyTipA" );
-    lang_moneyTipB  = maxigin_initTranslationKey( "moneyTipB" );
-    lang_moneyTipBs = maxigin_initTranslationKey( "moneyTipBs" );
+    lang_moneyTip   = maxigin_initTranslationKey( "moneyTip" );
     lang_drawsTipA  = maxigin_initTranslationKey( "drawsTipA" );
     lang_drawsTipB  = maxigin_initTranslationKey( "drawsTipB" );
     lang_drawsTipBs = maxigin_initTranslationKey( "drawsTipBs" );

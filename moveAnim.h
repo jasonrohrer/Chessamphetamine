@@ -1241,13 +1241,13 @@ static void getCaptureMidState( BoardState  *inState,
         outMidState->grid[ inMove->endPos  [0] ]
                          [ inMove->endPos  [1] ] = movingC | laserQueen;
         }
-    else if( ( movingP & CHESS_TYPE_MASK ) == rublePawn
+    else if( ( movingP & CHESS_TYPE_MASK ) == moneyPawn
              &&
              ( inMove->endPos[ 0 ] == 0
                ||
                inMove->endPos[ 0 ] == BH - 1 ) ) {
 
-        /* ruble pawn moving into last row */
+        /* money pawn moving into last row */
 
         ChessPiece  movingC  =  movingP & CHESS_COLOR_MASK;
 
@@ -1263,7 +1263,7 @@ static void getCaptureMidState( BoardState  *inState,
         
         /* promote to queen now */
         outMidState->grid[ inMove->endPos  [0] ]
-                         [ inMove->endPos  [1] ] = movingC | rubleQueen;
+                         [ inMove->endPos  [1] ] = movingC | moneyQueen;
         }
     else {
         /* all other special pieces work the same as laser rook for now

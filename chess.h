@@ -37,8 +37,8 @@ enum{
     laserBishop,
     laserQueen,
     doublingQueen,
-    rublePawn,
-    rubleQueen,
+    moneyPawn,
+    moneyQueen,
     NUM_CHESS_PIECES };
 
 
@@ -2146,8 +2146,8 @@ static int doublingPawnMove( BoardState     *inState,
 
 
 
-/* same as pawn move, but promotes to ruble queen */
-static int rublePawnMove( BoardState     *inState,
+/* same as pawn move, but promotes to money queen */
+static int moneyPawnMove( BoardState     *inState,
                              unsigned char   inPieceColor,
                              int             inPieceRow,
                              int             inPieceCol,
@@ -2190,13 +2190,13 @@ static int rublePawnMove( BoardState     *inState,
                 ==
                 queen ) {
 
-                /* ruble pawn promotes to doubling queen */
+                /* money pawn promotes to money queen */
                 ChessPiece  pC  =
                     s->grid[ outDestRows[i] ][ outDestCols[i] ]
                     & CHESS_COLOR_MASK;
 
                 s->grid[ outDestRows[i] ][ outDestCols[i] ] =
-                    rubleQueen | pC;
+                    moneyQueen | pC;
                 }
             }
         }
@@ -2648,7 +2648,7 @@ void chessInit( void ) {
                     ||
                     p == doublingPawn
                     ||
-                    p == rublePawn ) {
+                    p == moneyPawn ) {
                     /* pawns get 300 (3 * SCORE_SCALE) point bonus per square
                        as they advance farther */
                     pieceScores[ p |  CHESS_BLACK ][y][x] -=
@@ -3509,7 +3509,7 @@ static int computePawnDistScoreMod( BoardState  *inState ) {
                     ||
                     pT == laserPawn
                     ||
-                    pT == rublePawn ) {
+                    pT == moneyPawn ) {
 
                     ChessPiece  pC  =
                         pP & CHESS_COLOR_MASK;

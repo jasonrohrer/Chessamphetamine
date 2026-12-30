@@ -155,9 +155,8 @@ rerollTip       "Reroll Shop ## ## Reroll cost ## rises with ## each reroll ## a
 fourthRowTip    "Toggle ## Fourth Row"
 speedTip        "Adjust ## Chess Match ## Speed"
 
-moneyTipA        "You have"
-moneyTipB        "Ruble"
-moneyTipBs       "Rubles"
+moneyTip         "Spend money ## to deploy ## pieces in ## matches ## and buy ## new pieces ## for your deck ## between ## matches."
+
 
 drawsTipA        "You have"
 drawsTipB        "Redraw ## left"
@@ -252,9 +251,9 @@ laserQueenDesc   "^Special:^ Fires lasers in all directions after moving"
 doublingQueen      "Doubling Queen"
 doublingQueenDesc  "^Special:^ Doubles ^special^ abilities on reachable spaces in straight and diag lines"
 
-rublePawn      "Ruble Pawn"
-rublePawnDesc  "^Special:^ Earns 1 ruble after moving"
+moneyPawn      "Money Pawn"
+moneyPawnDesc  "^Special:^ Earns $1 after moving"
 
 
-rubleQueen      "Ruble Queen"
-rubleQueenDesc  "^Special:^ Earns 1 ruble after moving"
+moneyQueen      "Money Queen"
+moneyQueenDesc  "^Special:^ Earns $1 after moving"

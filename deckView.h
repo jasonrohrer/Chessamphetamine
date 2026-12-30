@@ -123,7 +123,7 @@ void deckViewInit(  int  inCenterX,
         deckViewCenterY
         - ( ( DECK_VIEW_ROWS -  1 ) * deckViewCellSizeY ) / 2;
 
-    yPos += 2;
+    yPos -= 10;
     
 
     for( y = 0;
@@ -382,7 +382,7 @@ void deckViewDraw( void ) {
 
     maxigin_drawLangText( instructKey,
                           deckViewCenterX,
-                          deckViewCenterY - 112,
+                          deckViewCenterY + 90,
                           MAXIGIN_CENTER );
     
     maxigin_setLanguageFontIndex( 0 );

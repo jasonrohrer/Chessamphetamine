@@ -745,7 +745,7 @@ void drawPieceInfoPanel( ChessPiece     inPiece,
         
         numberDrawDollarsLeft(
             sideBoardGetExtraDeploymentCost( t ),
-            inCenterX - 10,
+            inCenterX - 6,
             inCenterY + 70 - 28 + upperH + 2 + lowerH + 6 + extraY,
             1 );
 

@@ -511,7 +511,8 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
     int   infoPanelY          =  boardCenterY - 20;
     char  blockTipDisplay     =  0;
     char  spinUnpressedDrawn  =  0;
-
+    int   infoLift            =  0;
+    
     /* do this every draw step so it works during playback */
     if( spinning
         ||
@@ -1140,9 +1141,15 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
     else if( boardSlideUp < boardSlideUpMax ) {
         /* draw regular board (no move log) */
 
+        int  boardLiveCenterY  =  boardCenterY;
+        int  markedXA          =  -1;
+        int  markedYA          =  -1;
+        int  markedXB          =  -1;
+        int  markedYB          =  -1;
+        int  oldMarkedLiftA    =   0;
+        int  oldMarkedLiftB    =   0;
         
-        int  boardLiveCenterY =  boardCenterY;
-
+        
         if( boardSlideUp > 0 ) {
 
             int  boardSlideUpY    =  0;
@@ -1294,14 +1301,14 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
             &&
             successfulSwapCount < 6 ) {
 
-            char        mulitpleTypes  =  0;
+            char        mulitpleTypes  =   0;
             ChessPiece  firstType;
             int         spotX;
             int         spotY;
             int         farLeftX       =  BW;
-            int         farRightX      =  0;
+            int         farRightX      =   0;
             int         farY[ BW ];
-
+            
             for( i = 0;
                  i < BW;
                  i   ++ ) {
@@ -1510,6 +1517,81 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
             
             } 
 
+
+        if( boardMarkersDownCount == 1 ) {
+
+            int   x;
+            int   y;
+            char  found       =  0;
+            int   liftAmount  =  6;
+            
+
+            for( y = 0;
+                 y < BH;
+                 y   ++ ) {
+                
+                for( x = 0;
+                     x < BW;
+                     x   ++ ) {
+                    
+                    if( boardMarkers[ y ][ x ] ) {
+
+                        markedXA = x;
+                        markedYA = y;
+                        oldMarkedLiftA = redrawSmoothLift.grid[ y ][ x ];
+
+                        redrawSmoothLift.grid[ y ][ x ] += liftAmount;
+
+                        if( infoPanelPiece != noPiece
+                            &&
+                            infoCol[ curInfoIndex ] == x
+                            &&
+                            infoRow[ curInfoIndex ] == y ) {
+                            infoLift = liftAmount;
+                            }
+                        
+                        found = 1;
+                        break;
+                        }
+                    }
+                if( found ) {
+                    break;
+                    }
+                }
+
+            if( found ) {
+                if( infoPanelPiece != noPiece
+                    &&
+                    ! infoPanelPieceFromSideboard ) {
+
+                    int  r  =  infoRow[ curInfoIndex ];
+                    int  c  =  infoCol[ curInfoIndex ];
+
+                    if( r != -1
+                        &&
+                        c != -1
+                        &&
+                        ( r != markedYA
+                          ||
+                          c != markedXA ) ) {
+                        
+                        ChessPiece  piece  =  boardState.grid[ r ][ c ];
+
+                        if( ( piece & CHESS_COLOR_MASK ) == CHESS_WHITE ) {
+
+                            markedXB = c;
+                            markedYB = r;
+                            
+                            oldMarkedLiftB = redrawSmoothLift.grid[ r ][ c ];
+
+                            redrawSmoothLift.grid[ r ][ c ] += liftAmount;
+                            infoLift = liftAmount;
+                            }
+                        }
+                    }
+                }
+            }
+        
         
         drawBoardState( &boardState,
                         &boardMove,
@@ -1519,6 +1601,13 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                         boardLiveCenterY,
                         0,
                         &redrawSmoothLift );
+
+        if( markedXA != -1 ) {
+            redrawSmoothLift.grid[ markedYA ][ markedXA ] = oldMarkedLiftA;
+            }
+        if( markedXB != -1 ) {
+            redrawSmoothLift.grid[ markedYB ][ markedXB ] = oldMarkedLiftB;
+            }
             
         }
 
@@ -1814,7 +1903,8 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
                                      boardCenterY,
                                      infoRow[ i ],
                                      infoCol[ i  ],
-                                     infoFade[ i ] );
+                                     infoFade[ i ],
+                                     infoLift );
 
             if( curInfoIndex == i
                 &&
@@ -2992,11 +3082,11 @@ void maxiginGame_step( char  inFinalStep  ) {
             if( ( infoPanelPiece & CHESS_COLOR_MASK ) == CHESS_WHITE ) {
 
                 if( ! boardMarkers[ panRow ][ panCol ] ) {
-                    playBeepDownSound();
+                    playBeepUpSound();
                     boardMarkersDownCount ++;
                     }
                 else {
-                    playBeepUpSound();
+                    playBeepDownSound();
                     boardMarkersDownCount --;
                     }
                 

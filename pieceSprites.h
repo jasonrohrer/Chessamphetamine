@@ -173,12 +173,13 @@ void drawPieceHighlight( ChessPiece     inPiece,
 
 
 
-void drawBoardPieceHighlight( BoardState    *inState,
-                              int            inBoardCenterX,
-                              int            inBoardCenterY,
-                              int            inPieceRow,
-                              int            inPieceCol,
-                              unsigned char  inFade );
+void drawBoardPieceHighlight( BoardState     *inState,
+                              int             inBoardCenterX,
+                              int             inBoardCenterY,
+                              int             inPieceRow,
+                              int             inPieceCol,
+                              unsigned char   inFade,
+                              int             inLift );
 
 
 
@@ -1235,12 +1236,13 @@ void drawPieceHighlight( ChessPiece     inPiece,
 
 
 
-void drawBoardPieceHighlight( BoardState    *inState,
-                              int            inBoardCenterX,
-                              int            inBoardCenterY,
-                              int            inPieceRow,
-                              int            inPieceCol,
-                              unsigned char  inFade ) {
+void drawBoardPieceHighlight( BoardState     *inState,
+                              int             inBoardCenterX,
+                              int             inBoardCenterY,
+                              int             inPieceRow,
+                              int             inPieceCol,
+                              unsigned char   inFade,
+                              int             inLift ) {
 
     int  pX;
     int  pY;
@@ -1254,7 +1256,7 @@ void drawBoardPieceHighlight( BoardState    *inState,
 
     drawPieceHighlight( inState->grid[ inPieceRow ][ inPieceCol ],
                         pX,
-                        pY,
+                        pY - inLift,
                         inFade );
     }
 

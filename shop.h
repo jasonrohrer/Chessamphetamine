@@ -794,6 +794,8 @@ void shopDraw( int  inLiftAmount ) {
         int  buttonY;
         int  rerollCost  =  costGet( shopRerollCost );
         int  shakeX      =  0;
+        int  coinY       =  17;
+        
 
         buttonGetPos( rerollButton,
                       &buttonX,
@@ -807,7 +809,7 @@ void shopDraw( int  inLiftAmount ) {
             }
 
         moneyDrawCoin( shopCenterX,
-                       buttonY + 11 + 8,
+                       buttonY + coinY + 8,
                        64 );
 
 
@@ -829,7 +831,7 @@ void shopDraw( int  inLiftAmount ) {
 
         numberDrawCenter( rerollCost,
                           shopCenterX + shakeX,
-                          buttonY + 11,
+                          buttonY + coinY,
                           1 );
         }
     

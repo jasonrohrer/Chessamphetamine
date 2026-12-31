@@ -17,6 +17,7 @@
 
 typedef enum{ VFD_BLUE,
               VFD_GREEN,
+              VFD_ORANGE,
               VFD_NUM_STYLES } VFDStyle;
 
 
@@ -61,9 +62,8 @@ void vfdSetStyle( VFDStyle  inStyle );
 
 
 #define  NUM_SEGMENTS  7
-#define  NUM_STYLES    2
 
-static  int  vfdSegmentSprites[ NUM_STYLES ][ NUM_SEGMENTS ];
+static  int  vfdSegmentSprites[ VFD_NUM_STYLES ][ NUM_SEGMENTS ];
 static  int  vfdDimSprite;
 static  int  vfdRubleSprite;
 static  int  vfdDollarSprite;
@@ -71,8 +71,9 @@ static  int  vfdCurrentStyle   =  0;
 
 
 
-static  const char  *vfdBankSuffix[ NUM_STYLES ]  =  { ".tga",
-                                                       "g.tga" };
+static  const char  *vfdBankSuffix[ VFD_NUM_STYLES ]  =  { ".tga",
+                                                           "g.tga",
+                                                           "o.tga" };
 
 
 /* x, then y, from center */
@@ -127,7 +128,7 @@ void vfdDigitInit( void ) {
     vfdDimSprite = maxigin_initSprite( "vfdDim.tga" );
 
     for( b = 0;
-         b < NUM_STYLES;
+         b < VFD_NUM_STYLES;
          b   ++ ) {
 
         for( i = 0;

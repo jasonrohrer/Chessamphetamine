@@ -724,7 +724,7 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
         int  digitPosX  =  drawButtonPosX + 27;
         int  digitPosY  =  drawButtonPosY - 2;
 
-        vfdSetStyle( VFD_BLUE );
+        vfdSetStyle( VFD_ORANGE );
 
         if( unlocksGetLastChanceBonusRedraw()
             &&

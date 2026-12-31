@@ -76,8 +76,8 @@ void buttonGetPos( int   inButtonHandle,
 
 
 /* same function as inVertPosToggle in tipDisplaySet */
-void buttonSetVertTipPos( int   inButtonHandle,
-                          char  inVertPosToggle );
+void buttonSetVertTipPos( int  inButtonHandle,
+                          int  inVertPosToggle );
 
 
 
@@ -120,7 +120,7 @@ typedef struct Button {
 
         char  hintInTopLayer;
 
-        char  vertTipPos;
+        int   vertTipPos;
         
     } Button;
 
@@ -463,8 +463,8 @@ char buttonIsStuck( int  inButtonHandle ) {
 
 
 
-void buttonSetVertTipPos( int   inButtonHandle,
-                          char  inVertPosToggle ) {
+void buttonSetVertTipPos( int  inButtonHandle,
+                          int  inVertPosToggle ) {
     Button  *b;
 
     if( inButtonHandle == -1 ) {

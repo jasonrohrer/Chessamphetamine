@@ -4661,6 +4661,8 @@ void maxiginGame_init( void ) {
                              maxigin_initTranslationKey( "drawTip" ),
                              1 );
 
+    buttonSetVertTipPos( drawButton,
+                         2 );
     
     deckButtonHoverSprite = maxigin_initSprite( "deckButtonHover.tga" );
 

@@ -616,8 +616,8 @@ void shopDraw( int  inLiftAmount ) {
 
     numbersToggleBorder( 0 );
     
-    numberDrawRublesRight( moneyGetNextLevelAllowance(),
-                           shopCenterX + nextX  + 22,
+    numberDrawDollarsLeft( moneyGetNextLevelAllowance(),
+                           shopCenterX + nextX  + 12,
                            shopLiveY + nextY,
                            0 );
 

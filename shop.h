@@ -453,6 +453,7 @@ void shopInit( int  inPointerActionHandle,
                                1,
                                shopPointerActionHandle,
                                inDynamicRerollButtonHandle,
+                               18,
                                2,
                                maxigin_initTranslationKey( "rerollTip" ),
                                0 );

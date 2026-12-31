@@ -30,10 +30,6 @@ void buttonGlobalInit( int  inButtonHoveSound );
                           
    inActionHandle         is a registered action that should trigger the button,
                           or -1
-
-   inHintPos              0 for center, -1 for left, 1 for right
-                          (Can also use -2 or 2, etc., to push farther
-                           left or right.)
    
    inHintInTopLayer       1 to use maxigin_drawAddButtonHint
                           0 to use maxigin_drawButtonHintSprite directly
@@ -46,7 +42,8 @@ int buttonInit( int   inBaseSprite,
                 char  inSticky,
                 int   inPointerActionHandle,
                 int   inActionHandle,
-                char  inHintPos,
+                int   inHintPosX,
+                int   inHintPosY,
                 int   inTipKey,
                 char  inHintInTopLayer );
 
@@ -116,7 +113,8 @@ typedef struct Button {
         char  pressed;
         char  hover;
 
-        char  hintPos;
+        int   hintPosX;
+        int   hintPosY;
 
         int   tipKey;
 
@@ -151,7 +149,8 @@ int buttonInit( int   inBaseSprite,
                 char  inSticky,
                 int   inPointerActionHandle,
                 int   inActionHandle,
-                char  inHintPos,
+                int   inHintPosX,
+                int   inHintPosY,
                 int   inTipKey,
                 char  inHintInTopLayer ) {
 
@@ -176,7 +175,8 @@ int buttonInit( int   inBaseSprite,
     b->sticky              = inSticky;
     b->pointerActionHandle = inPointerActionHandle;
     b->actionHandle        = inActionHandle;
-    b->hintPos             = inHintPos;
+    b->hintPosX            = inHintPosX;
+    b->hintPosY            = inHintPosY;
     b->tipKey              = inTipKey;
     b->hintInTopLayer      = inHintInTopLayer;
     
@@ -276,28 +276,22 @@ void buttonDraw( int  inButtonHandle ) {
             
             int  spriteW;
             int  spriteH;
-            int  yOffset  = 0;
             
             maxigin_getSpriteDimensions( s,
                                          &spriteW,
                                          &spriteH );
 
-            if( b->hintPos == 0 ) {
-                /* move center hint down a bit */
-                yOffset = 7;
-                }
-
             if( b->hintInTopLayer ) {
                 maxigin_drawAddButtonHint(
                     b->actionHandle,
-                    b->centerX + b->hintPos * ( spriteW / 2  - 3 ),
-                    b->centerY + spriteH / 2 - 9 + yOffset );
+                    b->centerX + b->hintPosX,
+                    b->centerY + b->hintPosY );
                 }
             else {
                 maxigin_drawButtonHintSprite(
                     b->actionHandle,
-                    b->centerX + b->hintPos * ( spriteW / 2  - 3 ),
-                    b->centerY + spriteH / 2 - 9 + yOffset );
+                    b->centerX + b->hintPosX,
+                    b->centerY + b->hintPosY );
                 }
             }
         }

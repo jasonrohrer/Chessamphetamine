@@ -4656,7 +4656,8 @@ void maxiginGame_init( void ) {
                              1,
                              MOUSE_CLICK,
                              DRAW,
-                             1,
+                             17,
+                             6,
                              maxigin_initTranslationKey( "drawTip" ),
                              1 );
 
@@ -4676,6 +4677,7 @@ void maxiginGame_init( void ) {
                              MOUSE_CLICK,
                              DECK,
                              0,
+                             10,
                              maxigin_initTranslationKey( "deckTip" ),
                              1 );
 
@@ -4707,7 +4709,8 @@ void maxiginGame_init( void ) {
                                   0,
                                   MOUSE_CLICK,
                                   SHOP_LOCK,
-                                  2,
+                                  10,
+                                  0,
                                   maxigin_initTranslationKey( "fourthRowTip" ),
                                   1 );
     

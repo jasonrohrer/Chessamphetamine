@@ -171,7 +171,8 @@ void deckViewInit(  int  inCenterX,
                              0,
                              inPointerActionHandle,
                              inNextButtonActionHandle,
-                             -2,
+                             -10,
+                             0,
                              maxigin_initTranslationKey( "nextTip" ),
                              0 );
 
@@ -191,7 +192,8 @@ void deckViewInit(  int  inCenterX,
                              0,
                              inPointerActionHandle,
                              inPrevButtonActionHandle,
-                             2,
+                             10,
+                             0,
                              maxigin_initTranslationKey( "prevTip" ),
                              0 );
 

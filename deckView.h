@@ -81,7 +81,7 @@ static  int            deckViewSlotPosY     [ DECK_VIEW_VIS_SLOTS ];
 static  unsigned char  deckViewHighlightFade[ DECK_VIEW_VIS_SLOTS ];
 
 static  int            deckViewCellSizeX      =  BOARD_SQUARE_SIZE;
-static  int            deckViewCellSizeY      =  2 * BOARD_SQUARE_SIZE;
+static  int            deckViewCellSizeY      =  20 * BOARD_SQUARE_SIZE / 11;
 static  int            deckViewPageNumber     =   0;
 
 static  int            nextButton             =  -1;
@@ -122,8 +122,6 @@ void deckViewInit(  int  inCenterX,
     yPos  =
         deckViewCenterY
         - ( ( DECK_VIEW_ROWS -  1 ) * deckViewCellSizeY ) / 2;
-
-    yPos -= 10;
     
 
     for( y = 0;

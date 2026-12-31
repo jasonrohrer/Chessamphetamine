@@ -61,8 +61,8 @@ drawInstructA   "Deploy ## your army ## ## Pay to ## deploy ## sideboard ## piec
 drawInstructB   "Pay to deploy ## sideboard ## pieces ## ## Choose pieces, ## not squares ## ## Press button ## when done"
 
 
-swapInstructA   "Pick two pieces to swap."
-swapInstructB   "Can't pick empty squares or the king."
+swapInstructA   "Pick two pieces to swap positions."
+swapInstructB   "Can't swap into empty squares."
 
 nextPieceInstruct "Next piece must go here"
 

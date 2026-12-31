@@ -2989,9 +2989,7 @@ void maxiginGame_step( char  inFinalStep  ) {
             &&
             panCol != -1 ) {
 
-            if( ( infoPanelPiece & CHESS_COLOR_MASK ) == CHESS_WHITE
-                &&
-                ( infoPanelPiece & CHESS_TYPE_MASK  ) != king ) {
+            if( ( infoPanelPiece & CHESS_COLOR_MASK ) == CHESS_WHITE ) {
 
                 if( ! boardMarkers[ panRow ][ panCol ] ) {
                     playBeepDownSound();

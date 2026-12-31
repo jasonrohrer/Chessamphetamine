@@ -147,7 +147,8 @@ deployCost     "部署費："
 nextTip         "牌組 ## 下一頁"
 prevTip         "牌組 ## 上一頁"
 deckTip         "切換 ## 牌組檢視"
-drawTip         "從抽牌堆 ## 重抽 ## 備用棋子"
+drawTip         "重抽 ## 備用棋子 ## ## 將棋子放 ## 回抽牌堆 ## 底再從堆 ## 頂抽出新 ## 的棋子。"
+
 
 
 rerollTip       "刷新商店 ## ## 每次刷新 ## 費用增加 ## 每關開始 ## 重設費用"
@@ -161,9 +162,9 @@ moneyTip         "花錢可以 ## 在對局中 ## 部署棋子 ## 或在兩局 #
 
 
 drawsTipA        "你還有"
-drawsTipB        "次重抽 ## 機會"
-drawsTipBs       "次重抽 ## 機會"
-drawsBonusTipB   "次額外 ## 重抽機會"
+drawsTipB        "次重抽 ## 備用棋子 ## 的機會"
+drawsTipBs       "次重抽 ## 備用棋子 ## 的機會"
+drawsBonusTipB   "次額外 ## 重抽備用 ## 棋子機會"
 
 readyTipA        "抽牌堆 ## 內有"
 readyTipB        "枚棋子。## 抽空時重 ## 新洗牌"

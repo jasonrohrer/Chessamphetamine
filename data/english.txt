@@ -148,7 +148,7 @@ deployCost     "Deploy Cost:"
 nextTip         "Next ## Page ## of Deck"
 prevTip         "Previous ## Page ## of Deck"
 deckTip         "Toggle ## Deck View"
-drawTip         "Redraw ## Sideboard ## From ## Draw Deck"
+drawTip         "Redraw ## Sideboard ## ## Return pieces ## to bottom of ## draw deck ## and draw ## fresh pieces ## from top of ## draw deck."
 
 rerollTip       "Reroll Shop ## ## ## Reroll cost ## rises with ## each reroll ## and resets ## every level."
 
@@ -159,9 +159,9 @@ moneyTip         "Spend money ## to deploy ## pieces in ## matches ## and buy ##
 
 
 drawsTipA        "You have"
-drawsTipB        "Redraw ## left"
-drawsTipBs       "Redraws ## left"
-drawsBonusTipB   "Bonus ## Redraw ## left"
+drawsTipB        "Sideboard ## Redraw ## left"
+drawsTipBs       "Sideboard ## Redraws ## left"
+drawsBonusTipB   "Bonus ## Sideboard ## Redraw ## left"
 
 readyTipA        "Draw deck ## contains"
 readyTipB        "Piece ## ## Reshuffles ## when empty"

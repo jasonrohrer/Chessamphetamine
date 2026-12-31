@@ -149,7 +149,8 @@ deployCost     "Déploiement:"
 nextTip         "Page ## suivante ## du deck"
 prevTip         "Page ## précédente ## du deck"
 deckTip         "Afficher/ ## Masquer ## le deck"
-drawTip         "Repiocher ## la réserve ## depuis ## la pioche"
+drawTip         "Repiocher ## la réserve ## ## Placez les ## pièces sous ## la pioche, ## puis tirez ## de nouvelles ## pièces sur ## le dessus."
+
 
 rerollTip       "Relancer ## la boutique ## ## Le coût ## monte à ## chaque ## relance et se ## réinitialise ## à chaque ## niveau."
 
@@ -161,10 +162,12 @@ speedTip        "Régler ## la vitesse ## du match"
 moneyTip         "L'argent sert ## à déployer ## vos pièces ## en match et ## à acheter ## de nouvelles ## pièces pour ## votre deck ## entre deux ## matchs."
 
 
+
 drawsTipA        "Il vous ## reste"
-drawsTipB        "Retirage"
-drawsTipBs       "Retirages"
-drawsBonusTipB   "Retirage ## bonus"
+drawsTipB        "Retirage ## de réserve"
+drawsTipBs       "Retirages ## de réserve"
+drawsBonusTipB   "Retirage ## bonus ## de réserve"
+
 
 readyTipA        "La pioche ## contient"
 readyTipB        "Pièce ## ## Remélangée ## si vide"

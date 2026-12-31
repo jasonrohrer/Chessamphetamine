@@ -49,6 +49,12 @@ void vfdDrawDollar( int  inCenterX,
 void vfdSetStyle( VFDStyle  inStyle );
 
 
+/* defaults to off, where dim segments drawn behind lit segments
+
+   if on, dim segments are not drawn */
+void vfdToggleGlowOnly( char  inGlowOnly );
+
+
 
 
 #endif
@@ -63,11 +69,12 @@ void vfdSetStyle( VFDStyle  inStyle );
 
 #define  NUM_SEGMENTS  7
 
-static  int  vfdSegmentSprites[ VFD_NUM_STYLES ][ NUM_SEGMENTS ];
-static  int  vfdDimSprite;
-static  int  vfdRubleSprite;
-static  int  vfdDollarSprite;
-static  int  vfdCurrentStyle   =  0;
+static  int   vfdSegmentSprites[ VFD_NUM_STYLES ][ NUM_SEGMENTS ];
+static  int   vfdDimSprite;
+static  int   vfdRubleSprite;
+static  int   vfdDollarSprite;
+static  int   vfdCurrentStyle   =  0;
+static  char  vfdGlowOnly       =  0;
 
 
 
@@ -211,10 +218,19 @@ void vfdDigitInit( void ) {
 static void vfdSegmentDraw( int  inSegmentNumber,
                             int  inCenterX,
                             int  inCenterY ) {
-    
-    maxigin_drawSprite( vfdSegmentSprites[ vfdCurrentStyle ][ inSegmentNumber ],
-                        inCenterX + vfdSegmentOffsets[ inSegmentNumber ][ 0 ],
-                        inCenterY + vfdSegmentOffsets[ inSegmentNumber ][ 1 ] );
+    if( vfdGlowOnly ) {
+        maxigin_drawSpriteGlowOnly(
+            vfdSegmentSprites[ vfdCurrentStyle ][ inSegmentNumber ],
+            inCenterX + vfdSegmentOffsets[ inSegmentNumber ][ 0 ],
+            inCenterY + vfdSegmentOffsets[ inSegmentNumber ][ 1 ] );
+        }
+    else {
+
+        maxigin_drawSprite(
+            vfdSegmentSprites[ vfdCurrentStyle ][ inSegmentNumber ],
+            inCenterX + vfdSegmentOffsets[ inSegmentNumber ][ 0 ],
+            inCenterY + vfdSegmentOffsets[ inSegmentNumber ][ 1 ] );
+        }
     }
 
 
@@ -228,13 +244,17 @@ static void vfdDrawFromMapping( int   inCenterX,
 
     maxigin_drawResetColor();
 
-    maxigin_drawSetAlpha( 92 );
-    
-    maxigin_drawSprite( vfdDimSprite,
-                        inCenterX,
-                        inCenterY );
+    if( ! vfdGlowOnly ) {
+        maxigin_drawSetAlpha( 92 );
 
-    maxigin_drawSetAlpha( 255 );
+
+        maxigin_drawSprite( vfdDimSprite,
+                            inCenterX,
+                            inCenterY );
+
+        maxigin_drawSetAlpha( 255 );
+        }
+    
     
     for( i = 0;
          i < NUM_SEGMENTS;
@@ -372,6 +392,12 @@ void vfdDrawDollar( int  inCenterX,
 
 void vfdSetStyle( VFDStyle  inStyle ) {
     vfdCurrentStyle = inStyle;
+    }
+
+
+
+void vfdToggleGlowOnly( char  inGlowOnly ) {
+    vfdGlowOnly = inGlowOnly;
     }
 
 

@@ -723,24 +723,42 @@ void maxiginGame_getNativePixels( unsigned char  *inRGBBuffer ) {
 
         int  digitPosX  =  drawButtonPosX + 27;
         int  digitPosY  =  drawButtonPosY - 2;
+        int  repeat     =  1;
+        int  r;
 
+
+        if( buttonIsHover( drawButton ) ) {
+            repeat = 2;
+            }
+        
         vfdSetStyle( VFD_ORANGE );
 
-        if( unlocksGetLastChanceBonusRedraw()
-            &&
-            drawsLeft == 0
-            &&
-            bonusDraw ) {
+        for( r = 0;
+             r < repeat;
+             r   ++ ) {
 
-            vfdDigitDrawLetter( 'L',
-                                digitPosX,
-                                digitPosY );
+            if( r > 0 ) {
+                vfdToggleGlowOnly( 1 );
+                }
+            
+            if( unlocksGetLastChanceBonusRedraw()
+                &&
+                drawsLeft == 0
+                &&
+                bonusDraw ) {
+
+                vfdDigitDrawLetter( 'L',
+                                    digitPosX,
+                                    digitPosY );
+                }
+            else {
+                vfdDigitDraw( drawsLeft,
+                              digitPosX,
+                              digitPosY );
+                }
             }
-        else {
-            vfdDigitDraw( drawsLeft,
-                          digitPosX,
-                          digitPosY );
-            }
+
+        vfdToggleGlowOnly( 0 );
         
                       
         sideBoardDraw( 0 );

@@ -335,16 +335,16 @@ void shopInit( int  inPointerActionHandle,
     int  spriteA;
     int  spriteB;
     
-    /* reroll costs are 1, 2, 4, 7, etc. */
-    /* increase every other level too */
-    shopRerollCost = costInit( 1,
+    /* reroll costs are 5, 6, 7, 8, 9, 10, etc. */
+    /* resets back to 5 every level. */
+    shopRerollCost = costInit( 5,
                                1,
                                -1,
                                -1,
-                               1,
+                               0,
                                0,
                                -1,
-                               3,  /* base cost goes up by 1 every 3 levels */
+                               -1,
                                0 );
     
     

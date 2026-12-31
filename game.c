@@ -4709,7 +4709,7 @@ void maxiginGame_init( void ) {
                                   0,
                                   MOUSE_CLICK,
                                   SHOP_LOCK,
-                                  10,
+                                  12,
                                   0,
                                   maxigin_initTranslationKey( "fourthRowTip" ),
                                   1 );
